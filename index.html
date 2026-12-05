@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FBISE SSC-I Computer-Based Test (CBT) - Live Google Drive Connected Portal</title>
@@ -391,73 +392,67 @@
   <!-- ===================================================================== -->
   <!-- SCREEN 1: MAIN PORTAL LOGIN (STUDENT EXAM PANEL & TEACHER LOGIN)      -->
   <!-- ===================================================================== -->
-  <div id="screen-login" class="">
+  <div id="screen-login">
     <div class="top-header">
       <div class="top-header-left">
         <h1>FEDERAL BOARD OF INTERMEDIATE &amp; SECONDARY EDUCATION (FBISE)</h1>
-        <p>SSC-I Section-A Computer-Based Test (CBT) — Live Cloud Connected Portal</p>
+        <p>SSC-I Computer-Based Test (CBT) &mdash; Live Cloud Connected Portal</p>
       </div>
       <div>
-        <span id="cloud-status-badge" class="status-pill">● Live Google Drive Connected</span>
+        <span id="cloud-status-badge" class="status-pill status-offline">Checking Google Drive Sync...</span>
       </div>
     </div>
 
     <div class="center-wrapper">
       <div class="portal-card">
         <div class="role-tabs">
-          <button id="tab-role-student" class="role-tab" onclick="switchLoginRole('student')">Student Exam Panel</button>
-          <button id="tab-role-teacher" class="role-tab role-tab-active" onclick="switchLoginRole('teacher')">Teacher Login Panel</button>
+          <button id="tab-role-student" class="role-tab role-tab-active" onclick="switchLoginRole('student')">Student Exam Panel</button>
+          <button id="tab-role-teacher" class="role-tab" onclick="switchLoginRole('teacher')">Teacher Login Panel</button>
         </div>
 
         <!-- Student Login Form -->
-        <div id="form-student-login" class="hidden">
+        <div id="form-student-login">
           <h2>Student Exam Login</h2>
-          <p class="sub">Enter your details below to start your Section-A MCQ paper from any mobile or computer.</p>
+          <p class="sub">Enter your details below to start your MCQ paper from any mobile or computer.</p>
 
           <div class="form-group">
             <label>Student Full Name:</label>
-            <input type="text" id="inp-name" placeholder="Enter your full name">
+            <input type="text" id="inp-name" placeholder="Enter your full name" />
           </div>
 
           <div class="form-group">
             <label>FBISE Roll Number:</label>
-            <input type="text" id="inp-roll" placeholder="e.g. 2027-SSC-1045">
+            <input type="text" id="inp-roll" placeholder="e.g. 2027-SSC-1045" />
           </div>
 
           <div class="form-group">
             <label>Select Subject Paper:</label>
-            <select id="sel-subject" onchange="updateRuleText()">
-              <option value="cs">Computer Science (SSC-I)</option>
-              <option value="phy">Physics (SSC-I)</option>
-              <option value="chem">Chemistry (SSC-I)</option>
-              <option value="bio">Biology (SSC-I)</option>
-              <option value="math">Mathematics (SSC-I)</option>
-            </select>
+            <select id="sel-subject" onchange="updateRuleText()"></select>
           </div>
 
           <div class="rule-banner" id="rule-banner">
             60 MCQs &nbsp;|&nbsp; 80 Minutes &nbsp;|&nbsp; 0.5 Marks Each (Total: 30 Marks)
           </div>
 
-          <button class="btn-primary" id="btn-start-exam" onclick="startExam()">START EXAM NOW →</button>
+          <button class="btn-primary" id="btn-start-exam" onclick="startExam()">START EXAM NOW &rarr;</button>
         </div>
 
         <!-- Teacher Login Form -->
-        <div id="form-teacher-login" class="">
+        <div id="form-teacher-login" class="hidden">
           <h2>Individual Teacher Login</h2>
           <p class="sub">Log in with your subject teacher username and password. All changes and student results sync automatically with Google Drive.</p>
 
           <div class="form-group">
             <label>Teacher Username:</label>
-            <input type="text" id="t-username" placeholder="e.g. cs_teacher, phy_teacher, or 123">
+            <input type="text" id="t-username" placeholder="e.g. cs_teacher, phy_teacher, or 123" />
           </div>
 
           <div class="form-group">
             <label>Password:</label>
-            <input type="password" id="t-password" placeholder="Enter your password">
+            <input type="password" id="t-password" placeholder="Enter your password" />
           </div>
 
-          <button class="btn-primary" onclick="loginTeacher()">LOGIN TO MY TEACHER PANEL →</button>
+          <button class="btn-primary" onclick="loginTeacher()">LOGIN TO MY TEACHER PANEL &rarr;</button>
         </div>
       </div>
     </div>
@@ -469,25 +464,26 @@
   <div id="screen-teacher" class="hidden">
     <div class="top-header">
       <div class="top-header-left">
-        <h1 id="t-panel-title">FBISE CBT — EXAM CONTROLLER / ADMIN PANEL</h1>
-        <p id="t-panel-subtitle">Logged in as: Exam Controller / Admin (All 5 Subjects &amp; Google Drive Sync)</p>
+        <h1 id="t-panel-title">FBISE CBT &mdash; TEACHER PANEL</h1>
+        <p id="t-panel-subtitle">Logged in as Subject Teacher</p>
       </div>
       <div class="top-header-right" style="display:flex; gap:8px; align-items:center;">
-        <button class="btn-header-switch" onclick="syncFromGoogleDrive(true)">↻ Refresh from Google Drive</button>
-        <button class="btn-header-switch" onclick="logoutTeacher()">Logout →</button>
+        <button class="btn-header-switch" onclick="syncFromGoogleDrive(true)">&#8635; Refresh from Google Drive</button>
+        <button class="btn-header-switch" onclick="logoutTeacher()">Logout &rarr;</button>
       </div>
     </div>
 
     <div class="teacher-container">
       <div class="teacher-nav">
-        <button id="t-nav-mcq" class="t-tab-btn" onclick="switchTeacherTab('mcq')">1. Create &amp; Manage My MCQs</button>
+        <button id="t-nav-mcq" class="t-tab-btn t-tab-active" onclick="switchTeacherTab('mcq')">1. Create &amp; Manage My MCQs</button>
         <button id="t-nav-results" class="t-tab-btn" onclick="switchTeacherTab('results')">2. Live Student Results (<span id="res-count-badge">0</span>)</button>
         <button id="t-nav-accounts" class="t-tab-btn" onclick="switchTeacherTab('accounts')">3. Teacher Accounts &amp; Passwords</button>
-        <button id="t-nav-drive" class="t-tab-btn t-tab-active" onclick="switchTeacherTab('drive')" style="border-color:#1D4ED8; color:#1D4ED8;">4. Connect Google Drive (One-Time Setup)</button>
+        <button id="t-nav-subjects" class="t-tab-btn hidden" onclick="switchTeacherTab('subjects')">4. Manage Subjects (Admin)</button>
+        <button id="t-nav-drive" class="t-tab-btn" onclick="switchTeacherTab('drive')" style="border-color:#1D4ED8; color:#1D4ED8;">5. Connect Google Drive</button>
       </div>
 
       <!-- TAB 1: CREATE & MANAGE MCQs -->
-      <div id="teacher-tab-mcq" class="hidden">
+      <div id="teacher-tab-mcq">
         <div class="two-col-grid">
           <div class="col-left">
             <div class="card-panel">
@@ -495,13 +491,7 @@
 
               <div class="form-group">
                 <label>Assigned Subject:</label>
-                <select id="t-subj-select" onchange="renderTeacherQuestionList()" class="">
-                  <option value="cs">Computer Science (SSC-I) — 60 MCQs / 80 Mins</option>
-                  <option value="phy">Physics (SSC-I) — 60 MCQs / 80 Mins</option>
-                  <option value="chem">Chemistry (SSC-I) — 60 MCQs / 80 Mins</option>
-                  <option value="bio">Biology (SSC-I) — 60 MCQs / 80 Mins</option>
-                  <option value="math">Mathematics (SSC-I) — 48 MCQs / 70 Mins</option>
-                </select>
+                <select id="t-subj-select" onchange="renderTeacherQuestionList()"></select>
                 <div id="t-locked-subject-display" class="subject-pill hidden"></div>
               </div>
 
@@ -518,19 +508,19 @@
               <div class="opt-grid">
                 <div class="form-group">
                   <label>Option A:</label>
-                  <input type="text" id="t-opt-a" placeholder="Option A text">
+                  <input type="text" id="t-opt-a" placeholder="Option A text" />
                 </div>
                 <div class="form-group">
                   <label>Option B:</label>
-                  <input type="text" id="t-opt-b" placeholder="Option B text">
+                  <input type="text" id="t-opt-b" placeholder="Option B text" />
                 </div>
                 <div class="form-group">
                   <label>Option C:</label>
-                  <input type="text" id="t-opt-c" placeholder="Option C text">
+                  <input type="text" id="t-opt-c" placeholder="Option C text" />
                 </div>
                 <div class="form-group">
                   <label>Option D:</label>
-                  <input type="text" id="t-opt-d" placeholder="Option D text">
+                  <input type="text" id="t-opt-d" placeholder="Option D text" />
                 </div>
               </div>
 
@@ -551,7 +541,7 @@
           <div class="col-right">
             <div class="card-panel">
               <div class="panel-title">
-                <span id="t-bank-header">Computer Science (SSC-I) (5 / 60 MCQs)</span>
+                <span id="t-bank-header">Saved Questions in Bank</span>
                 <button class="btn-danger" style="padding:4px 10px; font-size:12px;" onclick="clearSubjectQuestions()">Clear All in Subject</button>
               </div>
 
@@ -569,7 +559,7 @@
                       <th style="width:70px;">Action</th>
                     </tr>
                   </thead>
-                  <tbody id="t-question-tbody"><tr><td><strong>1</strong></td><td><strong>Which step of problem solving involves breaking a complex problem into smaller, manageable sub-problems?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> Decomposition &nbsp;|&nbsp; <strong>B:</strong> Abstraction<br><strong>C:</strong> Pattern Recognition &nbsp;|&nbsp; <strong>D:</strong> Debugging</div></td><td><span class="badge-ans">Option A</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(0)">Delete</button></td></tr><tr><td><strong>2</strong></td><td><strong>In a flowchart, which symbol represents a decision or conditional branching (Yes/No)?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> Oval &nbsp;|&nbsp; <strong>B:</strong> Rectangle<br><strong>C:</strong> Diamond &nbsp;|&nbsp; <strong>D:</strong> Parallelogram</div></td><td><span class="badge-ans">Option C</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(1)">Delete</button></td></tr><tr><td><strong>3</strong></td><td><strong>Which number system uses base-16 and digits 0-9 along with letters A-F?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> Binary &nbsp;|&nbsp; <strong>B:</strong> Octal<br><strong>C:</strong> Decimal &nbsp;|&nbsp; <strong>D:</strong> Hexadecimal</div></td><td><span class="badge-ans">Option D</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(2)">Delete</button></td></tr><tr><td><strong>4</strong></td><td><strong>In HTML5, which tag defines the largest heading on a webpage?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> &lt;h6&gt; &nbsp;|&nbsp; <strong>B:</strong> &lt;head&gt;<br><strong>C:</strong> &lt;h1&gt; &nbsp;|&nbsp; <strong>D:</strong> &lt;header&gt;</div></td><td><span class="badge-ans">Option C</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(3)">Delete</button></td></tr><tr><td><strong>5</strong></td><td><strong>What is the output of the Python expression: 15 // 4?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> 3.75 &nbsp;|&nbsp; <strong>B:</strong> 3<br><strong>C:</strong> 4 &nbsp;|&nbsp; <strong>D:</strong> 1</div></td><td><span class="badge-ans">Option B</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(4)">Delete</button></td></tr></tbody>
+                  <tbody id="t-question-tbody"></tbody>
                 </table>
               </div>
             </div>
@@ -581,10 +571,11 @@
       <div id="teacher-tab-results" class="hidden">
         <div class="card-panel">
           <div class="panel-title">
-            <span id="t-results-heading">All Submitted Student Results (All Subjects)</span>
+            <span id="t-results-heading">Live Student Results (Synced from All Devices)</span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-blue" style="padding:5px 12px; font-size:12px;" onclick="syncFromGoogleDrive(true)">↻ Refresh Live Results</button>
+              <button class="btn-blue" style="padding:5px 12px; font-size:12px;" onclick="syncFromGoogleDrive(true)">&#8635; Refresh Live Results</button>
               <button class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="exportResultsCSV()">Export Results to CSV (Excel)</button>
+              <button id="btn-clear-all-results" class="btn-danger hidden" style="padding:5px 12px; font-size:12px;" onclick="clearAllStudentResults()">Clear All Results</button>
             </div>
           </div>
 
@@ -601,9 +592,10 @@
                   <th>Unattempted</th>
                   <th>Obtained Marks</th>
                   <th>Percentage</th>
+                  <th id="th-res-action" class="hidden" style="width:75px;">Action</th>
                 </tr>
               </thead>
-              <tbody id="t-results-tbody"><tr><td colspan="9" style="text-align:center; color:#64748B; padding:22px;">No student exams submitted for this subject yet.</td></tr></tbody>
+              <tbody id="t-results-tbody"></tbody>
             </table>
           </div>
         </div>
@@ -613,38 +605,31 @@
       <div id="teacher-tab-accounts" class="hidden">
         <div class="card-panel" style="max-width:960px;">
           <div class="panel-title">
-            <span id="t-acc-title">All Teacher Login Accounts (Admin Control)</span>
+            <span id="t-acc-title">Manage Teacher Login Credentials</span>
           </div>
           <p style="font-size:13px; color:#475569; margin-bottom:16px;">
             Edit existing teacher usernames and passwords below, or add a new teacher account. All changes sync directly to the <strong>Teachers</strong> tab in your Google Sheet.
           </p>
 
           <!-- Add New Teacher Form (Visible to Admin) -->
-          <div id="add-teacher-box" style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:14px; margin-bottom:18px;" class="">
+          <div id="add-teacher-box" style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:14px; margin-bottom:18px;">
             <div style="font-weight:bold; font-size:14px; margin-bottom:10px; color:#0F172A;">+ Add New Teacher Account</div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px; align-items:end;">
               <div class="form-group" style="margin-bottom:0;">
                 <label>Subject:</label>
-                <select id="new-t-subject">
-                  <option value="cs">Computer Science</option>
-                  <option value="phy">Physics</option>
-                  <option value="chem">Chemistry</option>
-                  <option value="bio">Biology</option>
-                  <option value="math">Mathematics</option>
-                  <option value="all">All Subjects (Admin)</option>
-                </select>
+                <select id="new-t-subject"></select>
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Teacher Name:</label>
-                <input type="text" id="new-t-name" placeholder="e.g. Sir Ali">
+                <input type="text" id="new-t-name" placeholder="e.g. Sir Ali" />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Username / ID:</label>
-                <input type="text" id="new-t-user" placeholder="e.g. ali_cs">
+                <input type="text" id="new-t-user" placeholder="e.g. ali_cs" />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Password:</label>
-                <input type="text" id="new-t-pass" placeholder="e.g. pass123">
+                <input type="text" id="new-t-pass" placeholder="e.g. pass123" />
               </div>
               <div>
                 <button class="btn-primary" style="padding:9px 12px; font-size:13px;" onclick="addNewTeacherAccount()">+ Add Teacher</button>
@@ -664,14 +649,72 @@
                   <th style="width:90px;">Action</th>
                 </tr>
               </thead>
-              <tbody id="t-accounts-tbody"><tr><td><code>t_cs</code></td><td><strong>Computer Science (SSC-I)</strong></td><td><input type="text" id="acc-name-0" value="Computer Science Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-0" value="cs_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-0" value="cs123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(0)">Save</button></td></tr><tr><td><code>t_phy</code></td><td><strong>Physics (SSC-I)</strong></td><td><input type="text" id="acc-name-1" value="Physics Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-1" value="phy_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-1" value="phy123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(1)">Save</button></td></tr><tr><td><code>t_chem</code></td><td><strong>Chemistry (SSC-I)</strong></td><td><input type="text" id="acc-name-2" value="Chemistry Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-2" value="chem_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-2" value="chem123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(2)">Save</button></td></tr><tr><td><code>t_bio</code></td><td><strong>Biology (SSC-I)</strong></td><td><input type="text" id="acc-name-3" value="Biology Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-3" value="bio_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-3" value="bio123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(3)">Save</button></td></tr><tr><td><code>t_math</code></td><td><strong>Mathematics (SSC-I)</strong></td><td><input type="text" id="acc-name-4" value="Mathematics Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-4" value="math_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-4" value="math123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(4)">Save</button></td></tr><tr><td><code>t_admin</code></td><td><strong>All Subjects (Head Admin)</strong></td><td><input type="text" id="acc-name-5" value="Exam Controller / Admin" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-5" value="123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-5" value="qwer" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(5)">Save</button></td></tr></tbody>
+              <tbody id="t-accounts-tbody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 4: GOOGLE DRIVE CONNECTION SETUP -->
-      <div id="teacher-tab-drive" class="">
+      <!-- TAB 4: MANAGE SUBJECTS (ADMIN ONLY) -->
+      <div id="teacher-tab-subjects" class="hidden">
+        <div class="card-panel" style="max-width:960px;">
+          <div class="panel-title">
+            <span>Manage Exam Subjects (Admin Only)</span>
+          </div>
+          <p style="font-size:13px; color:#475569; margin-bottom:16px;">
+            Add new subjects (such as English, Urdu, Islamiat, or Pakistan Studies) or remove existing subjects. Changes sync automatically with Google Drive and update the Student Exam Login list.
+          </p>
+
+          <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:14px; margin-bottom:18px;">
+            <div style="font-weight:bold; font-size:14px; margin-bottom:10px; color:#0F172A;">+ Add New Subject</div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px; align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Subject Code (short):</label>
+                <input type="text" id="new-s-key" placeholder="e.g. eng, urdu, isl" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Subject Title:</label>
+                <input type="text" id="new-s-name" placeholder="e.g. English (SSC-I)" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Total MCQs:</label>
+                <input type="number" id="new-s-total" value="60" min="1" max="200" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Time (Minutes):</label>
+                <input type="number" id="new-s-mins" value="80" min="5" max="300" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Marks per MCQ:</label>
+                <input type="number" id="new-s-marks" value="0.5" step="0.25" min="0.25" max="10" />
+              </div>
+              <div>
+                <button class="btn-primary" style="padding:9px 12px; font-size:13px;" onclick="addNewSubject()">+ Add Subject</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Subject Code</th>
+                  <th>Subject Name</th>
+                  <th>Total MCQs</th>
+                  <th>Duration (Mins)</th>
+                  <th>Marks / MCQ</th>
+                  <th>Total Marks</th>
+                  <th style="width:90px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="t-subjects-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: GOOGLE DRIVE CONNECTION SETUP -->
+      <div id="teacher-tab-drive" class="hidden">
         <div class="card-panel" style="max-width:820px;">
           <div class="panel-title">
             <span>Connect Website to Your Google Drive (Real-Time Multi-Device Sync)</span>
@@ -683,7 +726,7 @@
 
           <div class="form-group">
             <label>Paste Your Google Apps Script Web App URL (ends with <code>/exec</code>):</label>
-            <input type="text" id="inp-cloud-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+            <input type="text" id="inp-cloud-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
@@ -722,11 +765,11 @@
 
           <div class="nav-footer">
             <div class="nav-left-btns">
-              <button class="btn-nav btn-prev" onclick="prevQuestion()">← Previous</button>
+              <button class="btn-nav btn-prev" onclick="prevQuestion()">&larr; Previous</button>
               <button class="btn-nav btn-clear" onclick="clearChoice()">Clear Choice</button>
-              <button class="btn-nav btn-review" onclick="toggleReview()">★ Mark for Review</button>
+              <button class="btn-nav btn-review" onclick="toggleReview()">&#9733; Mark for Review</button>
             </div>
-            <button class="btn-nav btn-next" onclick="nextQuestion()">Save &amp; Next →</button>
+            <button class="btn-nav btn-next" onclick="nextQuestion()">Save &amp; Next &rarr;</button>
           </div>
         </div>
       </div>
@@ -735,9 +778,9 @@
         <div class="card-panel">
           <div class="panel-title">Question Palette</div>
           <div style="font-size:11px; margin-bottom:10px; color:#475569;">
-            <span style="color:#059669; font-weight:bold; margin-right:8px;">■ Answered</span>
-            <span style="color:#D97706; font-weight:bold; margin-right:8px;">■ Review</span>
-            <span style="color:#64748B; font-weight:bold;">□ Unanswered</span>
+            <span style="color:#059669; font-weight:bold; margin-right:8px;">&#9632; Answered</span>
+            <span style="color:#D97706; font-weight:bold; margin-right:8px;">&#9632; Review</span>
+            <span style="color:#64748B; font-weight:bold;">&#9633; Unanswered</span>
           </div>
           <div class="palette-grid" id="palette-grid"></div>
         </div>
@@ -751,7 +794,7 @@
   <div id="screen-result" class="hidden">
     <div class="top-header">
       <div class="top-header-left">
-        <h1>FBISE SSC-I COMPUTER-BASED TEST — EXAM SUBMITTED</h1>
+        <h1>FBISE SSC-I COMPUTER-BASED TEST &mdash; EXAM SUBMITTED</h1>
         <p id="res-sync-banner">Syncing your result to Teacher's Google Drive...</p>
       </div>
     </div>
@@ -764,11 +807,11 @@
         <div class="score-highlight" id="res-score-box">Score: 0 / 30 Marks</div>
 
         <table class="data-table" style="margin-bottom:18px;">
-          <tbody><tr><td><strong>Total Questions</strong></td><td id="res-total">60</td></tr>
+          <tr><td><strong>Total Questions</strong></td><td id="res-total">60</td></tr>
           <tr><td><strong>Correct Answers</strong></td><td id="res-correct" style="color:#059669; font-weight:bold;">0</td></tr>
           <tr><td><strong>Wrong Answers</strong></td><td id="res-wrong" style="color:#DC2626; font-weight:bold;">0</td></tr>
           <tr><td><strong>Unattempted</strong></td><td id="res-unattempted">60</td></tr>
-        </tbody></table>
+        </table>
 
         <div id="res-cloud-msg" class="rule-banner">
           Result sent live to your Teacher's Google Drive Panel!
@@ -784,13 +827,13 @@
   // GOOGLE DRIVE CLOUD CONNECTION URL
   // =========================================================================
   /*CLOUD_URL_START*/
-  const DEFAULT_CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbyOtjSdToAWZcMJ0wJn0z_Qbsx0o2HA1sDGvTXdfpAnrFjSV-jbZNuIT97-3mu2bAX4/exec";
+  const DEFAULT_CLOUD_API_URL = "";
   /*CLOUD_URL_END*/
 
-  const STORAGE_KEY = "FBISE_CBT_CLOUD_CACHE_V2";
+  const STORAGE_KEY = "FBISE_CBT_CLOUD_CACHE_V3";
   const URL_STORAGE_KEY = "FBISE_CBT_APPS_SCRIPT_URL";
 
-  const SUBJECT_META = {
+  const DEFAULT_SUBJECT_META = {
     cs:   { name: "Computer Science (SSC-I)", total: 60, mins: 80, marks: 0.5,  stimStart: 41 },
     phy:  { name: "Physics (SSC-I)",          total: 60, mins: 80, marks: 0.5,  stimStart: 41 },
     chem: { name: "Chemistry (SSC-I)",        total: 60, mins: 80, marks: 0.5,  stimStart: 41 },
@@ -799,6 +842,7 @@
   };
 
   const FALLBACK_DB = {
+    subjects: JSON.parse(JSON.stringify(DEFAULT_SUBJECT_META)),
     teachers: [
       { id: "t_cs",    name: "Computer Science Teacher", subject: "cs",   user: "cs_teacher",   pass: "cs123" },
       { id: "t_phy",   name: "Physics Teacher",          subject: "phy",  user: "phy_teacher",  pass: "phy123" },
@@ -856,6 +900,70 @@
     timerId: null
   };
 
+  function getSubjectsMap() {
+    if (db && db.subjects && Object.keys(db.subjects).length > 0) {
+      return db.subjects;
+    }
+    return DEFAULT_SUBJECT_META;
+  }
+
+  function getSubjectMeta(key) {
+    const map = getSubjectsMap();
+    return map[key] || { name: key, total: 60, mins: 80, marks: 0.5, stimStart: 41 };
+  }
+
+  function populateSubjectDropdowns() {
+    const map = getSubjectsMap();
+    const keys = Object.keys(map);
+
+    // 1. Student Login dropdown
+    const stuSel = document.getElementById("sel-subject");
+    if (stuSel) {
+      const prevVal = stuSel.value;
+      stuSel.innerHTML = "";
+      keys.forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = map[k].name;
+        stuSel.appendChild(opt);
+      });
+      if (prevVal && map[prevVal]) stuSel.value = prevVal;
+      updateRuleText();
+    }
+
+    // 2. Teacher MCQ creation dropdown
+    const tSel = document.getElementById("t-subj-select");
+    if (tSel) {
+      const prevVal = tSel.value;
+      tSel.innerHTML = "";
+      keys.forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = map[k].name + " — " + map[k].total + " MCQs / " + map[k].mins + " Mins";
+        tSel.appendChild(opt);
+      });
+      if (prevVal && map[prevVal]) tSel.value = prevVal;
+    }
+
+    // 3. New Teacher Account subject dropdown
+    const newTSel = document.getElementById("new-t-subject");
+    if (newTSel) {
+      const prevVal = newTSel.value;
+      newTSel.innerHTML = "";
+      keys.forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = map[k].name;
+        newTSel.appendChild(opt);
+      });
+      const adminOpt = document.createElement("option");
+      adminOpt.value = "all";
+      adminOpt.textContent = "All Subjects (Admin)";
+      newTSel.appendChild(adminOpt);
+      if (prevVal) newTSel.value = prevVal;
+    }
+  }
+
   function getCloudUrl() {
     if (DEFAULT_CLOUD_API_URL && DEFAULT_CLOUD_API_URL.trim().startsWith("http")) {
       return DEFAULT_CLOUD_API_URL.trim();
@@ -874,9 +982,8 @@
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.banks && parsed.results) {
-          if (!parsed.teachers || parsed.teachers.length === 0) {
-            parsed.teachers = base.teachers;
-          }
+          if (!parsed.teachers || parsed.teachers.length === 0) parsed.teachers = base.teachers;
+          if (!parsed.subjects || Object.keys(parsed.subjects).length === 0) parsed.subjects = base.subjects;
           return parsed;
         }
       }
@@ -898,7 +1005,7 @@
       badge.innerText = customText || "● Live Google Drive Connected";
     } else {
       badge.className = "status-pill status-offline";
-      badge.innerText = customText || "● Local Mode (Link Google Drive in Admin Tab 4)";
+      badge.innerText = customText || "● Local Mode (Link Google Drive in Admin Tab 5)";
     }
   }
 
@@ -906,7 +1013,7 @@
     const url = getCloudUrl();
     if (!url) {
       updateCloudBadge(false);
-      if (showAlert) alert("Google Drive URL is not configured yet. Go to Tab 4 (Connect Google Drive) to paste your Apps Script URL.");
+      if (showAlert) alert("Google Drive URL is not configured yet. Go to Tab 5 (Connect Google Drive) to paste your Apps Script URL.");
       return false;
     }
 
@@ -919,17 +1026,24 @@
           ? data.teachers
           : JSON.parse(JSON.stringify(FALLBACK_DB.teachers));
 
+        const serverSubjects = (data.subjects && Object.keys(data.subjects).length > 0)
+          ? data.subjects
+          : JSON.parse(JSON.stringify(DEFAULT_SUBJECT_META));
+
         db = {
+          subjects: serverSubjects,
           teachers: serverTeachers,
           banks: data.banks || JSON.parse(JSON.stringify(FALLBACK_DB.banks)),
           results: Array.isArray(data.results) ? data.results : []
         };
         saveCachedDatabase();
+        populateSubjectDropdowns();
         updateCloudBadge(true, "● Live Google Drive Connected");
         if (currentTeacher) {
           renderTeacherQuestionList();
           renderTeacherResults();
           renderTeacherAccounts();
+          renderSubjectsTable();
         }
         if (showAlert) alert("Synced live data from Google Drive successfully!");
         return true;
@@ -956,12 +1070,17 @@
         const serverTeachers = (Array.isArray(data.teachers) && data.teachers.length > 0)
           ? data.teachers
           : db.teachers;
+        const serverSubjects = (data.subjects && Object.keys(data.subjects).length > 0)
+          ? data.subjects
+          : db.subjects;
         db = {
+          subjects: serverSubjects,
           teachers: serverTeachers,
           banks: data.banks || db.banks,
           results: Array.isArray(data.results) ? data.results : db.results
         };
         saveCachedDatabase();
+        populateSubjectDropdowns();
         updateCloudBadge(true, "● Live Google Drive Connected");
         return data;
       }
@@ -976,8 +1095,8 @@
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  // Always force Main Login Screen on initial load so downloaded copies never open stuck on Teacher Panel
   window.addEventListener("DOMContentLoaded", () => {
+    populateSubjectDropdowns();
     showScreen("screen-login");
     switchLoginRole("student");
     const url = getCloudUrl();
@@ -1028,17 +1147,24 @@
     document.getElementById("t-username").value = "";
     document.getElementById("t-password").value = "";
 
+    populateSubjectDropdowns();
     const subjSelect = document.getElementById("t-subj-select");
     const lockedDisplay = document.getElementById("t-locked-subject-display");
+    const isAdmin = (currentTeacher.subject === "all");
 
-    if (currentTeacher.subject === "all") {
+    // Admin-only controls visibility
+    document.getElementById("t-nav-subjects").className = isAdmin ? "t-tab-btn" : "t-tab-btn hidden";
+    document.getElementById("btn-clear-all-results").className = isAdmin ? "btn-danger" : "btn-danger hidden";
+    document.getElementById("th-res-action").className = isAdmin ? "" : "hidden";
+
+    if (isAdmin) {
       document.getElementById("t-panel-title").innerText = "FBISE CBT — EXAM CONTROLLER / ADMIN PANEL";
-      document.getElementById("t-panel-subtitle").innerText = "Logged in as: " + currentTeacher.name + " (All 5 Subjects & Google Drive Sync)";
+      document.getElementById("t-panel-subtitle").innerText = "Logged in as: " + currentTeacher.name + " (Full Admin Control)";
       subjSelect.className = "";
       lockedDisplay.className = "subject-pill hidden";
       document.getElementById("t-results-heading").innerText = "All Submitted Student Results (All Subjects)";
     } else {
-      const meta = SUBJECT_META[currentTeacher.subject];
+      const meta = getSubjectMeta(currentTeacher.subject);
       document.getElementById("t-panel-title").innerText = "FBISE CBT — " + meta.name.toUpperCase() + " TEACHER PANEL";
       document.getElementById("t-panel-subtitle").innerText = "Logged in as: " + currentTeacher.name + " (" + currentTeacher.user + ")";
       subjSelect.value = currentTeacher.subject;
@@ -1053,6 +1179,7 @@
     renderTeacherQuestionList();
     renderTeacherResults();
     renderTeacherAccounts();
+    renderSubjectsTable();
   }
 
   function logoutTeacher() {
@@ -1069,7 +1196,7 @@
   }
 
   // =========================================================================
-  // TEACHER PANEL: CREATE / DELETE MCQs, RESULTS, ACCOUNTS & GOOGLE DRIVE SETUP
+  // TEACHER PANEL: CREATE / DELETE MCQs, RESULTS, ACCOUNTS & SUBJECTS
   // =========================================================================
   function getActiveTeacherSubject() {
     if (currentTeacher && currentTeacher.subject !== "all") {
@@ -1082,17 +1209,23 @@
     document.getElementById("t-nav-mcq").className = (tab === "mcq") ? "t-tab-btn t-tab-active" : "t-tab-btn";
     document.getElementById("t-nav-results").className = (tab === "results") ? "t-tab-btn t-tab-active" : "t-tab-btn";
     document.getElementById("t-nav-accounts").className = (tab === "accounts") ? "t-tab-btn t-tab-active" : "t-tab-btn";
+    if (currentTeacher && currentTeacher.subject === "all") {
+      document.getElementById("t-nav-subjects").className = (tab === "subjects") ? "t-tab-btn t-tab-active" : "t-tab-btn";
+    }
     document.getElementById("t-nav-drive").className = (tab === "drive") ? "t-tab-btn t-tab-active" : "t-tab-btn";
 
     document.getElementById("teacher-tab-mcq").className = (tab === "mcq") ? "" : "hidden";
     document.getElementById("teacher-tab-results").className = (tab === "results") ? "" : "hidden";
     document.getElementById("teacher-tab-accounts").className = (tab === "accounts") ? "" : "hidden";
+    document.getElementById("teacher-tab-subjects").className = (tab === "subjects") ? "" : "hidden";
     document.getElementById("teacher-tab-drive").className = (tab === "drive") ? "" : "hidden";
 
     if (tab === "results") {
       renderTeacherResults();
     } else if (tab === "accounts") {
       renderTeacherAccounts();
+    } else if (tab === "subjects") {
+      renderSubjectsTable();
     }
   }
 
@@ -1149,7 +1282,7 @@
     document.getElementById("t-correct-opt").value = "0";
 
     renderTeacherQuestionList();
-    alert("MCQ saved! Total questions in " + SUBJECT_META[subj].name + ": " + db.banks[subj].length);
+    alert("MCQ saved! Total questions in " + getSubjectMeta(subj).name + ": " + db.banks[subj].length);
   }
 
   async function deleteTeacherMCQ(idx) {
@@ -1168,7 +1301,7 @@
 
   async function clearSubjectQuestions() {
     const subj = getActiveTeacherSubject();
-    if (!confirm("Are you sure you want to delete ALL questions in " + SUBJECT_META[subj].name + "?")) return;
+    if (!confirm("Are you sure you want to delete ALL questions in " + getSubjectMeta(subj).name + "?")) return;
 
     db.banks[subj] = [];
     saveCachedDatabase();
@@ -1182,7 +1315,7 @@
 
   function renderTeacherQuestionList() {
     const subj = getActiveTeacherSubject();
-    const meta = SUBJECT_META[subj];
+    const meta = getSubjectMeta(subj);
     const list = db.banks[subj] || [];
     const letters = ["A", "B", "C", "D"];
 
@@ -1218,29 +1351,44 @@
     }
   }
 
-  function getFilteredResults() {
+  // =========================================================================
+  // RESULTS VIEW & ADMIN-ONLY RESULT DELETION
+  // =========================================================================
+  function getFilteredResultsWithIndices() {
     const all = db.results || [];
+    const mapped = all.map((r, originalIndex) => ({ r, originalIndex }));
     if (!currentTeacher || currentTeacher.subject === "all") {
-      return all;
+      return mapped;
     }
-    const targetName = SUBJECT_META[currentTeacher.subject].name;
-    return all.filter(r => r.subjectKey === currentTeacher.subject || r.subject === targetName);
+    const targetName = getSubjectMeta(currentTeacher.subject).name;
+    return mapped.filter(item => item.r.subjectKey === currentTeacher.subject || item.r.subject === targetName);
   }
 
   function renderTeacherResults() {
-    const results = getFilteredResults();
-    document.getElementById("res-count-badge").innerText = results.length;
+    const items = getFilteredResultsWithIndices();
+    const isAdmin = (currentTeacher && currentTeacher.subject === "all");
+
+    document.getElementById("res-count-badge").innerText = items.length;
+    document.getElementById("btn-clear-all-results").className = isAdmin ? "btn-danger" : "btn-danger hidden";
+    document.getElementById("th-res-action").className = isAdmin ? "" : "hidden";
+
     const tbody = document.getElementById("t-results-tbody");
     tbody.innerHTML = "";
 
-    if (results.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#64748B; padding:22px;">No student exams submitted for this subject yet.</td></tr>';
+    const colSpan = isAdmin ? 10 : 9;
+    if (items.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="' + colSpan + '" style="text-align:center; color:#64748B; padding:22px;">No student exams submitted yet.</td></tr>';
       return;
     }
 
-    for (let i = results.length - 1; i >= 0; i--) {
-      const r = results[i];
+    for (let i = items.length - 1; i >= 0; i--) {
+      const r = items[i].r;
+      const origIdx = items[i].originalIndex;
       const tr = document.createElement("tr");
+      const actionTd = isAdmin
+        ? '<td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteSingleResult(' + origIdx + ')">Delete</button></td>'
+        : "";
+
       tr.innerHTML =
         '<td>' + escapeHtml(r.date) + '</td>' +
         '<td><strong>' + escapeHtml(r.roll) + '</strong></td>' +
@@ -1250,11 +1398,164 @@
         '<td style="color:#DC2626; font-weight:bold;">' + r.wrong + '</td>' +
         '<td>' + r.unattempted + '</td>' +
         '<td><strong>' + r.obtained + ' / ' + r.maxMarks + '</strong></td>' +
-        '<td><strong>' + r.percent + '%</strong></td>';
+        '<td><strong>' + r.percent + '%</strong></td>' +
+        actionTd;
       tbody.appendChild(tr);
     }
   }
 
+  async function deleteSingleResult(origIdx) {
+    if (!currentTeacher || currentTeacher.subject !== "all") {
+      alert("Only Admin login can delete student results.");
+      return;
+    }
+    const target = db.results[origIdx];
+    if (!target) return;
+    if (!confirm("Delete result for " + target.name + " (Roll No: " + target.roll + ")?")) return;
+
+    db.results.splice(origIdx, 1);
+    saveCachedDatabase();
+    renderTeacherResults();
+
+    if (getCloudUrl()) {
+      await postToGoogleDrive({ action: "delete_result", index: origIdx });
+      renderTeacherResults();
+    }
+  }
+
+  async function clearAllStudentResults() {
+    if (!currentTeacher || currentTeacher.subject !== "all") {
+      alert("Only Admin login can clear student results.");
+      return;
+    }
+    if (!confirm("Are you sure you want to permanently delete ALL student results?")) return;
+
+    db.results = [];
+    saveCachedDatabase();
+    renderTeacherResults();
+
+    if (getCloudUrl()) {
+      await postToGoogleDrive({ action: "clear_results" });
+      renderTeacherResults();
+    }
+  }
+
+  // =========================================================================
+  // ADMIN-ONLY SUBJECT MANAGEMENT (ADD / REMOVE SUBJECTS)
+  // =========================================================================
+  function renderSubjectsTable() {
+    const tbody = document.getElementById("t-subjects-tbody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+
+    const map = getSubjectsMap();
+    const keys = Object.keys(map);
+    if (keys.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748B; padding:18px;">No subjects configured.</td></tr>';
+      return;
+    }
+
+    keys.forEach(k => {
+      const s = map[k];
+      const totalMarks = Math.round(s.total * s.marks * 100) / 100;
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><code>' + escapeHtml(k) + '</code></td>' +
+        '<td><strong>' + escapeHtml(s.name) + '</strong></td>' +
+        '<td>' + s.total + '</td>' +
+        '<td>' + s.mins + ' mins</td>' +
+        '<td>' + s.marks + '</td>' +
+        '<td><strong>' + totalMarks + '</strong></td>' +
+        '<td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="removeSubject(\'' + escapeHtml(k) + '\')">Remove</button></td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  async function addNewSubject() {
+    if (!currentTeacher || currentTeacher.subject !== "all") {
+      alert("Only Admin login can add subjects.");
+      return;
+    }
+
+    const rawKey = document.getElementById("new-s-key").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+    const name = document.getElementById("new-s-name").value.trim();
+    const total = parseInt(document.getElementById("new-s-total").value, 10) || 60;
+    const mins = parseInt(document.getElementById("new-s-mins").value, 10) || 80;
+    const marks = parseFloat(document.getElementById("new-s-marks").value) || 0.5;
+
+    if (!rawKey || !name) {
+      alert("Please enter both a Subject Code (e.g. eng) and Subject Title (e.g. English (SSC-I)).");
+      return;
+    }
+
+    const map = getSubjectsMap();
+    if (map[rawKey]) {
+      alert("Subject code '" + rawKey + "' already exists. Choose a different code.");
+      return;
+    }
+
+    if (!db.subjects) db.subjects = {};
+    db.subjects[rawKey] = {
+      name: name,
+      total: total,
+      mins: mins,
+      marks: marks,
+      stimStart: Math.ceil(total * 0.67)
+    };
+    if (!db.banks[rawKey]) {
+      db.banks[rawKey] = [
+        { q: "Sample question for " + name + " (Edit or replace in Tab 1)", opts: ["Option A", "Option B", "Option C", "Option D"], ans: 0, stimulus: "" }
+      ];
+    }
+    saveCachedDatabase();
+    populateSubjectDropdowns();
+    renderSubjectsTable();
+
+    document.getElementById("new-s-key").value = "";
+    document.getElementById("new-s-name").value = "";
+
+    if (getCloudUrl()) {
+      await postToGoogleDrive({
+        action: "add_subject",
+        key: rawKey,
+        name: name,
+        total: total,
+        mins: mins,
+        marks: marks
+      });
+      renderSubjectsTable();
+    }
+
+    alert("Subject '" + name + "' added! It is now available in the Student Login list and Teacher panels.");
+  }
+
+  async function removeSubject(key) {
+    if (!currentTeacher || currentTeacher.subject !== "all") {
+      alert("Only Admin login can remove subjects.");
+      return;
+    }
+    const map = getSubjectsMap();
+    if (Object.keys(map).length <= 1) {
+      alert("At least one subject must remain in the system.");
+      return;
+    }
+    const subjName = map[key] ? map[key].name : key;
+    if (!confirm("Remove subject '" + subjName + "' from the portal?")) return;
+
+    delete db.subjects[key];
+    saveCachedDatabase();
+    populateSubjectDropdowns();
+    renderSubjectsTable();
+
+    if (getCloudUrl()) {
+      await postToGoogleDrive({ action: "delete_subject", key: key });
+      renderSubjectsTable();
+    }
+  }
+
+  // =========================================================================
+  // TEACHER ACCOUNTS & PASSWORD MANAGEMENT
+  // =========================================================================
   function renderTeacherAccounts() {
     if (!db.teachers || db.teachers.length === 0) {
       db.teachers = JSON.parse(JSON.stringify(FALLBACK_DB.teachers));
@@ -1275,7 +1576,7 @@
 
       const subjLabel = (t.subject === "all")
         ? "All Subjects (Head Admin)"
-        : (SUBJECT_META[t.subject] ? SUBJECT_META[t.subject].name : t.subject);
+        : getSubjectMeta(t.subject).name;
 
       const tr = document.createElement("tr");
       tr.innerHTML =
@@ -1388,7 +1689,6 @@
       return;
     }
 
-    // Clone the current document and reset screen visibility so the downloaded file ALWAYS opens on the Main Login Page!
     const clonedHtml = document.documentElement.cloneNode(true);
     const loginDiv = clonedHtml.querySelector("#screen-login");
     const teacherDiv = clonedHtml.querySelector("#screen-teacher");
@@ -1419,14 +1719,14 @@
   }
 
   function exportResultsCSV() {
-    const results = getFilteredResults();
-    if (results.length === 0) {
+    const items = getFilteredResultsWithIndices();
+    if (items.length === 0) {
       alert("No student results available to export yet.");
       return;
     }
     const lines = ["Date,Roll Number,Student Name,Subject,Correct,Wrong,Unattempted,Obtained Marks,Max Marks,Percentage"];
-    for (let i = 0; i < results.length; i++) {
-      const r = results[i];
+    for (let i = 0; i < items.length; i++) {
+      const r = items[i].r;
       lines.push(
         '"' + r.date + '","' + r.roll + '","' + r.name + '","' + r.subject + '",' +
         r.correct + ',' + r.wrong + ',' + r.unattempted + ',' + r.obtained + ',' + r.maxMarks + ',' + r.percent + '%'
@@ -1445,17 +1745,19 @@
   // =========================================================================
   function updateRuleText() {
     const key = document.getElementById("sel-subject").value;
-    const meta = SUBJECT_META[key];
-    const totalMarks = Math.round(meta.total * meta.marks);
+    const meta = getSubjectMeta(key);
+    const totalMarks = Math.round(meta.total * meta.marks * 100) / 100;
     document.getElementById("rule-banner").innerHTML =
       meta.total + " MCQs &nbsp;|&nbsp; " + meta.mins + " Minutes &nbsp;|&nbsp; " + meta.marks + " Marks Each (Total: " + totalMarks + " Marks)";
   }
 
   function buildStudentPaper(key) {
-    const meta = SUBJECT_META[key];
+    const meta = getSubjectMeta(key);
     let teacherBank = db.banks[key] || [];
     if (teacherBank.length === 0) {
-      teacherBank = FALLBACK_DB.banks[key] || [];
+      teacherBank = FALLBACK_DB.banks[key] || [
+        { q: "Sample Question for " + meta.name, opts: ["Option A", "Option B", "Option C", "Option D"], ans: 0, stimulus: "" }
+      ];
     }
 
     const paper = [];
@@ -1495,7 +1797,7 @@
     examState.rollNo = sRoll;
     examState.subjectKey = document.getElementById("sel-subject").value;
 
-    const meta = SUBJECT_META[examState.subjectKey];
+    const meta = getSubjectMeta(examState.subjectKey);
     examState.questions = buildStudentPaper(examState.subjectKey);
     examState.currentIdx = 0;
     examState.answers = {};
@@ -1530,7 +1832,7 @@
   function loadQuestion(idx) {
     examState.currentIdx = idx;
     const qObj = examState.questions[idx];
-    const meta = SUBJECT_META[examState.subjectKey];
+    const meta = getSubjectMeta(examState.subjectKey);
 
     document.getElementById("q-num-label").innerText = "Question " + (idx + 1) + " of " + examState.questions.length;
 
@@ -1638,9 +1940,9 @@
   }
 
   async function finishExam() {
-    const meta = SUBJECT_META[examState.subjectKey];
+    const meta = getSubjectMeta(examState.subjectKey);
     const totalQ = examState.questions.length;
-    const maxMarks = Math.round(totalQ * meta.marks);
+    const maxMarks = Math.round(totalQ * meta.marks * 100) / 100;
     let correct = 0;
     let answeredCount = 0;
 
@@ -1707,7 +2009,7 @@
       }
     } else {
       banner.innerText = "Exam evaluated (Local Mode).";
-      msgBox.innerText = "Google Drive sync is not connected yet. Ask your Admin to link Google Drive in Tab 4.";
+      msgBox.innerText = "Google Drive sync is not connected yet. Ask your Admin to link Google Drive in Tab 5.";
     }
   }
 
@@ -1718,6 +2020,5 @@
     showScreen("screen-login");
   }
 </script>
-
-
-</body></html>
+</body>
+</html>
