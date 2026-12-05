@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FBISE SSC-I Computer-Based Test (CBT) - Web Portal</title>
+<title>FBISE SSC-I Computer-Based Test (CBT) - Live Google Drive Connected Portal</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
   body { background-color: #F1F5F9; color: #0F172A; min-height: 100vh; }
 
-  /* Header */
   .top-header {
     background-color: #065F46;
     color: #FFFFFF;
@@ -22,6 +20,22 @@
   .top-header-left h1 { font-size: 19px; letter-spacing: 0.3px; margin-bottom: 3px; }
   .top-header-left p { font-size: 12px; color: #D1FAE5; }
 
+  .status-pill {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #047857;
+    border: 1px solid #34D399;
+    color: #FFFFFF;
+  }
+  .status-offline {
+    background: #92400E;
+    border-color: #FBBF24;
+    color: #FEF3C7;
+  }
+
   .btn-header-switch {
     background: #047857;
     color: #FFFFFF;
@@ -34,7 +48,6 @@
   }
   .btn-header-switch:hover { background: #064E3B; }
 
-  /* Portal Cards */
   .center-wrapper { padding: 34px 16px; }
   .portal-card {
     background: #FFFFFF;
@@ -98,6 +111,7 @@
     cursor: pointer;
   }
   .btn-primary:hover { background: #047857; }
+  .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; }
 
   .btn-secondary {
     background: #E2E8F0;
@@ -135,7 +149,6 @@
   }
   .btn-danger:hover { background: #B91C1C; }
 
-  /* Teacher Dashboard */
   .teacher-container { padding: 20px 24px; max-width: 1360px; margin: 0 auto; }
   .teacher-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .t-tab-btn {
@@ -226,7 +239,6 @@
     font-size: 13px;
   }
 
-  /* Student Exam Screen */
   .exam-bar {
     background: #0F172A;
     color: #FFFFFF;
@@ -361,11 +373,14 @@
     border-radius: 6px;
     margin: 16px 0;
   }
-  .sync-box {
-    background: #F8FAFC;
-    border: 1px solid #CBD5E1;
-    border-radius: 5px;
-    padding: 12px;
+  .info-callout {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1E3A8A;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
     margin-bottom: 16px;
   }
   .hidden { display: none !important; }
@@ -374,36 +389,39 @@
 <body>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 1: UNIFIED PORTAL LOGIN (STUDENT PANEL & TEACHER PANEL)        -->
+  <!-- SCREEN 1: MAIN PORTAL LOGIN (STUDENT EXAM PANEL & TEACHER LOGIN)      -->
   <!-- ===================================================================== -->
-  <div id="screen-login">
+  <div id="screen-login" class="">
     <div class="top-header">
       <div class="top-header-left">
         <h1>FEDERAL BOARD OF INTERMEDIATE &amp; SECONDARY EDUCATION (FBISE)</h1>
-        <p>SSC-I Section-A Computer-Based Test (CBT) &mdash; Online Examination Portal</p>
+        <p>SSC-I Section-A Computer-Based Test (CBT) — Live Cloud Connected Portal</p>
+      </div>
+      <div>
+        <span id="cloud-status-badge" class="status-pill">● Live Google Drive Connected</span>
       </div>
     </div>
 
     <div class="center-wrapper">
       <div class="portal-card">
         <div class="role-tabs">
-          <button id="tab-role-student" class="role-tab role-tab-active" onclick="switchLoginRole('student')">Student Exam Panel</button>
-          <button id="tab-role-teacher" class="role-tab" onclick="switchLoginRole('teacher')">Teacher Login Panel</button>
+          <button id="tab-role-student" class="role-tab" onclick="switchLoginRole('student')">Student Exam Panel</button>
+          <button id="tab-role-teacher" class="role-tab role-tab-active" onclick="switchLoginRole('teacher')">Teacher Login Panel</button>
         </div>
 
         <!-- Student Login Form -->
-        <div id="form-student-login">
+        <div id="form-student-login" class="hidden">
           <h2>Student Exam Login</h2>
-          <p class="sub">Enter your details below to start your Section-A MCQ paper.</p>
+          <p class="sub">Enter your details below to start your Section-A MCQ paper from any mobile or computer.</p>
 
           <div class="form-group">
             <label>Student Full Name:</label>
-            <input type="text" id="inp-name" placeholder="Enter your full name" />
+            <input type="text" id="inp-name" placeholder="Enter your full name">
           </div>
 
           <div class="form-group">
             <label>FBISE Roll Number:</label>
-            <input type="text" id="inp-roll" placeholder="e.g. 2027-SSC-1045" />
+            <input type="text" id="inp-roll" placeholder="e.g. 2027-SSC-1045">
           </div>
 
           <div class="form-group">
@@ -421,68 +439,68 @@
             60 MCQs &nbsp;|&nbsp; 80 Minutes &nbsp;|&nbsp; 0.5 Marks Each (Total: 30 Marks)
           </div>
 
-          <button class="btn-primary" onclick="startExam()">START EXAM NOW &rarr;</button>
+          <button class="btn-primary" id="btn-start-exam" onclick="startExam()">START EXAM NOW →</button>
         </div>
 
         <!-- Teacher Login Form -->
-        <div id="form-teacher-login" class="hidden">
+        <div id="form-teacher-login" class="">
           <h2>Individual Teacher Login</h2>
-          <p class="sub">Log in with your subject teacher username and password to manage MCQs, review results, and export updated site code.</p>
+          <p class="sub">Log in with your subject teacher username and password. All changes and student results sync automatically with Google Drive.</p>
 
           <div class="form-group">
             <label>Teacher Username:</label>
-            <input type="text" id="t-username" placeholder="e.g. cs_teacher, phy_teacher, chem_teacher..." />
+            <input type="text" id="t-username" placeholder="e.g. cs_teacher, phy_teacher, or 123">
           </div>
 
           <div class="form-group">
             <label>Password:</label>
-            <input type="password" id="t-password" placeholder="Enter your teacher password" />
+            <input type="password" id="t-password" placeholder="Enter your password">
           </div>
 
-          <button class="btn-primary" onclick="loginTeacher()">LOGIN TO MY TEACHER PANEL &rarr;</button>
+          <button class="btn-primary" onclick="loginTeacher()">LOGIN TO MY TEACHER PANEL →</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 2: TEACHER PANEL (SUBJECT-SPECIFIC + GITHUB SYNC EXPORT)       -->
+  <!-- SCREEN 2: TEACHER PANEL (LIVE GOOGLE DRIVE SYNCED)                    -->
   <!-- ===================================================================== -->
   <div id="screen-teacher" class="hidden">
     <div class="top-header">
       <div class="top-header-left">
-        <h1 id="t-panel-title">FBISE CBT &mdash; TEACHER PANEL</h1>
-        <p id="t-panel-subtitle">Logged in as Subject Teacher</p>
+        <h1 id="t-panel-title">FBISE CBT — EXAM CONTROLLER / ADMIN PANEL</h1>
+        <p id="t-panel-subtitle">Logged in as: Exam Controller / Admin (All 5 Subjects &amp; Google Drive Sync)</p>
       </div>
-      <div class="top-header-right">
-        <button class="btn-header-switch" onclick="logoutTeacher()">Logout &rarr;</button>
+      <div class="top-header-right" style="display:flex; gap:8px; align-items:center;">
+        <button class="btn-header-switch" onclick="syncFromGoogleDrive(true)">↻ Refresh from Google Drive</button>
+        <button class="btn-header-switch" onclick="logoutTeacher()">Logout →</button>
       </div>
     </div>
 
     <div class="teacher-container">
       <div class="teacher-nav">
-        <button id="t-nav-mcq" class="t-tab-btn t-tab-active" onclick="switchTeacherTab('mcq')">1. Create &amp; Manage My MCQs</button>
-        <button id="t-nav-results" class="t-tab-btn" onclick="switchTeacherTab('results')">2. Student Exam Results (<span id="res-count-badge">0</span>)</button>
+        <button id="t-nav-mcq" class="t-tab-btn" onclick="switchTeacherTab('mcq')">1. Create &amp; Manage My MCQs</button>
+        <button id="t-nav-results" class="t-tab-btn" onclick="switchTeacherTab('results')">2. Live Student Results (<span id="res-count-badge">0</span>)</button>
         <button id="t-nav-accounts" class="t-tab-btn" onclick="switchTeacherTab('accounts')">3. Teacher Accounts &amp; Passwords</button>
-        <button id="t-nav-publish" class="t-tab-btn" onclick="switchTeacherTab('publish')" style="border-color:#059669; color:#065F46;">4. Save All Data Inside Code (For GitHub)</button>
+        <button id="t-nav-drive" class="t-tab-btn t-tab-active" onclick="switchTeacherTab('drive')" style="border-color:#1D4ED8; color:#1D4ED8;">4. Connect Google Drive (One-Time Setup)</button>
       </div>
 
       <!-- TAB 1: CREATE & MANAGE MCQs -->
-      <div id="teacher-tab-mcq">
+      <div id="teacher-tab-mcq" class="hidden">
         <div class="two-col-grid">
-          <!-- Left: Add New MCQ Form -->
           <div class="col-left">
             <div class="card-panel">
               <div class="panel-title">Add New MCQ Question</div>
 
               <div class="form-group">
                 <label>Assigned Subject:</label>
-                <select id="t-subj-select" onchange="renderTeacherQuestionList()">
-                  <option value="cs">Computer Science (SSC-I) &mdash; 60 MCQs / 80 Mins</option>
-                  <option value="phy">Physics (SSC-I) &mdash; 60 MCQs / 80 Mins</option>
-                  <option value="chem">Chemistry (SSC-I) &mdash; 60 MCQs / 80 Mins</option>
-                  <option value="bio">Biology (SSC-I) &mdash; 60 MCQs / 80 Mins</option>
-                  <option value="math">Mathematics (SSC-I) &mdash; 48 MCQs / 70 Mins</option>
+                <select id="t-subj-select" onchange="renderTeacherQuestionList()" class="">
+                  <option value="cs">Computer Science (SSC-I) — 60 MCQs / 80 Mins</option>
+                  <option value="phy">Physics (SSC-I) — 60 MCQs / 80 Mins</option>
+                  <option value="chem">Chemistry (SSC-I) — 60 MCQs / 80 Mins</option>
+                  <option value="bio">Biology (SSC-I) — 60 MCQs / 80 Mins</option>
+                  <option value="math">Mathematics (SSC-I) — 48 MCQs / 70 Mins</option>
                 </select>
                 <div id="t-locked-subject-display" class="subject-pill hidden"></div>
               </div>
@@ -500,19 +518,19 @@
               <div class="opt-grid">
                 <div class="form-group">
                   <label>Option A:</label>
-                  <input type="text" id="t-opt-a" placeholder="Option A text" />
+                  <input type="text" id="t-opt-a" placeholder="Option A text">
                 </div>
                 <div class="form-group">
                   <label>Option B:</label>
-                  <input type="text" id="t-opt-b" placeholder="Option B text" />
+                  <input type="text" id="t-opt-b" placeholder="Option B text">
                 </div>
                 <div class="form-group">
                   <label>Option C:</label>
-                  <input type="text" id="t-opt-c" placeholder="Option C text" />
+                  <input type="text" id="t-opt-c" placeholder="Option C text">
                 </div>
                 <div class="form-group">
                   <label>Option D:</label>
-                  <input type="text" id="t-opt-d" placeholder="Option D text" />
+                  <input type="text" id="t-opt-d" placeholder="Option D text">
                 </div>
               </div>
 
@@ -526,20 +544,19 @@
                 </select>
               </div>
 
-              <button class="btn-primary" onclick="addTeacherMCQ()">+ Save MCQ to My Subject Bank</button>
+              <button class="btn-primary" id="btn-save-mcq" onclick="addTeacherMCQ()">+ Save MCQ to Google Drive</button>
             </div>
           </div>
 
-          <!-- Right: Current Question Bank Table -->
           <div class="col-right">
             <div class="card-panel">
               <div class="panel-title">
-                <span id="t-bank-header">Saved Questions in Bank</span>
+                <span id="t-bank-header">Computer Science (SSC-I) (5 / 60 MCQs)</span>
                 <button class="btn-danger" style="padding:4px 10px; font-size:12px;" onclick="clearSubjectQuestions()">Clear All in Subject</button>
               </div>
 
               <p style="font-size:12px; color:#475569; margin-bottom:12px;">
-                All MCQs are stored directly inside the code (<strong>EMBEDDED_DB</strong>) and saved locally in your browser. To publish new MCQs to all students on GitHub, use <strong>Tab 4</strong>.
+                Every MCQ saved here is stored directly in your <strong>Google Drive Sheet</strong> and appears instantly on every student's mobile phone and computer.
               </p>
 
               <div class="table-scroll" style="max-height:460px; overflow-y:auto;">
@@ -552,7 +569,7 @@
                       <th style="width:70px;">Action</th>
                     </tr>
                   </thead>
-                  <tbody id="t-question-tbody"></tbody>
+                  <tbody id="t-question-tbody"><tr><td><strong>1</strong></td><td><strong>Which step of problem solving involves breaking a complex problem into smaller, manageable sub-problems?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> Decomposition &nbsp;|&nbsp; <strong>B:</strong> Abstraction<br><strong>C:</strong> Pattern Recognition &nbsp;|&nbsp; <strong>D:</strong> Debugging</div></td><td><span class="badge-ans">Option A</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(0)">Delete</button></td></tr><tr><td><strong>2</strong></td><td><strong>In a flowchart, which symbol represents a decision or conditional branching (Yes/No)?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> Oval &nbsp;|&nbsp; <strong>B:</strong> Rectangle<br><strong>C:</strong> Diamond &nbsp;|&nbsp; <strong>D:</strong> Parallelogram</div></td><td><span class="badge-ans">Option C</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(1)">Delete</button></td></tr><tr><td><strong>3</strong></td><td><strong>Which number system uses base-16 and digits 0-9 along with letters A-F?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> Binary &nbsp;|&nbsp; <strong>B:</strong> Octal<br><strong>C:</strong> Decimal &nbsp;|&nbsp; <strong>D:</strong> Hexadecimal</div></td><td><span class="badge-ans">Option D</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(2)">Delete</button></td></tr><tr><td><strong>4</strong></td><td><strong>In HTML5, which tag defines the largest heading on a webpage?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> &lt;h6&gt; &nbsp;|&nbsp; <strong>B:</strong> &lt;head&gt;<br><strong>C:</strong> &lt;h1&gt; &nbsp;|&nbsp; <strong>D:</strong> &lt;header&gt;</div></td><td><span class="badge-ans">Option C</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(3)">Delete</button></td></tr><tr><td><strong>5</strong></td><td><strong>What is the output of the Python expression: 15 // 4?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> 3.75 &nbsp;|&nbsp; <strong>B:</strong> 3<br><strong>C:</strong> 4 &nbsp;|&nbsp; <strong>D:</strong> 1</div></td><td><span class="badge-ans">Option B</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(4)">Delete</button></td></tr></tbody>
                 </table>
               </div>
             </div>
@@ -564,18 +581,11 @@
       <div id="teacher-tab-results" class="hidden">
         <div class="card-panel">
           <div class="panel-title">
-            <span id="t-results-heading">Submitted Student Results</span>
+            <span id="t-results-heading">All Submitted Student Results (All Subjects)</span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-blue" style="padding:5px 12px; font-size:12px;" onclick="toggleImportResultBox()">+ Import Student Result Code</button>
+              <button class="btn-blue" style="padding:5px 12px; font-size:12px;" onclick="syncFromGoogleDrive(true)">↻ Refresh Live Results</button>
               <button class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="exportResultsCSV()">Export Results to CSV (Excel)</button>
             </div>
-          </div>
-
-          <!-- Optional box to import result codes sent by students from remote devices -->
-          <div id="import-result-box" class="sync-box hidden">
-            <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:6px;">Paste Student Result Code (from remote device submissions):</label>
-            <textarea id="inp-import-code" rows="2" style="width:100%; padding:8px; border:1px solid #94A3B8; border-radius:4px; font-family:Consolas, monospace; font-size:12px; margin-bottom:8px;" placeholder="Paste the FBISE-RES:... code here"></textarea>
-            <button class="btn-primary" style="width:auto; padding:7px 14px; font-size:13px;" onclick="importStudentResultCode()">Add to Results Table</button>
           </div>
 
           <div class="table-scroll">
@@ -593,7 +603,7 @@
                   <th>Percentage</th>
                 </tr>
               </thead>
-              <tbody id="t-results-tbody"></tbody>
+              <tbody id="t-results-tbody"><tr><td colspan="9" style="text-align:center; color:#64748B; padding:22px;">No student exams submitted for this subject yet.</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -601,18 +611,52 @@
 
       <!-- TAB 3: TEACHER ACCOUNTS & PASSWORD MANAGEMENT -->
       <div id="teacher-tab-accounts" class="hidden">
-        <div class="card-panel" style="max-width:820px;">
+        <div class="card-panel" style="max-width:960px;">
           <div class="panel-title">
-            <span id="t-acc-title">Manage Teacher Login Credentials</span>
+            <span id="t-acc-title">All Teacher Login Accounts (Admin Control)</span>
           </div>
           <p style="font-size:13px; color:#475569; margin-bottom:16px;">
-            Each teacher logs in with their own Username and Password. After changing a password, download the updated <strong>index.html</strong> in Tab 4 if you want it saved permanently on GitHub.
+            Edit existing teacher usernames and passwords below, or add a new teacher account. All changes sync directly to the <strong>Teachers</strong> tab in your Google Sheet.
           </p>
+
+          <!-- Add New Teacher Form (Visible to Admin) -->
+          <div id="add-teacher-box" style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:14px; margin-bottom:18px;" class="">
+            <div style="font-weight:bold; font-size:14px; margin-bottom:10px; color:#0F172A;">+ Add New Teacher Account</div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px; align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Subject:</label>
+                <select id="new-t-subject">
+                  <option value="cs">Computer Science</option>
+                  <option value="phy">Physics</option>
+                  <option value="chem">Chemistry</option>
+                  <option value="bio">Biology</option>
+                  <option value="math">Mathematics</option>
+                  <option value="all">All Subjects (Admin)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Teacher Name:</label>
+                <input type="text" id="new-t-name" placeholder="e.g. Sir Ali">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Username / ID:</label>
+                <input type="text" id="new-t-user" placeholder="e.g. ali_cs">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Password:</label>
+                <input type="text" id="new-t-pass" placeholder="e.g. pass123">
+              </div>
+              <div>
+                <button class="btn-primary" style="padding:9px 12px; font-size:13px;" onclick="addNewTeacherAccount()">+ Add Teacher</button>
+              </div>
+            </div>
+          </div>
 
           <div class="table-scroll">
             <table class="data-table">
               <thead>
                 <tr>
+                  <th>Teacher ID</th>
                   <th>Teacher Role / Subject</th>
                   <th>Teacher Name</th>
                   <th>Username</th>
@@ -620,30 +664,31 @@
                   <th style="width:90px;">Action</th>
                 </tr>
               </thead>
-              <tbody id="t-accounts-tbody"></tbody>
+              <tbody id="t-accounts-tbody"><tr><td><code>t_cs</code></td><td><strong>Computer Science (SSC-I)</strong></td><td><input type="text" id="acc-name-0" value="Computer Science Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-0" value="cs_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-0" value="cs123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(0)">Save</button></td></tr><tr><td><code>t_phy</code></td><td><strong>Physics (SSC-I)</strong></td><td><input type="text" id="acc-name-1" value="Physics Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-1" value="phy_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-1" value="phy123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(1)">Save</button></td></tr><tr><td><code>t_chem</code></td><td><strong>Chemistry (SSC-I)</strong></td><td><input type="text" id="acc-name-2" value="Chemistry Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-2" value="chem_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-2" value="chem123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(2)">Save</button></td></tr><tr><td><code>t_bio</code></td><td><strong>Biology (SSC-I)</strong></td><td><input type="text" id="acc-name-3" value="Biology Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-3" value="bio_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-3" value="bio123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(3)">Save</button></td></tr><tr><td><code>t_math</code></td><td><strong>Mathematics (SSC-I)</strong></td><td><input type="text" id="acc-name-4" value="Mathematics Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-4" value="math_teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-4" value="math123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(4)">Save</button></td></tr><tr><td><code>t_admin</code></td><td><strong>All Subjects (Head Admin)</strong></td><td><input type="text" id="acc-name-5" value="Exam Controller / Admin" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-5" value="123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-5" value="qwer" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(5)">Save</button></td></tr></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 4: SAVE ALL DATA INSIDE CODE (FOR GITHUB PAGES) -->
-      <div id="teacher-tab-publish" class="hidden">
+      <!-- TAB 4: GOOGLE DRIVE CONNECTION SETUP -->
+      <div id="teacher-tab-drive" class="">
         <div class="card-panel" style="max-width:820px;">
           <div class="panel-title">
-            <span>Embed All MCQs, Passwords &amp; Results Directly Inside <code>index.html</code></span>
+            <span>Connect Website to Your Google Drive (Real-Time Multi-Device Sync)</span>
           </div>
-          <p style="font-size:13px; color:#334155; line-height:1.55; margin-bottom:16px;">
-            Because GitHub Pages hosts static code with <strong>no external database files</strong>, all your questions, teacher accounts, and student results are stored inside the <code>EMBEDDED_DB</code> block inside <code>index.html</code> itself. Whenever you add new MCQs or import results, click below to download or copy the updated <code>index.html</code> and upload it to your GitHub repository.
-          </p>
 
-          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
-            <button class="btn-primary" style="width:auto;" onclick="downloadUpdatedIndexHtml()">Download Updated index.html (Ready for GitHub)</button>
-            <button class="btn-blue" onclick="copyUpdatedIndexHtml()">Copy Full index.html Code to Clipboard</button>
+          <div class="info-callout">
+            <strong>How this works:</strong> Once you paste your Google Apps Script Web App URL below and download the connected <code>index.html</code> to upload on GitHub, every student taking an exam on their mobile phone will send their score straight to your <strong>Google Drive Spreadsheet</strong>, and opening the site will always start on the clean Main Login Page.
           </div>
 
           <div class="form-group">
-            <label>Live Embedded Data Preview (Stored Inside Code):</label>
-            <textarea id="embedded-json-preview" rows="10" readonly style="font-family:Consolas, monospace; font-size:12px; background:#0F172A; color:#A7F3D0;"></textarea>
+            <label>Paste Your Google Apps Script Web App URL (ends with <code>/exec</code>):</label>
+            <input type="text" id="inp-cloud-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+            <button class="btn-primary" style="width:auto;" onclick="saveAndTestCloudUrl()">1. Save &amp; Test Connection</button>
+            <button class="btn-blue" onclick="downloadConnectedIndexHtml()">2. Download Connected index.html (Upload Once to GitHub)</button>
           </div>
         </div>
       </div>
@@ -677,11 +722,11 @@
 
           <div class="nav-footer">
             <div class="nav-left-btns">
-              <button class="btn-nav btn-prev" onclick="prevQuestion()">&larr; Previous</button>
+              <button class="btn-nav btn-prev" onclick="prevQuestion()">← Previous</button>
               <button class="btn-nav btn-clear" onclick="clearChoice()">Clear Choice</button>
-              <button class="btn-nav btn-review" onclick="toggleReview()">&#9733; Mark for Review</button>
+              <button class="btn-nav btn-review" onclick="toggleReview()">★ Mark for Review</button>
             </div>
-            <button class="btn-nav btn-next" onclick="nextQuestion()">Save &amp; Next &rarr;</button>
+            <button class="btn-nav btn-next" onclick="nextQuestion()">Save &amp; Next →</button>
           </div>
         </div>
       </div>
@@ -690,9 +735,9 @@
         <div class="card-panel">
           <div class="panel-title">Question Palette</div>
           <div style="font-size:11px; margin-bottom:10px; color:#475569;">
-            <span style="color:#059669; font-weight:bold; margin-right:8px;">&#9632; Answered</span>
-            <span style="color:#D97706; font-weight:bold; margin-right:8px;">&#9632; Review</span>
-            <span style="color:#64748B; font-weight:bold;">&#9633; Unanswered</span>
+            <span style="color:#059669; font-weight:bold; margin-right:8px;">■ Answered</span>
+            <span style="color:#D97706; font-weight:bold; margin-right:8px;">■ Review</span>
+            <span style="color:#64748B; font-weight:bold;">□ Unanswered</span>
           </div>
           <div class="palette-grid" id="palette-grid"></div>
         </div>
@@ -706,8 +751,8 @@
   <div id="screen-result" class="hidden">
     <div class="top-header">
       <div class="top-header-left">
-        <h1>FBISE SSC-I COMPUTER-BASED TEST &mdash; EXAM SUBMITTED</h1>
-        <p>Your answers have been evaluated and saved in the portal.</p>
+        <h1>FBISE SSC-I COMPUTER-BASED TEST — EXAM SUBMITTED</h1>
+        <p id="res-sync-banner">Syncing your result to Teacher's Google Drive...</p>
       </div>
     </div>
 
@@ -719,20 +764,14 @@
         <div class="score-highlight" id="res-score-box">Score: 0 / 30 Marks</div>
 
         <table class="data-table" style="margin-bottom:18px;">
-          <tr><td><strong>Total Questions</strong></td><td id="res-total">60</td></tr>
+          <tbody><tr><td><strong>Total Questions</strong></td><td id="res-total">60</td></tr>
           <tr><td><strong>Correct Answers</strong></td><td id="res-correct" style="color:#059669; font-weight:bold;">0</td></tr>
           <tr><td><strong>Wrong Answers</strong></td><td id="res-wrong" style="color:#DC2626; font-weight:bold;">0</td></tr>
           <tr><td><strong>Unattempted</strong></td><td id="res-unattempted">60</td></tr>
-        </table>
+        </tbody></table>
 
-        <div class="sync-box">
-          <label style="display:block; font-size:12px; font-weight:bold; color:#1E293B; margin-bottom:5px;">
-            Student Result Verification Code (Copy &amp; send to your Teacher if taking exam from home):
-          </label>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="res-receipt-code" readonly style="font-family:Consolas, monospace; font-size:11px; padding:6px;" />
-            <button class="btn-secondary" style="padding:6px 10px; font-size:12px;" onclick="copyReceiptCode()">Copy</button>
-          </div>
+        <div id="res-cloud-msg" class="rule-banner">
+          Result sent live to your Teacher's Google Drive Panel!
         </div>
 
         <button class="btn-primary" onclick="resetToLogin()">Return to Main Login Screen</button>
@@ -742,9 +781,14 @@
 
 <script>
   // =========================================================================
-  // EMBEDDED DATABASE (ALL DATA STORED DIRECTLY INSIDE THIS HTML FILE)
+  // GOOGLE DRIVE CLOUD CONNECTION URL
   // =========================================================================
-  const STORAGE_KEY = "FBISE_CBT_EMBEDDED_STATE_V1";
+  /*CLOUD_URL_START*/
+  const DEFAULT_CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbyOtjSdToAWZcMJ0wJn0z_Qbsx0o2HA1sDGvTXdfpAnrFjSV-jbZNuIT97-3mu2bAX4/exec";
+  /*CLOUD_URL_END*/
+
+  const STORAGE_KEY = "FBISE_CBT_CLOUD_CACHE_V2";
+  const URL_STORAGE_KEY = "FBISE_CBT_APPS_SCRIPT_URL";
 
   const SUBJECT_META = {
     cs:   { name: "Computer Science (SSC-I)", total: 60, mins: 80, marks: 0.5,  stimStart: 41 },
@@ -754,8 +798,7 @@
     math: { name: "Mathematics (SSC-I)",      total: 48, mins: 70, marks: 0.75, stimStart: 33 }
   };
 
-  /*EMBEDDED_DB_START*/
-  const EMBEDDED_DB = {
+  const FALLBACK_DB = {
     teachers: [
       { id: "t_cs",    name: "Computer Science Teacher", subject: "cs",   user: "cs_teacher",   pass: "cs123" },
       { id: "t_phy",   name: "Physics Teacher",          subject: "phy",  user: "phy_teacher",  pass: "phy123" },
@@ -797,10 +840,8 @@
     },
     results: []
   };
-  /*EMBEDDED_DB_END*/
 
-  // Merge embedded code data with any local session edits stored in browser memory
-  let db = loadDatabase();
+  let db = loadCachedDatabase();
   let currentTeacher = null;
 
   let examState = {
@@ -815,16 +856,26 @@
     timerId: null
   };
 
-  function loadDatabase() {
-    const base = JSON.parse(JSON.stringify(EMBEDDED_DB));
+  function getCloudUrl() {
+    if (DEFAULT_CLOUD_API_URL && DEFAULT_CLOUD_API_URL.trim().startsWith("http")) {
+      return DEFAULT_CLOUD_API_URL.trim();
+    }
+    try {
+      const saved = localStorage.getItem(URL_STORAGE_KEY);
+      if (saved && saved.trim().startsWith("http")) return saved.trim();
+    } catch (e) {}
+    return "";
+  }
+
+  function loadCachedDatabase() {
+    const base = JSON.parse(JSON.stringify(FALLBACK_DB));
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.banks && parsed.results) {
-          if (!parsed.teachers || parsed.teachers.length === 0) parsed.teachers = base.teachers;
-          for (const key of Object.keys(SUBJECT_META)) {
-            if (!parsed.banks[key]) parsed.banks[key] = base.banks[key] || [];
+          if (!parsed.teachers || parsed.teachers.length === 0) {
+            parsed.teachers = base.teachers;
           }
           return parsed;
         }
@@ -833,16 +884,110 @@
     return base;
   }
 
-  function saveDatabase() {
+  function saveCachedDatabase() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
     } catch (e) {}
+  }
+
+  function updateCloudBadge(isConnected, customText) {
+    const badge = document.getElementById("cloud-status-badge");
+    if (!badge) return;
+    if (isConnected) {
+      badge.className = "status-pill";
+      badge.innerText = customText || "● Live Google Drive Connected";
+    } else {
+      badge.className = "status-pill status-offline";
+      badge.innerText = customText || "● Local Mode (Link Google Drive in Admin Tab 4)";
+    }
+  }
+
+  async function syncFromGoogleDrive(showAlert) {
+    const url = getCloudUrl();
+    if (!url) {
+      updateCloudBadge(false);
+      if (showAlert) alert("Google Drive URL is not configured yet. Go to Tab 4 (Connect Google Drive) to paste your Apps Script URL.");
+      return false;
+    }
+
+    updateCloudBadge(true, "↻ Syncing with Google Drive...");
+    try {
+      const resp = await fetch(url + "?t=" + Date.now(), { method: "GET" });
+      const data = await resp.json();
+      if (data && data.ok) {
+        const serverTeachers = (Array.isArray(data.teachers) && data.teachers.length > 0)
+          ? data.teachers
+          : JSON.parse(JSON.stringify(FALLBACK_DB.teachers));
+
+        db = {
+          teachers: serverTeachers,
+          banks: data.banks || JSON.parse(JSON.stringify(FALLBACK_DB.banks)),
+          results: Array.isArray(data.results) ? data.results : []
+        };
+        saveCachedDatabase();
+        updateCloudBadge(true, "● Live Google Drive Connected");
+        if (currentTeacher) {
+          renderTeacherQuestionList();
+          renderTeacherResults();
+          renderTeacherAccounts();
+        }
+        if (showAlert) alert("Synced live data from Google Drive successfully!");
+        return true;
+      }
+    } catch (e) {
+      updateCloudBadge(false, "● Sync Error (Using Cached Data)");
+      if (showAlert) alert("Could not reach Google Drive URL. Check your internet connection or Web App permissions ('Anyone').");
+    }
+    return false;
+  }
+
+  async function postToGoogleDrive(payload) {
+    const url = getCloudUrl();
+    if (!url) return null;
+
+    try {
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json();
+      if (data && data.ok) {
+        const serverTeachers = (Array.isArray(data.teachers) && data.teachers.length > 0)
+          ? data.teachers
+          : db.teachers;
+        db = {
+          teachers: serverTeachers,
+          banks: data.banks || db.banks,
+          results: Array.isArray(data.results) ? data.results : db.results
+        };
+        saveCachedDatabase();
+        updateCloudBadge(true, "● Live Google Drive Connected");
+        return data;
+      }
+    } catch (e) {
+      updateCloudBadge(false, "● Offline / Sync Pending");
+    }
+    return null;
   }
 
   function escapeHtml(str) {
     if (!str) return "";
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+
+  // Always force Main Login Screen on initial load so downloaded copies never open stuck on Teacher Panel
+  window.addEventListener("DOMContentLoaded", () => {
+    showScreen("screen-login");
+    switchLoginRole("student");
+    const url = getCloudUrl();
+    if (url) {
+      document.getElementById("inp-cloud-url").value = url;
+      syncFromGoogleDrive(false);
+    } else {
+      updateCloudBadge(false);
+    }
+  });
 
   // =========================================================================
   // LOGIN ROLE SWITCHING & INDIVIDUAL TEACHER AUTHENTICATION
@@ -861,12 +1006,19 @@
     }
   }
 
-  function loginTeacher() {
+  async function loginTeacher() {
     const u = document.getElementById("t-username").value.trim();
     const p = document.getElementById("t-password").value;
-    db = loadDatabase();
 
-    const matched = db.teachers.find(t => t.user === u && t.pass === p);
+    if (getCloudUrl()) {
+      await syncFromGoogleDrive(false);
+    }
+
+    if (!db.teachers || db.teachers.length === 0) {
+      db.teachers = JSON.parse(JSON.stringify(FALLBACK_DB.teachers));
+    }
+
+    const matched = db.teachers.find(t => String(t.user) === u && String(t.pass) === p);
     if (!matched) {
       alert("Invalid Teacher Username or Password!");
       return;
@@ -881,7 +1033,7 @@
 
     if (currentTeacher.subject === "all") {
       document.getElementById("t-panel-title").innerText = "FBISE CBT — EXAM CONTROLLER / ADMIN PANEL";
-      document.getElementById("t-panel-subtitle").innerText = "Logged in as: " + currentTeacher.name + " (Full Access to All 5 Subjects & Teacher Accounts)";
+      document.getElementById("t-panel-subtitle").innerText = "Logged in as: " + currentTeacher.name + " (All 5 Subjects & Google Drive Sync)";
       subjSelect.className = "";
       lockedDisplay.className = "subject-pill hidden";
       document.getElementById("t-results-heading").innerText = "All Submitted Student Results (All Subjects)";
@@ -917,7 +1069,7 @@
   }
 
   // =========================================================================
-  // TEACHER PANEL: CREATE / DELETE MCQs, RESULTS, ACCOUNTS & GITHUB CODE EXPORT
+  // TEACHER PANEL: CREATE / DELETE MCQs, RESULTS, ACCOUNTS & GOOGLE DRIVE SETUP
   // =========================================================================
   function getActiveTeacherSubject() {
     if (currentTeacher && currentTeacher.subject !== "all") {
@@ -930,26 +1082,21 @@
     document.getElementById("t-nav-mcq").className = (tab === "mcq") ? "t-tab-btn t-tab-active" : "t-tab-btn";
     document.getElementById("t-nav-results").className = (tab === "results") ? "t-tab-btn t-tab-active" : "t-tab-btn";
     document.getElementById("t-nav-accounts").className = (tab === "accounts") ? "t-tab-btn t-tab-active" : "t-tab-btn";
-    document.getElementById("t-nav-publish").className = (tab === "publish") ? "t-tab-btn t-tab-active" : "t-tab-btn";
+    document.getElementById("t-nav-drive").className = (tab === "drive") ? "t-tab-btn t-tab-active" : "t-tab-btn";
 
     document.getElementById("teacher-tab-mcq").className = (tab === "mcq") ? "" : "hidden";
     document.getElementById("teacher-tab-results").className = (tab === "results") ? "" : "hidden";
     document.getElementById("teacher-tab-accounts").className = (tab === "accounts") ? "" : "hidden";
-    document.getElementById("teacher-tab-publish").className = (tab === "publish") ? "" : "hidden";
+    document.getElementById("teacher-tab-drive").className = (tab === "drive") ? "" : "hidden";
 
     if (tab === "results") {
-      db = loadDatabase();
       renderTeacherResults();
     } else if (tab === "accounts") {
-      db = loadDatabase();
       renderTeacherAccounts();
-    } else if (tab === "publish") {
-      document.getElementById("embedded-json-preview").value =
-        "const EMBEDDED_DB = " + JSON.stringify(db, null, 2) + ";";
     }
   }
 
-  function addTeacherMCQ() {
+  async function addTeacherMCQ() {
     const subj = getActiveTeacherSubject();
     const stim = document.getElementById("t-q-stimulus").value.trim();
     const qText = document.getElementById("t-q-text").value.trim();
@@ -964,15 +1111,34 @@
       return;
     }
 
-    if (!db.banks[subj]) db.banks[subj] = [];
-    db.banks[subj].push({
+    const btn = document.getElementById("btn-save-mcq");
+    btn.disabled = true;
+    btn.innerText = "Saving to Google Drive...";
+
+    const newMcq = {
       q: qText,
       opts: [optA, optB, optC, optD],
       ans: correctIdx,
       stimulus: stim
-    });
+    };
 
-    saveDatabase();
+    if (!db.banks[subj]) db.banks[subj] = [];
+    db.banks[subj].push(newMcq);
+    saveCachedDatabase();
+
+    if (getCloudUrl()) {
+      await postToGoogleDrive({
+        action: "add_mcq",
+        subject: subj,
+        q: qText,
+        opts: [optA, optB, optC, optD],
+        ans: correctIdx,
+        stimulus: stim
+      });
+    }
+
+    btn.disabled = false;
+    btn.innerText = "+ Save MCQ to Google Drive";
 
     document.getElementById("t-q-stimulus").value = "";
     document.getElementById("t-q-text").value = "";
@@ -983,23 +1149,33 @@
     document.getElementById("t-correct-opt").value = "0";
 
     renderTeacherQuestionList();
-    alert("MCQ added! Total questions in " + SUBJECT_META[subj].name + ": " + db.banks[subj].length);
+    alert("MCQ saved! Total questions in " + SUBJECT_META[subj].name + ": " + db.banks[subj].length);
   }
 
-  function deleteTeacherMCQ(idx) {
+  async function deleteTeacherMCQ(idx) {
     const subj = getActiveTeacherSubject();
-    if (confirm("Delete Question #" + (idx + 1) + "?")) {
-      db.banks[subj].splice(idx, 1);
-      saveDatabase();
+    if (!confirm("Delete Question #" + (idx + 1) + "?")) return;
+
+    db.banks[subj].splice(idx, 1);
+    saveCachedDatabase();
+    renderTeacherQuestionList();
+
+    if (getCloudUrl()) {
+      await postToGoogleDrive({ action: "delete_mcq", subject: subj, index: idx });
       renderTeacherQuestionList();
     }
   }
 
-  function clearSubjectQuestions() {
+  async function clearSubjectQuestions() {
     const subj = getActiveTeacherSubject();
-    if (confirm("Are you sure you want to delete ALL questions in " + SUBJECT_META[subj].name + "?")) {
-      db.banks[subj] = [];
-      saveDatabase();
+    if (!confirm("Are you sure you want to delete ALL questions in " + SUBJECT_META[subj].name + "?")) return;
+
+    db.banks[subj] = [];
+    saveCachedDatabase();
+    renderTeacherQuestionList();
+
+    if (getCloudUrl()) {
+      await postToGoogleDrive({ action: "clear_subject", subject: subj });
       renderTeacherQuestionList();
     }
   }
@@ -1011,13 +1187,13 @@
     const letters = ["A", "B", "C", "D"];
 
     document.getElementById("t-bank-header").innerText =
-      meta.name + " (" + list.length + " / " + meta.total + " Custom MCQs)";
+      meta.name + " (" + list.length + " / " + meta.total + " MCQs)";
 
     const tbody = document.getElementById("t-question-tbody");
     tbody.innerHTML = "";
 
     if (list.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#64748B; padding:18px;">No questions added yet. Use the form on the left to add your first MCQ.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#64748B; padding:18px;">No questions in this subject yet. Use the form on the left to add MCQs.</td></tr>';
       return;
     }
 
@@ -1079,38 +1255,16 @@
     }
   }
 
-  function toggleImportResultBox() {
-    const box = document.getElementById("import-result-box");
-    box.className = box.className.includes("hidden") ? "sync-box" : "sync-box hidden";
-  }
-
-  function importStudentResultCode() {
-    const raw = document.getElementById("inp-import-code").value.trim();
-    if (!raw.startsWith("FBISE-RES:")) {
-      alert("Invalid code. Please paste the full code starting with FBISE-RES:");
-      return;
-    }
-    try {
-      const b64 = raw.substring("FBISE-RES:".length);
-      const jsonStr = decodeURIComponent(escape(atob(b64)));
-      const rec = JSON.parse(jsonStr);
-      if (!rec.roll || !rec.name || !rec.subject) throw new Error("Missing fields");
-
-      db.results.push(rec);
-      saveDatabase();
-      document.getElementById("inp-import-code").value = "";
-      renderTeacherResults();
-      alert("Student result for " + rec.name + " (" + rec.roll + ") imported successfully!");
-    } catch (e) {
-      alert("Could not read result code. Make sure the entire code was copied without spaces.");
-    }
-  }
-
   function renderTeacherAccounts() {
+    if (!db.teachers || db.teachers.length === 0) {
+      db.teachers = JSON.parse(JSON.stringify(FALLBACK_DB.teachers));
+    }
+
     const tbody = document.getElementById("t-accounts-tbody");
     tbody.innerHTML = "";
 
     const isAdmin = (currentTeacher && currentTeacher.subject === "all");
+    document.getElementById("add-teacher-box").className = isAdmin ? "" : "hidden";
     document.getElementById("t-acc-title").innerText = isAdmin
       ? "All Teacher Login Accounts (Admin Control)"
       : "My Teacher Account Credentials";
@@ -1119,9 +1273,13 @@
       const t = db.teachers[i];
       if (!isAdmin && t.id !== currentTeacher.id) continue;
 
-      const subjLabel = (t.subject === "all") ? "All Subjects (Head Admin)" : SUBJECT_META[t.subject].name;
+      const subjLabel = (t.subject === "all")
+        ? "All Subjects (Head Admin)"
+        : (SUBJECT_META[t.subject] ? SUBJECT_META[t.subject].name : t.subject);
+
       const tr = document.createElement("tr");
       tr.innerHTML =
+        '<td><code>' + escapeHtml(t.id) + '</code></td>' +
         '<td><strong>' + escapeHtml(subjLabel) + '</strong></td>' +
         '<td><input type="text" id="acc-name-' + i + '" value="' + escapeHtml(t.name) + '" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;" /></td>' +
         '<td><input type="text" id="acc-user-' + i + '" value="' + escapeHtml(t.user) + '" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;" /></td>' +
@@ -1131,7 +1289,46 @@
     }
   }
 
-  function saveTeacherAccount(idx) {
+  async function addNewTeacherAccount() {
+    const subj = document.getElementById("new-t-subject").value;
+    const name = document.getElementById("new-t-name").value.trim();
+    const user = document.getElementById("new-t-user").value.trim();
+    const pass = document.getElementById("new-t-pass").value;
+
+    if (!name || !user || !pass) {
+      alert("Please fill in Teacher Name, Username/ID, and Password.");
+      return;
+    }
+
+    if (db.teachers.some(t => String(t.user) === user)) {
+      alert("Username '" + user + "' already exists. Choose a unique username.");
+      return;
+    }
+
+    const newId = "t_" + subj + "_" + Date.now().toString().slice(-4);
+    const newTeacher = { id: newId, name: name, subject: subj, user: user, pass: pass };
+    db.teachers.push(newTeacher);
+    saveCachedDatabase();
+
+    if (getCloudUrl()) {
+      await postToGoogleDrive({
+        action: "add_teacher",
+        id: newId,
+        name: name,
+        subject: subj,
+        user: user,
+        pass: pass
+      });
+    }
+
+    document.getElementById("new-t-name").value = "";
+    document.getElementById("new-t-user").value = "";
+    document.getElementById("new-t-pass").value = "";
+    renderTeacherAccounts();
+    alert("Added teacher account '" + name + "' (" + user + ") and saved to Google Drive!");
+  }
+
+  async function saveTeacherAccount(idx) {
     const newName = document.getElementById("acc-name-" + idx).value.trim();
     const newUser = document.getElementById("acc-user-" + idx).value.trim();
     const newPass = document.getElementById("acc-pass-" + idx).value;
@@ -1142,21 +1339,83 @@
     }
 
     for (let i = 0; i < db.teachers.length; i++) {
-      if (i !== idx && db.teachers[i].user === newUser) {
+      if (i !== idx && String(db.teachers[i].user) === newUser) {
         alert("Username '" + newUser + "' is already used by another teacher.");
         return;
       }
     }
 
+    const targetId = db.teachers[idx].id;
     db.teachers[idx].name = newName;
     db.teachers[idx].user = newUser;
     db.teachers[idx].pass = newPass;
-    saveDatabase();
+    saveCachedDatabase();
 
-    if (currentTeacher.id === db.teachers[idx].id) {
+    if (getCloudUrl()) {
+      await postToGoogleDrive({
+        action: "update_teacher",
+        id: targetId,
+        name: newName,
+        user: newUser,
+        pass: newPass
+      });
+    }
+
+    if (currentTeacher.id === targetId) {
       currentTeacher = db.teachers[idx];
     }
-    alert("Updated login credentials for " + newName + " successfully!");
+    renderTeacherAccounts();
+    alert("Updated login credentials for " + newName + " and synced to Google Drive!");
+  }
+
+  async function saveAndTestCloudUrl() {
+    const rawUrl = document.getElementById("inp-cloud-url").value.trim();
+    if (!rawUrl.startsWith("https://script.google.com/")) {
+      alert("Please enter a valid Google Apps Script Web App URL starting with https://script.google.com/");
+      return;
+    }
+    localStorage.setItem(URL_STORAGE_KEY, rawUrl);
+    const ok = await syncFromGoogleDrive(true);
+    if (ok) {
+      alert("Connected! Now click '2. Download Connected index.html' and upload that file to GitHub so all students and teachers connect automatically.");
+    }
+  }
+
+  function downloadConnectedIndexHtml() {
+    const currentUrl = document.getElementById("inp-cloud-url").value.trim() || getCloudUrl();
+    if (!currentUrl) {
+      alert("Please paste your Google Apps Script Web App URL first.");
+      return;
+    }
+
+    // Clone the current document and reset screen visibility so the downloaded file ALWAYS opens on the Main Login Page!
+    const clonedHtml = document.documentElement.cloneNode(true);
+    const loginDiv = clonedHtml.querySelector("#screen-login");
+    const teacherDiv = clonedHtml.querySelector("#screen-teacher");
+    const examDiv = clonedHtml.querySelector("#screen-exam");
+    const resultDiv = clonedHtml.querySelector("#screen-result");
+
+    if (loginDiv) loginDiv.className = "";
+    if (teacherDiv) teacherDiv.className = "hidden";
+    if (examDiv) examDiv.className = "hidden";
+    if (resultDiv) resultDiv.className = "hidden";
+
+    let fullDoc = "<!DOCTYPE html>\n" + clonedHtml.outerHTML;
+    const startMarker = "/*CLOUD_URL_START*/";
+    const endMarker = "/*CLOUD_URL_END*/";
+    const sIdx = fullDoc.indexOf(startMarker);
+    const eIdx = fullDoc.indexOf(endMarker);
+
+    if (sIdx !== -1 && eIdx !== -1) {
+      const replacement = startMarker + '\n  const DEFAULT_CLOUD_API_URL = ' + JSON.stringify(currentUrl) + ';\n  ';
+      fullDoc = fullDoc.substring(0, sIdx) + replacement + fullDoc.substring(eIdx);
+    }
+
+    const blob = new Blob([fullDoc], { type: "text/html;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "index.html";
+    link.click();
   }
 
   function exportResultsCSV() {
@@ -1181,41 +1440,6 @@
     link.click();
   }
 
-  // Generate a complete self-contained index.html with all current MCQs, teachers, and results embedded in code
-  function buildSelfContainedHtml() {
-    const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    const startMarker = "/*EMBEDDED_DB_START*/";
-    const endMarker = "/*EMBEDDED_DB_END*/";
-    const sIdx = fullDoc.indexOf(startMarker);
-    const eIdx = fullDoc.indexOf(endMarker);
-
-    if (sIdx === -1 || eIdx === -1) {
-      return fullDoc;
-    }
-
-    const cleanDbJson = JSON.stringify(db, null, 2);
-    const replacement = startMarker + "\n  const EMBEDDED_DB = " + cleanDbJson + ";\n  ";
-    return fullDoc.substring(0, sIdx) + replacement + fullDoc.substring(eIdx);
-  }
-
-  function downloadUpdatedIndexHtml() {
-    const updatedCode = buildSelfContainedHtml();
-    const blob = new Blob([updatedCode], { type: "text/html;charset=utf-8;" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "index.html";
-    link.click();
-  }
-
-  function copyUpdatedIndexHtml() {
-    const updatedCode = buildSelfContainedHtml();
-    navigator.clipboard.writeText(updatedCode).then(() => {
-      alert("Full index.html code (with all MCQs, accounts, and results embedded inside) copied to clipboard! Paste it directly into index.html on GitHub.");
-    }).catch(() => {
-      alert("Clipboard copy blocked by browser. Use the 'Download Updated index.html' button instead.");
-    });
-  }
-
   // =========================================================================
   // STUDENT EXAM ENGINE
   // =========================================================================
@@ -1228,11 +1452,10 @@
   }
 
   function buildStudentPaper(key) {
-    db = loadDatabase();
     const meta = SUBJECT_META[key];
     let teacherBank = db.banks[key] || [];
     if (teacherBank.length === 0) {
-      teacherBank = EMBEDDED_DB.banks[key] || [];
+      teacherBank = FALLBACK_DB.banks[key] || [];
     }
 
     const paper = [];
@@ -1249,13 +1472,24 @@
     return paper;
   }
 
-  function startExam() {
+  async function startExam() {
     const sName = document.getElementById("inp-name").value.trim();
     const sRoll = document.getElementById("inp-roll").value.trim();
     if (!sName || !sRoll) {
       alert("Please enter both your Full Name and Roll Number before starting the exam.");
       return;
     }
+
+    const btn = document.getElementById("btn-start-exam");
+    btn.disabled = true;
+    btn.innerText = "Loading Latest Questions...";
+
+    if (getCloudUrl()) {
+      await syncFromGoogleDrive(false);
+    }
+
+    btn.disabled = false;
+    btn.innerText = "START EXAM NOW →";
 
     examState.studentName = sName;
     examState.rollNo = sRoll;
@@ -1403,7 +1637,7 @@
     }
   }
 
-  function finishExam() {
+  async function finishExam() {
     const meta = SUBJECT_META[examState.subjectKey];
     const totalQ = examState.questions.length;
     const maxMarks = Math.round(totalQ * meta.marks);
@@ -1443,13 +1677,8 @@
       percent: pct
     };
 
-    db = loadDatabase();
     db.results.push(resultRecord);
-    saveDatabase();
-
-    // Generate compact receipt code so remote students can also share results with teacher
-    const receiptCode = "FBISE-RES:" + btoa(unescape(encodeURIComponent(JSON.stringify(resultRecord))));
-    document.getElementById("res-receipt-code").value = receiptCode;
+    saveCachedDatabase();
 
     document.getElementById("res-student-meta").innerText =
       examState.studentName + "  |  Roll No: " + examState.rollNo + "  |  " + meta.name;
@@ -1460,15 +1689,26 @@
     document.getElementById("res-wrong").innerText = wrong;
     document.getElementById("res-unattempted").innerText = unattempted;
 
-    showScreen("screen-result");
-  }
+    const banner = document.getElementById("res-sync-banner");
+    const msgBox = document.getElementById("res-cloud-msg");
 
-  function copyReceiptCode() {
-    const inp = document.getElementById("res-receipt-code");
-    inp.select();
-    navigator.clipboard.writeText(inp.value).then(() => {
-      alert("Result code copied! Send this code to your teacher.");
-    });
+    showScreen("screen-result");
+
+    if (getCloudUrl()) {
+      banner.innerText = "Sending your result to Google Drive...";
+      msgBox.innerText = "Syncing result with Teacher's Google Drive Sheet...";
+      const res = await postToGoogleDrive({ action: "submit_result", result: resultRecord });
+      if (res && res.ok) {
+        banner.innerText = "Result synced live to Teacher's Google Drive!";
+        msgBox.innerText = "✓ Result saved directly into Google Drive! Your teacher can view it on their computer immediately.";
+      } else {
+        banner.innerText = "Saved locally (Google Drive sync failed).";
+        msgBox.innerText = "Saved on this device, but could not reach Google Drive. Check internet connection.";
+      }
+    } else {
+      banner.innerText = "Exam evaluated (Local Mode).";
+      msgBox.innerText = "Google Drive sync is not connected yet. Ask your Admin to link Google Drive in Tab 4.";
+    }
   }
 
   function resetToLogin() {
@@ -1478,5 +1718,6 @@
     showScreen("screen-login");
   }
 </script>
-</body>
-</html>
+
+
+</body></html>
