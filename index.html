@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FBISE SSC-I Computer-Based Test (CBT) - Live Google Drive Connected Portal</title>
@@ -388,71 +387,72 @@
 </style>
 </head>
 <body>
+  <div style="background:#071324; color:#FBBF24; text-align:center; padding:6px 12px; font-size:12px; font-weight:700; letter-spacing:0.6px; border-bottom:1px solid #1E3A8A;">
+    Developed by NEXON(To the future) -By Muhammad Arham
+  </div>
 
   <!-- ===================================================================== -->
   <!-- SCREEN 1: MAIN PORTAL LOGIN (STUDENT EXAM PANEL & TEACHER LOGIN)      -->
   <!-- ===================================================================== -->
-  <div id="screen-login">
+  <div id="screen-login" class="">
     <div class="top-header">
       <div class="top-header-left">
         <h1>FEDERAL BOARD OF INTERMEDIATE &amp; SECONDARY EDUCATION (FBISE)</h1>
-        <p>SSC-I Computer-Based Test (CBT) &mdash; Live Cloud Connected Portal</p>
+        <p>SSC-I Computer-Based Test (CBT) — Live Cloud Connected Portal</p>
       </div>
       <div>
-        <span id="cloud-status-badge" class="status-pill status-offline">Checking Google Drive Sync...</span>
+        <span id="cloud-status-badge" class="status-pill">● Live Google Drive Connected</span>
       </div>
     </div>
 
     <div class="center-wrapper">
       <div class="portal-card">
         <div class="role-tabs">
-          <button id="tab-role-student" class="role-tab role-tab-active" onclick="switchLoginRole('student')">Student Exam Panel</button>
-          <button id="tab-role-teacher" class="role-tab" onclick="switchLoginRole('teacher')">Teacher Login Panel</button>
+          <button id="tab-role-student" class="role-tab" onclick="switchLoginRole('student')">Student Exam Panel</button>
+          <button id="tab-role-teacher" class="role-tab role-tab-active" onclick="switchLoginRole('teacher')">Teacher Login Panel</button>
         </div>
 
         <!-- Student Login Form -->
-        <div id="form-student-login">
+        <div id="form-student-login" class="hidden">
           <h2>Student Exam Login</h2>
           <p class="sub">Enter your details below to start your MCQ paper from any mobile or computer.</p>
 
           <div class="form-group">
             <label>Student Full Name:</label>
-            <input type="text" id="inp-name" placeholder="Enter your full name" />
+            <input type="text" id="inp-name" placeholder="Enter your full name">
           </div>
 
           <div class="form-group">
             <label>FBISE Roll Number:</label>
-            <input type="text" id="inp-roll" placeholder="e.g. 2027-SSC-1045" />
+            <input type="text" id="inp-roll" placeholder="e.g. 2027-SSC-1045">
           </div>
 
           <div class="form-group">
             <label>Select Subject Paper:</label>
-            <select id="sel-subject" onchange="updateRuleText()"></select>
+            <select id="sel-subject" onchange="updateRuleText()"><option value="cs">Computer Science (SSC-I)</option><option value="phy">Physics (SSC-I)</option><option value="chem">Chemistry (SSC-I)</option><option value="bio">Biology (SSC-I)</option><option value="math">Mathematics (SSC-I)</option></select>
           </div>
 
-          <div class="rule-banner" id="rule-banner">
-            60 MCQs &nbsp;|&nbsp; 80 Minutes &nbsp;|&nbsp; 0.5 Marks Each (Total: 30 Marks)
-          </div>
+          <div class="rule-banner" id="rule-banner">60 MCQs &nbsp;|&nbsp; 80 Minutes &nbsp;|&nbsp; 0.5 Marks Each (Total: 30 Marks)</div>
 
-          <button class="btn-primary" id="btn-start-exam" onclick="startExam()">START EXAM NOW &rarr;</button>
+          <button class="btn-primary" id="btn-start-exam" onclick="startExam()">START EXAM NOW →</button>
         </div>
 
         <!-- Teacher Login Form -->
-        <div id="form-teacher-login" class="hidden">
+        <div id="form-teacher-login" class="">
           <h2>Individual Teacher Login</h2>
           <p class="sub">Log in with your subject teacher username and password. All changes and student results sync automatically with Google Drive.</p>
 
           <div class="form-group">
             <label>Teacher Username:</label>
-            <input type="text" id="t-username" placeholder="e.g. cs_teacher, phy_teacher, or 123" />
+            <input type="text" id="t-username" placeholder="Enter your username">
           </div>
 
           <div class="form-group">
             <label>Password:</label>
-            <input type="password" id="t-password" placeholder="Enter your password" />
+            <input type="password" id="t-password" placeholder="Enter your password">
           </div>
 
-          <button class="btn-primary" onclick="loginTeacher()">LOGIN TO MY TEACHER PANEL &rarr;</button>
+          <button class="btn-primary" onclick="loginTeacher()">LOGIN TO MY TEACHER PANEL →</button>
         </div>
       </div>
     </div>
@@ -464,26 +464,26 @@
   <div id="screen-teacher" class="hidden">
     <div class="top-header">
       <div class="top-header-left">
-        <h1 id="t-panel-title">FBISE CBT &mdash; TEACHER PANEL</h1>
-        <p id="t-panel-subtitle">Logged in as Subject Teacher</p>
+        <h1 id="t-panel-title">FBISE CBT — EXAM CONTROLLER / ADMIN PANEL</h1>
+        <p id="t-panel-subtitle">Logged in as: Exam Controller / Admin (Full Admin Control)</p>
       </div>
       <div class="top-header-right" style="display:flex; gap:8px; align-items:center;">
-        <button class="btn-header-switch" onclick="syncFromGoogleDrive(true)">&#8635; Refresh from Google Drive</button>
-        <button class="btn-header-switch" onclick="logoutTeacher()">Logout &rarr;</button>
+        <button class="btn-header-switch" onclick="syncFromGoogleDrive(true)">↻ Refresh from Google Drive</button>
+        <button class="btn-header-switch" onclick="logoutTeacher()">Logout →</button>
       </div>
     </div>
 
     <div class="teacher-container">
       <div class="teacher-nav">
-        <button id="t-nav-mcq" class="t-tab-btn t-tab-active" onclick="switchTeacherTab('mcq')">1. Create &amp; Manage My MCQs</button>
-        <button id="t-nav-results" class="t-tab-btn" onclick="switchTeacherTab('results')">2. Live Student Results (<span id="res-count-badge">0</span>)</button>
+        <button id="t-nav-mcq" class="t-tab-btn" onclick="switchTeacherTab('mcq')">1. Create &amp; Manage My MCQs</button>
+        <button id="t-nav-results" class="t-tab-btn" onclick="switchTeacherTab('results')">2. Live Student Results (<span id="res-count-badge">1</span>)</button>
         <button id="t-nav-accounts" class="t-tab-btn" onclick="switchTeacherTab('accounts')">3. Teacher Accounts &amp; Passwords</button>
-        <button id="t-nav-subjects" class="t-tab-btn hidden" onclick="switchTeacherTab('subjects')">4. Manage Subjects (Admin)</button>
-        <button id="t-nav-drive" class="t-tab-btn" onclick="switchTeacherTab('drive')" style="border-color:#1D4ED8; color:#1D4ED8;">5. Connect Google Drive</button>
+        <button id="t-nav-subjects" class="t-tab-btn" onclick="switchTeacherTab('subjects')">4. Manage Subjects (Admin)</button>
+        <button id="t-nav-drive" class="t-tab-btn t-tab-active" onclick="switchTeacherTab('drive')" style="border-color:#1D4ED8; color:#1D4ED8;">5. Connect Google Drive</button>
       </div>
 
       <!-- TAB 1: CREATE & MANAGE MCQs -->
-      <div id="teacher-tab-mcq">
+      <div id="teacher-tab-mcq" class="hidden">
         <div class="two-col-grid">
           <div class="col-left">
             <div class="card-panel">
@@ -491,7 +491,7 @@
 
               <div class="form-group">
                 <label>Assigned Subject:</label>
-                <select id="t-subj-select" onchange="renderTeacherQuestionList()"></select>
+                <select id="t-subj-select" onchange="renderTeacherQuestionList()" class=""><option value="cs">Computer Science (SSC-I) — 60 MCQs / 80 Mins</option><option value="phy">Physics (SSC-I) — 60 MCQs / 80 Mins</option><option value="chem">Chemistry (SSC-I) — 60 MCQs / 80 Mins</option><option value="bio">Biology (SSC-I) — 60 MCQs / 80 Mins</option><option value="math">Mathematics (SSC-I) — 48 MCQs / 70 Mins</option></select>
                 <div id="t-locked-subject-display" class="subject-pill hidden"></div>
               </div>
 
@@ -508,19 +508,19 @@
               <div class="opt-grid">
                 <div class="form-group">
                   <label>Option A:</label>
-                  <input type="text" id="t-opt-a" placeholder="Option A text" />
+                  <input type="text" id="t-opt-a" placeholder="Option A text">
                 </div>
                 <div class="form-group">
                   <label>Option B:</label>
-                  <input type="text" id="t-opt-b" placeholder="Option B text" />
+                  <input type="text" id="t-opt-b" placeholder="Option B text">
                 </div>
                 <div class="form-group">
                   <label>Option C:</label>
-                  <input type="text" id="t-opt-c" placeholder="Option C text" />
+                  <input type="text" id="t-opt-c" placeholder="Option C text">
                 </div>
                 <div class="form-group">
                   <label>Option D:</label>
-                  <input type="text" id="t-opt-d" placeholder="Option D text" />
+                  <input type="text" id="t-opt-d" placeholder="Option D text">
                 </div>
               </div>
 
@@ -541,8 +541,8 @@
           <div class="col-right">
             <div class="card-panel">
               <div class="panel-title">
-                <span id="t-bank-header">Saved Questions in Bank</span>
-                <button class="btn-danger" style="padding:4px 10px; font-size:12px;" onclick="clearSubjectQuestions()">Clear All in Subject</button>
+                <span id="t-bank-header">Computer Science (SSC-I) (5 / 60 MCQs)</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;"><button id="btn-seed-chem" class="btn-blue" style="padding:4px 10px; font-size:12px;" onclick="seedBuiltinChemistry60()">Load 60 Chemistry MCQs</button><button class="btn-danger" style="padding:4px 10px; font-size:12px;" onclick="clearSubjectQuestions()">Clear All in Subject</button></div>
               </div>
 
               <p style="font-size:12px; color:#475569; margin-bottom:12px;">
@@ -559,7 +559,7 @@
                       <th style="width:70px;">Action</th>
                     </tr>
                   </thead>
-                  <tbody id="t-question-tbody"></tbody>
+                  <tbody id="t-question-tbody"><tr><td><strong>1</strong></td><td><strong>Which step of problem solving involves breaking a complex problem into smaller, manageable sub-problems?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> Decomposition &nbsp;|&nbsp; <strong>B:</strong> Abstraction<br><strong>C:</strong> Pattern Recognition &nbsp;|&nbsp; <strong>D:</strong> Debugging</div></td><td><span class="badge-ans">Option A</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(0)">Delete</button></td></tr><tr><td><strong>2</strong></td><td><strong>In a flowchart, which symbol represents a decision or conditional branching (Yes/No)?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> Oval &nbsp;|&nbsp; <strong>B:</strong> Rectangle<br><strong>C:</strong> Diamond &nbsp;|&nbsp; <strong>D:</strong> Parallelogram</div></td><td><span class="badge-ans">Option C</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(1)">Delete</button></td></tr><tr><td><strong>3</strong></td><td><strong>Which number system uses base-16 and digits 0-9 along with letters A-F?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> Binary &nbsp;|&nbsp; <strong>B:</strong> Octal<br><strong>C:</strong> Decimal &nbsp;|&nbsp; <strong>D:</strong> Hexadecimal</div></td><td><span class="badge-ans">Option D</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(2)">Delete</button></td></tr><tr><td><strong>4</strong></td><td><strong>In HTML5, which tag defines the largest heading on a webpage?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> &lt;h6&gt; &nbsp;|&nbsp; <strong>B:</strong> &lt;head&gt;<br><strong>C:</strong> &lt;h1&gt; &nbsp;|&nbsp; <strong>D:</strong> &lt;header&gt;</div></td><td><span class="badge-ans">Option C</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(3)">Delete</button></td></tr><tr><td><strong>5</strong></td><td><strong>What is the output of the Python expression: 15 // 4?</strong><div style="font-size:12px; color:#475569; margin-top:4px;"><strong>A:</strong> 3.75 &nbsp;|&nbsp; <strong>B:</strong> 3<br><strong>C:</strong> 4 &nbsp;|&nbsp; <strong>D:</strong> 1</div></td><td><span class="badge-ans">Option B</span></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTeacherMCQ(4)">Delete</button></td></tr></tbody>
                 </table>
               </div>
             </div>
@@ -571,11 +571,11 @@
       <div id="teacher-tab-results" class="hidden">
         <div class="card-panel">
           <div class="panel-title">
-            <span id="t-results-heading">Live Student Results (Synced from All Devices)</span>
+            <span id="t-results-heading">All Submitted Student Results (All Subjects)</span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-blue" style="padding:5px 12px; font-size:12px;" onclick="syncFromGoogleDrive(true)">&#8635; Refresh Live Results</button>
+              <button class="btn-blue" style="padding:5px 12px; font-size:12px;" onclick="syncFromGoogleDrive(true)">↻ Refresh Live Results</button>
               <button class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="exportResultsCSV()">Export Results to CSV (Excel)</button>
-              <button id="btn-clear-all-results" class="btn-danger hidden" style="padding:5px 12px; font-size:12px;" onclick="clearAllStudentResults()">Clear All Results</button>
+              <button id="btn-clear-all-results" class="btn-danger" style="padding:5px 12px; font-size:12px;" onclick="clearAllStudentResults()">Clear All Results</button>
             </div>
           </div>
 
@@ -592,10 +592,10 @@
                   <th>Unattempted</th>
                   <th>Obtained Marks</th>
                   <th>Percentage</th>
-                  <th id="th-res-action" class="hidden" style="width:75px;">Action</th>
+                  <th id="th-res-action" class="" style="width:75px;">Action</th>
                 </tr>
               </thead>
-              <tbody id="t-results-tbody"></tbody>
+              <tbody id="t-results-tbody"><tr><td>Sat Dec 05 2026 19:17:00 GMT+0500 (Pakistan Standard Time)</td><td><strong>test</strong></td><td>test</td><td>Chemistry (SSC-I)</td><td style="color:#059669; font-weight:bold;">0</td><td style="color:#DC2626; font-weight:bold;">2</td><td>58</td><td><strong>0 / 30</strong></td><td><strong>0%</strong></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteSingleResult(0)">Delete</button></td></tr></tbody>
             </table>
           </div>
         </div>
@@ -605,31 +605,31 @@
       <div id="teacher-tab-accounts" class="hidden">
         <div class="card-panel" style="max-width:960px;">
           <div class="panel-title">
-            <span id="t-acc-title">Manage Teacher Login Credentials</span>
+            <span id="t-acc-title">All Teacher Login Accounts (Admin Control)</span>
           </div>
           <p style="font-size:13px; color:#475569; margin-bottom:16px;">
             Edit existing teacher usernames and passwords below, or add a new teacher account. All changes sync directly to the <strong>Teachers</strong> tab in your Google Sheet.
           </p>
 
           <!-- Add New Teacher Form (Visible to Admin) -->
-          <div id="add-teacher-box" style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:14px; margin-bottom:18px;">
+          <div id="add-teacher-box" style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:14px; margin-bottom:18px;" class="">
             <div style="font-weight:bold; font-size:14px; margin-bottom:10px; color:#0F172A;">+ Add New Teacher Account</div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px; align-items:end;">
               <div class="form-group" style="margin-bottom:0;">
                 <label>Subject:</label>
-                <select id="new-t-subject"></select>
+                <select id="new-t-subject"><option value="cs">Computer Science (SSC-I)</option><option value="phy">Physics (SSC-I)</option><option value="chem">Chemistry (SSC-I)</option><option value="bio">Biology (SSC-I)</option><option value="math">Mathematics (SSC-I)</option><option value="all">All Subjects (Admin)</option></select>
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Teacher Name:</label>
-                <input type="text" id="new-t-name" placeholder="e.g. Sir Ali" />
+                <input type="text" id="new-t-name" placeholder="e.g. Sir Ali">
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Username / ID:</label>
-                <input type="text" id="new-t-user" placeholder="e.g. ali_cs" />
+                <input type="text" id="new-t-user" placeholder="e.g. ali_cs">
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Password:</label>
-                <input type="text" id="new-t-pass" placeholder="e.g. pass123" />
+                <input type="text" id="new-t-pass" placeholder="e.g. pass123">
               </div>
               <div>
                 <button class="btn-primary" style="padding:9px 12px; font-size:13px;" onclick="addNewTeacherAccount()">+ Add Teacher</button>
@@ -649,7 +649,7 @@
                   <th style="width:90px;">Action</th>
                 </tr>
               </thead>
-              <tbody id="t-accounts-tbody"></tbody>
+              <tbody id="t-accounts-tbody"><tr><td><code>t_cs</code></td><td><strong>Computer Science (SSC-I)</strong></td><td><input type="text" id="acc-name-0" value="Computer Science Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-0" value="cs" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-0" value="cs123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(0)">Save</button></td></tr><tr><td><code>t_phy</code></td><td><strong>Physics (SSC-I)</strong></td><td><input type="text" id="acc-name-1" value="Physics Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-1" value="phy" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-1" value="phy123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(1)">Save</button></td></tr><tr><td><code>t_chem</code></td><td><strong>Chemistry (SSC-I)</strong></td><td><input type="text" id="acc-name-2" value="Chemistry Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-2" value="chem" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-2" value="chem123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(2)">Save</button></td></tr><tr><td><code>t_bio</code></td><td><strong>Biology (SSC-I)</strong></td><td><input type="text" id="acc-name-3" value="Biology Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-3" value="bio" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-3" value="bio123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(3)">Save</button></td></tr><tr><td><code>t_math</code></td><td><strong>Mathematics (SSC-I)</strong></td><td><input type="text" id="acc-name-4" value="Mathematics Teacher" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-4" value="math" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-4" value="math123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(4)">Save</button></td></tr><tr><td><code>t_admin</code></td><td><strong>All Subjects (Head Admin)</strong></td><td><input type="text" id="acc-name-5" value="Exam Controller / Admin" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-user-5" value="123" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><input type="text" id="acc-pass-5" value="qwer" style="width:100%; padding:4px 6px; border:1px solid #94A3B8; border-radius:3px;"></td><td><button class="btn-primary" style="padding:5px 8px; font-size:12px;" onclick="saveTeacherAccount(5)">Save</button></td></tr></tbody>
             </table>
           </div>
         </div>
@@ -670,23 +670,23 @@
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px; align-items:end;">
               <div class="form-group" style="margin-bottom:0;">
                 <label>Subject Code (short):</label>
-                <input type="text" id="new-s-key" placeholder="e.g. eng, urdu, isl" />
+                <input type="text" id="new-s-key" placeholder="e.g. eng, urdu, isl">
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Subject Title:</label>
-                <input type="text" id="new-s-name" placeholder="e.g. English (SSC-I)" />
+                <input type="text" id="new-s-name" placeholder="e.g. English (SSC-I)">
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Total MCQs:</label>
-                <input type="number" id="new-s-total" value="60" min="1" max="200" />
+                <input type="number" id="new-s-total" value="60" min="1" max="200">
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Time (Minutes):</label>
-                <input type="number" id="new-s-mins" value="80" min="5" max="300" />
+                <input type="number" id="new-s-mins" value="80" min="5" max="300">
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Marks per MCQ:</label>
-                <input type="number" id="new-s-marks" value="0.5" step="0.25" min="0.25" max="10" />
+                <input type="number" id="new-s-marks" value="0.5" step="0.25" min="0.25" max="10">
               </div>
               <div>
                 <button class="btn-primary" style="padding:9px 12px; font-size:13px;" onclick="addNewSubject()">+ Add Subject</button>
@@ -707,14 +707,14 @@
                   <th style="width:90px;">Action</th>
                 </tr>
               </thead>
-              <tbody id="t-subjects-tbody"></tbody>
+              <tbody id="t-subjects-tbody"><tr><td><code>cs</code></td><td><strong>Computer Science (SSC-I)</strong></td><td>60</td><td>80 mins</td><td>0.5</td><td><strong>30</strong></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="removeSubject('cs')">Remove</button></td></tr><tr><td><code>phy</code></td><td><strong>Physics (SSC-I)</strong></td><td>60</td><td>80 mins</td><td>0.5</td><td><strong>30</strong></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="removeSubject('phy')">Remove</button></td></tr><tr><td><code>chem</code></td><td><strong>Chemistry (SSC-I)</strong></td><td>60</td><td>80 mins</td><td>0.5</td><td><strong>30</strong></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="removeSubject('chem')">Remove</button></td></tr><tr><td><code>bio</code></td><td><strong>Biology (SSC-I)</strong></td><td>60</td><td>80 mins</td><td>0.5</td><td><strong>30</strong></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="removeSubject('bio')">Remove</button></td></tr><tr><td><code>math</code></td><td><strong>Mathematics (SSC-I)</strong></td><td>48</td><td>70 mins</td><td>0.75</td><td><strong>36</strong></td><td><button class="btn-danger" style="padding:4px 8px; font-size:11px;" onclick="removeSubject('math')">Remove</button></td></tr></tbody>
             </table>
           </div>
         </div>
       </div>
 
       <!-- TAB 5: GOOGLE DRIVE CONNECTION SETUP -->
-      <div id="teacher-tab-drive" class="hidden">
+      <div id="teacher-tab-drive" class="">
         <div class="card-panel" style="max-width:820px;">
           <div class="panel-title">
             <span>Connect Website to Your Google Drive (Real-Time Multi-Device Sync)</span>
@@ -726,7 +726,7 @@
 
           <div class="form-group">
             <label>Paste Your Google Apps Script Web App URL (ends with <code>/exec</code>):</label>
-            <input type="text" id="inp-cloud-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+            <input type="text" id="inp-cloud-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
@@ -743,9 +743,9 @@
   <!-- ===================================================================== -->
   <div id="screen-exam" class="hidden">
     <div class="exam-bar">
-      <div class="exam-info" id="exam-header-info">Computer Science (SSC-I)</div>
+      <div class="exam-info" id="exam-header-info">Chemistry (SSC-I)   |   Student: test (Roll No: test)</div>
       <div class="exam-controls-top">
-        <div class="timer-box" id="timer-display">Time Left: 80:00</div>
+        <div class="timer-box" id="timer-display">Time Left: 79:58</div>
         <button class="btn-danger" onclick="confirmSubmit()">Finish &amp; Submit Exam</button>
       </div>
     </div>
@@ -754,22 +754,22 @@
       <div class="left-cell">
         <div class="card-panel">
           <div class="q-header">
-            <span class="q-num" id="q-num-label">Question 1 of 60</span>
+            <span class="q-num" id="q-num-label">Question 3 of 60</span>
             <span class="q-badge" id="q-type-badge">Direct MCQ (0.5 Marks)</span>
           </div>
 
           <div class="stimulus-box hidden" id="stimulus-box"></div>
-          <div class="q-text" id="q-text"></div>
+          <div class="q-text" id="q-text">Which of the following is NOT studied under Organic Chemistry?</div>
 
-          <div id="options-container"></div>
+          <div id="options-container"><div class="option-item"><span class="option-letter">A)</span> Hydrocarbons</div><div class="option-item"><span class="option-letter">B)</span> Carbohydrates</div><div class="option-item"><span class="option-letter">C)</span> Carbonates and bicarbonates</div><div class="option-item"><span class="option-letter">D)</span> Polymers</div></div>
 
           <div class="nav-footer">
             <div class="nav-left-btns">
-              <button class="btn-nav btn-prev" onclick="prevQuestion()">&larr; Previous</button>
+              <button class="btn-nav btn-prev" onclick="prevQuestion()">← Previous</button>
               <button class="btn-nav btn-clear" onclick="clearChoice()">Clear Choice</button>
-              <button class="btn-nav btn-review" onclick="toggleReview()">&#9733; Mark for Review</button>
+              <button class="btn-nav btn-review" onclick="toggleReview()">★ Mark for Review</button>
             </div>
-            <button class="btn-nav btn-next" onclick="nextQuestion()">Save &amp; Next &rarr;</button>
+            <button class="btn-nav btn-next" onclick="nextQuestion()">Save &amp; Next →</button>
           </div>
         </div>
       </div>
@@ -778,11 +778,11 @@
         <div class="card-panel">
           <div class="panel-title">Question Palette</div>
           <div style="font-size:11px; margin-bottom:10px; color:#475569;">
-            <span style="color:#059669; font-weight:bold; margin-right:8px;">&#9632; Answered</span>
-            <span style="color:#D97706; font-weight:bold; margin-right:8px;">&#9632; Review</span>
-            <span style="color:#64748B; font-weight:bold;">&#9633; Unanswered</span>
+            <span style="color:#059669; font-weight:bold; margin-right:8px;">■ Answered</span>
+            <span style="color:#D97706; font-weight:bold; margin-right:8px;">■ Review</span>
+            <span style="color:#64748B; font-weight:bold;">□ Unanswered</span>
           </div>
-          <div class="palette-grid" id="palette-grid"></div>
+          <div class="palette-grid" id="palette-grid"><button id="p-btn-0" class="p-btn p-answered">1</button><button id="p-btn-1" class="p-btn p-answered">2</button><button id="p-btn-2" class="p-btn p-current">3</button><button id="p-btn-3" class="p-btn">4</button><button id="p-btn-4" class="p-btn">5</button><button id="p-btn-5" class="p-btn">6</button><button id="p-btn-6" class="p-btn">7</button><button id="p-btn-7" class="p-btn">8</button><button id="p-btn-8" class="p-btn">9</button><button id="p-btn-9" class="p-btn">10</button><button id="p-btn-10" class="p-btn">11</button><button id="p-btn-11" class="p-btn">12</button><button id="p-btn-12" class="p-btn">13</button><button id="p-btn-13" class="p-btn">14</button><button id="p-btn-14" class="p-btn">15</button><button id="p-btn-15" class="p-btn">16</button><button id="p-btn-16" class="p-btn">17</button><button id="p-btn-17" class="p-btn">18</button><button id="p-btn-18" class="p-btn">19</button><button id="p-btn-19" class="p-btn">20</button><button id="p-btn-20" class="p-btn">21</button><button id="p-btn-21" class="p-btn">22</button><button id="p-btn-22" class="p-btn">23</button><button id="p-btn-23" class="p-btn">24</button><button id="p-btn-24" class="p-btn">25</button><button id="p-btn-25" class="p-btn">26</button><button id="p-btn-26" class="p-btn">27</button><button id="p-btn-27" class="p-btn">28</button><button id="p-btn-28" class="p-btn">29</button><button id="p-btn-29" class="p-btn">30</button><button id="p-btn-30" class="p-btn">31</button><button id="p-btn-31" class="p-btn">32</button><button id="p-btn-32" class="p-btn">33</button><button id="p-btn-33" class="p-btn">34</button><button id="p-btn-34" class="p-btn">35</button><button id="p-btn-35" class="p-btn">36</button><button id="p-btn-36" class="p-btn">37</button><button id="p-btn-37" class="p-btn">38</button><button id="p-btn-38" class="p-btn">39</button><button id="p-btn-39" class="p-btn">40</button><button id="p-btn-40" class="p-btn">41</button><button id="p-btn-41" class="p-btn">42</button><button id="p-btn-42" class="p-btn">43</button><button id="p-btn-43" class="p-btn">44</button><button id="p-btn-44" class="p-btn">45</button><button id="p-btn-45" class="p-btn">46</button><button id="p-btn-46" class="p-btn">47</button><button id="p-btn-47" class="p-btn">48</button><button id="p-btn-48" class="p-btn">49</button><button id="p-btn-49" class="p-btn">50</button><button id="p-btn-50" class="p-btn">51</button><button id="p-btn-51" class="p-btn">52</button><button id="p-btn-52" class="p-btn">53</button><button id="p-btn-53" class="p-btn">54</button><button id="p-btn-54" class="p-btn">55</button><button id="p-btn-55" class="p-btn">56</button><button id="p-btn-56" class="p-btn">57</button><button id="p-btn-57" class="p-btn">58</button><button id="p-btn-58" class="p-btn">59</button><button id="p-btn-59" class="p-btn">60</button></div>
         </div>
       </div>
     </div>
@@ -794,28 +794,26 @@
   <div id="screen-result" class="hidden">
     <div class="top-header">
       <div class="top-header-left">
-        <h1>FBISE SSC-I COMPUTER-BASED TEST &mdash; EXAM SUBMITTED</h1>
-        <p id="res-sync-banner">Syncing your result to Teacher's Google Drive...</p>
+        <h1>FBISE SSC-I COMPUTER-BASED TEST — EXAM SUBMITTED</h1>
+        <p id="res-sync-banner">Result synced live to Teacher's Google Drive!</p>
       </div>
     </div>
 
     <div class="center-wrapper">
       <div class="portal-card">
         <h2 style="color:#065F46;">Exam Submitted Successfully!</h2>
-        <p class="sub" id="res-student-meta"></p>
+        <p class="sub" id="res-student-meta">test  |  Roll No: test  |  Chemistry (SSC-I)</p>
 
-        <div class="score-highlight" id="res-score-box">Score: 0 / 30 Marks</div>
+        <div class="score-highlight" id="res-score-box">Score: 0.0 / 30 Marks (0.0%)</div>
 
         <table class="data-table" style="margin-bottom:18px;">
-          <tr><td><strong>Total Questions</strong></td><td id="res-total">60</td></tr>
+          <tbody><tr><td><strong>Total Questions</strong></td><td id="res-total">60</td></tr>
           <tr><td><strong>Correct Answers</strong></td><td id="res-correct" style="color:#059669; font-weight:bold;">0</td></tr>
-          <tr><td><strong>Wrong Answers</strong></td><td id="res-wrong" style="color:#DC2626; font-weight:bold;">0</td></tr>
-          <tr><td><strong>Unattempted</strong></td><td id="res-unattempted">60</td></tr>
-        </table>
+          <tr><td><strong>Wrong Answers</strong></td><td id="res-wrong" style="color:#DC2626; font-weight:bold;">2</td></tr>
+          <tr><td><strong>Unattempted</strong></td><td id="res-unattempted">58</td></tr>
+        </tbody></table>
 
-        <div id="res-cloud-msg" class="rule-banner">
-          Result sent live to your Teacher's Google Drive Panel!
-        </div>
+        <div id="res-cloud-msg" class="rule-banner">✓ Result saved directly into Google Drive! Your teacher can view it on their computer immediately.</div>
 
         <button class="btn-primary" onclick="resetToLogin()">Return to Main Login Screen</button>
       </div>
@@ -827,7 +825,7 @@
   // GOOGLE DRIVE CLOUD CONNECTION URL
   // =========================================================================
   /*CLOUD_URL_START*/
-  const DEFAULT_CLOUD_API_URL = "";
+  const DEFAULT_CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbyOtjSdToAWZcMJ0wJn0z_Qbsx0o2HA1sDGvTXdfpAnrFjSV-jbZNuIT97-3mu2bAX4/exec";
   /*CLOUD_URL_END*/
 
   const STORAGE_KEY = "FBISE_CBT_CLOUD_CACHE_V3";
@@ -865,10 +863,66 @@
         { q: "A body starts from rest with uniform acceleration of 2 m/s². What is its velocity after 5 seconds?", opts: ["2.5 m/s", "5 m/s", "10 m/s", "25 m/s"], ans: 2, stimulus: "" }
       ],
       chem: [
-        { q: "Which branch of chemistry deals with the study of carbon-containing compounds (hydrocarbons and their derivatives)?", opts: ["Physical Chemistry", "Organic Chemistry", "Inorganic Chemistry", "Analytical Chemistry"], ans: 1, stimulus: "" },
-        { q: "What is the atomic number of Carbon (C)?", opts: ["4", "6", "12", "14"], ans: 1, stimulus: "" },
-        { q: "Which subatomic particle was discovered by James Chadwick in 1932?", opts: ["Electron", "Proton", "Neutron", "Positron"], ans: 2, stimulus: "" },
-        { q: "In the modern periodic table, elements are arranged in increasing order of their:", opts: ["Atomic Mass", "Atomic Number", "Mass Number", "Neutron Number"], ans: 1, stimulus: "" }
+        { q: "Which branch of chemistry deals with the study of chemical processes and reactions occurring in stars, planets, and interstellar space?", opts: ["Geochemistry", "Astrochemistry", "Nuclear Chemistry", "Environmental Chemistry"], ans: 1, stimulus: "" },
+        { q: "Green chemistry primarily focuses on:", opts: ["Large-scale production of fertilizers", "Designing chemical products and processes that reduce hazardous substances", "Studying the composition of rocks and minerals", "Analyzing blood and forensic samples"], ans: 1, stimulus: "" },
+        { q: "Which of the following is NOT studied under Organic Chemistry?", opts: ["Hydrocarbons", "Carbohydrates", "Carbonates and bicarbonates", "Polymers"], ans: 2, stimulus: "" },
+        { q: "The state of matter formed when a gas is heated to extremely high temperatures or subjected to a strong electric field, causing ionization, is:", opts: ["Bose-Einstein Condensate", "Liquid crystal", "Plasma", "Superfluid"], ans: 2, stimulus: "" },
+        { q: "Which allotrope of carbon has a football-like hollow cage structure consisting of 20 hexagons and 12 pentagons?", opts: ["Graphite", "Diamond", "Buckminsterfullerene (C₆₀)", "Charcoal"], ans: 2, stimulus: "" },
+        { q: "A mixture whose particle size ranges between 1 nm and 1000 nm and scatters a beam of light (Tyndall effect) is classified as a:", opts: ["True solution", "Colloid", "Suspension", "Pure compound"], ans: 1, stimulus: "" },
+        { q: "Which of the following salts shows a decrease in solubility in water as temperature increases?", opts: ["KCl", "NH₄Cl", "Ca(OH)₂", "NaCl"], ans: 2, stimulus: "" },
+        { q: "In Rutherford’s gold foil experiment, most alpha particles passed straight through undeflected because:", opts: ["Alpha particles are negatively charged", "Most of the space inside an atom is empty", "Electrons are much heavier than alpha particles", "The nucleus is spread throughout the atom"], ans: 1, stimulus: "" },
+        { q: "Which principle states that it is impossible to simultaneously determine the exact position and future trajectory (momentum) of an electron?", opts: ["Aufbau Principle", "Pauli Exclusion Principle", "Heisenberg Uncertainty Principle", "Periodic Law"], ans: 2, stimulus: "" },
+        { q: "What is the number of neutrons in an atom of ²⁷₁₃Al?", opts: ["13", "14", "27", "40"], ans: 1, stimulus: "" },
+        { q: "Which radioactive isotope is commonly used in radiation therapy to irradiate and shrink cancerous tumors?", opts: ["Carbon-14", "Iodine-131", "Cobalt-60", "Sodium-24"], ans: 2, stimulus: "" },
+        { q: "An element has the electronic configuration 1s², 2s², 2p⁶, 3s², 3p³. Which period and group does it belong to?", opts: ["Period 3, Group 5", "Period 3, Group 15", "Period 5, Group 3", "Period 2, Group 15"], ans: 1, stimulus: "" },
+        { q: "Moving from left to right across a period in the periodic table, atomic radius generally:", opts: ["Increases due to addition of shells", "Decreases due to increasing nuclear charge", "Remains constant due to constant shielding", "Increases then decreases sharply"], ans: 1, stimulus: "" },
+        { q: "Which of the following is the correct order of decreasing oxidizing power among halogens?", opts: ["I₂ > Br₂ > Cl₂ > F₂", "F₂ > Cl₂ > Br₂ > I₂", "Cl₂ > F₂ > Br₂ > I₂", "Br₂ > I₂ > F₂ > Cl₂"], ans: 1, stimulus: "" },
+        { q: "Which transition metal is used as a catalyst in the Haber process for the industrial synthesis of ammonia?", opts: ["Nickel", "Platinum", "Iron", "Vanadium"], ans: 2, stimulus: "" },
+        { q: "A coordinate covalent bond is formed when:", opts: ["Two atoms equally share one pair of electrons", "One atom transfers an electron completely to another atom", "Both electrons in a shared pair are donated by a single atom", "Delocalized electrons hold positive metal cations together"], ans: 2, stimulus: "" },
+        { q: "Which of the following molecules contains a triple covalent bond?", opts: ["O₂", "H₂O", "N₂", "CH₄"], ans: 2, stimulus: "" },
+        { q: "Ionic compounds conduct electricity in molten or aqueous states because:", opts: ["They contain free-moving delocalized electrons", "Their ions become free to move and carry charge", "They form covalent molecules in water", "Their crystal lattice becomes harder"], ans: 1, stimulus: "" },
+        { q: "What is the empirical formula of glucose (C₆H₁₂O₆)?", opts: ["C₆H₁₂O₆", "CH₂O", "C₂H₄O₂", "CHO"], ans: 1, stimulus: "" },
+        { q: "How many moles of CO₂ are present in 11 g of carbon dioxide? (Molar mass of CO₂ = 44 g/mol)", opts: ["0.25 mol", "0.50 mol", "1.0 mol", "4.0 mol"], ans: 0, stimulus: "" },
+        { q: "The formula mass of CuSO₄ · 5H₂O is: (Cu=63.5, S=32, O=16, H=1)", opts: ["159.5 amu", "185.5 amu", "249.5 amu", "213.5 amu"], ans: 2, stimulus: "" },
+        { q: "What is the oxidation number of chromium (Cr) in potassium dichromate (K₂Cr₂O₇)?", opts: ["+3", "+6", "+7", "+12"], ans: 1, stimulus: "" },
+        { q: "In the redox reaction Fe2O₃ + 3CO → 2Fe + 3CO₂, which substance acts as the reducing agent?", opts: ["Fe2O₃", "CO", "Fe", "CO₂"], ans: 1, stimulus: "" },
+        { q: "Attaching magnesium blocks to the steel hull of a ship to prevent rusting is an example of:", opts: ["Tinning", "Electroplating", "Alloying", "Cathodic (sacrificial) protection"], ans: 3, stimulus: "" },
+        { q: "For an endothermic reaction, the enthalpy change (ΔH°) is always:", opts: ["Negative, because heat is released to the surroundings", "Positive, because heat is absorbed from the surroundings", "Zero, because bond energies cancel out", "Negative, because products have less energy than reactants"], ans: 1, stimulus: "" },
+        { q: "A catalyst increases the rate of a chemical reaction by:", opts: ["Increasing the enthalpy change (ΔH) of the reaction", "Providing an alternative reaction pathway with lower activation energy", "Increasing the kinetic energy of reactant molecules", "Shifting the chemical equilibrium toward products"], ans: 1, stimulus: "" },
+        { q: "At dynamic chemical equilibrium:", opts: ["Both forward and reverse reactions stop completely", "The concentrations of reactants and products are always equal", "The rate of the forward reaction equals the rate of the reverse reaction", "Only the forward reaction continues to occur"], ans: 2, stimulus: "" },
+        { q: "Which condition favors the maximum yield of ammonia in the Haber process (N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH = −92.4 kJ)?", opts: ["High temperature and low pressure", "Low temperature and high pressure", "High temperature and high pressure", "Low temperature and low pressure"], ans: 1, stimulus: "" },
+        { q: "According to the Brønsted-Lowry concept, a base is a substance that:", opts: ["Donates a proton (H⁺)", "Accepts a proton (H⁺)", "Produces H⁺ ions in aqueous solution", "Donates an electron pair"], ans: 1, stimulus: "" },
+        { q: "What is the conjugate base of sulfuric acid (H₂SO4)?", opts: ["SO42−", "HSO4−", "H₃SO₄⁺", "H₂SO₃"], ans: 1, stimulus: "" },
+        { q: "A solution with a pH of 3 is how many times more acidic than a solution with a pH of 5?", opts: ["2 times", "10 times", "100 times", "1000 times"], ans: 2, stimulus: "" },
+        { q: "Which salt is formed by the reaction of a strong acid (HCl) and a weak base (NH₄OH), resulting in an acidic aqueous solution?", opts: ["NaCl", "CH₃COONa", "NH₄Cl", "K2CO₃"], ans: 2, stimulus: "" },
+        { q: "Which layer of Earth's atmosphere contains the protective ozone layer that absorbs harmful UV radiation?", opts: ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], ans: 1, stimulus: "" },
+        { q: "Acid rain is primarily caused by the atmospheric emission of:", opts: ["CO₂ and CH₄", "SO₂ and NOₓ", "CFCs and O₃", "CO and N₂"], ans: 1, stimulus: "" },
+        { q: "Which gas binds irreversibly with hemoglobin in the blood to form carboxyhemoglobin, reducing oxygen transport?", opts: ["Carbon dioxide (CO₂)", "Sulfur dioxide (SO₂)", "Carbon monoxide (CO)", "Nitrogen dioxide (NO₂)"], ans: 2, stimulus: "" },
+        { q: "Temporary hardness of water is caused by the presence of dissolved:", opts: ["Calcium and magnesium sulfates", "Calcium and magnesium chlorides", "Calcium and magnesium bicarbonates", "Sodium and potassium carbonates"], ans: 2, stimulus: "" },
+        { q: "Which method can remove both temporary and permanent hardness of water?", opts: ["Boiling", "Clark’s method (adding slaked lime)", "Ion-exchange resin (Zeolite) method", "Simple filtration"], ans: 2, stimulus: "" },
+        { q: "Excessive growth of algae in water bodies caused by agricultural runoff rich in nitrates and phosphates is called:", opts: ["Biodegradation", "Eutrophication", "Desalination", "Sedimentation"], ans: 1, stimulus: "" },
+        { q: "The ability of carbon atoms to link with other carbon atoms to form long chains and rings is known as:", opts: ["Isomerism", "Allotropy", "Catenation", "Polymerization"], ans: 2, stimulus: "" },
+        { q: "Which functional group characterizes carboxylic acids?", opts: ["−OH", "−CHO", "−COOH", "−CO−"], ans: 2, stimulus: "" },
+        { q: "Compounds having the same molecular formula but different structural arrangements of atoms are called:", opts: ["Isotopes", "Isomers", "Homologues", "Allotropes"], ans: 1, stimulus: "" },
+        { q: "What is the general formula of alkenes?", opts: ["CnH₂n+2", "CnH₂n", "CnH₂n−2", "CnH₂n+1"], ans: 1, stimulus: "" },
+        { q: "Which reagent is used to distinguish between saturated hydrocarbons (alkanes) and unsaturated hydrocarbons (alkenes/alkynes) by decolorizing its reddish-brown color?", opts: ["Limewater", "Bromine water", "Litmus solution", "Tollens' reagent"], ans: 1, stimulus: "" },
+        { q: "The hydrogenation of vegetable oil into vegetable ghee uses which catalyst at 250°C?", opts: ["Iron (Fe)", "Nickel (Ni)", "Platinum (Pt)", "Copper (Cu)"], ans: 1, stimulus: "" },
+        { q: "Which carbohydrate is a monosaccharide commonly known as blood sugar?", opts: ["Sucrose", "Starch", "Glucose", "Cellulose"], ans: 2, stimulus: "" },
+        { q: "Proteins are natural polymers made up of monomer units called:", opts: ["Fatty acids", "Amino acids", "Nucleotides", "Monosaccharides"], ans: 1, stimulus: "" },
+        { q: "Which fat-soluble vitamin is essential for blood clotting?", opts: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], ans: 3, stimulus: "" },
+        { q: "In DNA, adenine (A) always pairs with which nitrogenous base?", opts: ["Guanine (G)", "Cytosine (C)", "Thymine (T)", "Uracil (U)"], ans: 2, stimulus: "" },
+        { q: "Which of the following is a polysaccharide that serves as the primary structural component of plant cell walls?", opts: ["Glycogen", "Maltose", "Cellulose", "Fructose"], ans: 2, stimulus: "" },
+        { q: "Saponification is the chemical process used to produce soap by reacting fats or oils with:", opts: ["Dilute hydrochloric acid", "Strong alkali (NaOH or KOH)", "Hydrogen gas", "Sodium chloride"], ans: 1, stimulus: "" },
+        { q: "To identify the exact chemical composition and purity of the substance using spectroscopic and chromatographic instruments, which branch of chemistry is primarily being applied?", opts: ["Industrial Chemistry", "Analytical Chemistry", "Nuclear Chemistry", "Polymer Chemistry"], ans: 1, stimulus: "SCENARIO: A forensic investigator recovers an unknown white crystalline powder from a crime scene." },
+        { q: "What type of solution was it before the seed crystal was added?", opts: ["Unsaturated solution", "Saturated solution", "Supersaturated solution", "Colloidal dispersion"], ans: 2, stimulus: "SCENARIO: A student prepares a clear aqueous solution of sodium thiosulfate by heating water and dissolving excess salt, then slowly cooling it to room temperature without disturbance. When she drops a single tiny seed crystal of sodium thiosulfate into the beaker, crystals immediately begin forming rapidly throughout the liquid." },
+        { q: "Which observation will occur?", opts: ["Neutrons curve toward the positive plate, while protons go straight.", "Electrons curve toward the positive plate with a much sharper deflection than protons curving toward the negative plate.", "Protons and electrons deflect equally in opposite directions.", "All three particles pass straight through without deflection."], ans: 1, stimulus: "SCENARIO: During a particle physics experiment, a beam containing protons, neutrons, and electrons moving at equal speeds is passed between two oppositely charged parallel plates (positive at the bottom, negative at the top)." },
+        { q: "Based on its position in the periodic table, how will element X compare to sodium (atomic number 11)?", opts: ["Element X will have a higher melting point and lower reactivity than sodium.", "Element X will have a larger atomic radius, lower ionization energy, and higher reactivity than sodium.", "Element X will form a −1 anion and belong to Group 17.", "Element X will have a smaller shielding effect than sodium."], ans: 1, stimulus: "SCENARIO: An unknown element X has atomic number 19. In a laboratory test, a small piece of element X reacts violently with cold water, producing hydrogen gas and an alkaline solution that turns red litmus blue." },
+        { q: "Which pairing is correct?", opts: ["A is Diamond (tetrahedral); B is Graphite (layered).", "A is Graphite (hexagonal layers with delocalized electrons); B is Diamond (3D rigid tetrahedral network).", "A is Fullerene; B is Graphite.", "A is Diamond; B is Fullerene."], ans: 1, stimulus: "SCENARIO: A materials engineer is selecting two substances for an industrial project: Substance A must be used as a high-temperature dry lubricant and an inert electrode in electrolysis, while Substance B must be embedded into drill bits for cutting hard granite rock. Both substances are pure carbon." },
+        { q: "How many moles of hydrogen gas (H₂) are produced?", opts: ["0.20 mol", "0.10 mol", "0.40 mol", "0.05 mol"], ans: 1, stimulus: "SCENARIO: In a laboratory reaction, 4.6 g of sodium metal (Na, molar mass = 23 g/mol) reacts completely with excess water according to the equation: 2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)." },
+        { q: "If both coatings get scratched, exposing the underlying iron to rain and air, why does the galvanized pipe resist rusting better than the scratched tin can?", opts: ["Tin is more reactive than iron and oxidizes sacrificially.", "Zinc is more reactive than iron and acts as a sacrificial anode, corroding instead of the iron.", "Tin forms a porous oxide layer that stops oxygen entirely.", "Zinc lowers the activation energy of iron oxidation."], ans: 1, stimulus: "SCENARIO: A homeowner notices that food cans are coated with a thin layer of tin (tinning), whereas outdoor iron water pipes are coated with zinc (galvanizing)." },
+        { q: "To neutralize the excess acidity and restore the soil to a healthy pH near 6.5, which chemical compound should he spread on the soil?", opts: ["Ammonium sulfate ((NH₄)₂SO₄)", "Calcium hydroxide / slaked lime (Ca(OH)₂)", "Sodium chloride (NaCl)", "Dilute nitric acid (HNO₃)"], ans: 1, stimulus: "SCENARIO: A farmer tests his field’s soil and finds its pH has dropped to 4.8 due to prolonged acid rain, stunting crop growth." },
+        { q: "What can be concluded about the two water samples?", opts: ["Tap water has permanent hardness; well water has temporary hardness.", "Tap water contains dissolved bicarbonates (temporary hardness); well water contains dissolved sulfates or chlorides of calcium/magnesium (permanent hardness).", "Both water samples are soft water containing sodium ions.", "Well water contains only suspended mud particles."], ans: 1, stimulus: "SCENARIO: Residents in a limestone-rich region notice that boiling their tap water removes the white scale buildup in their electric kettles, allowing soap to lather easily afterward. However, water from a nearby industrial well still fails to lather with soap even after prolonged boiling." },
+        { q: "Which result confirms the identity of the gases?", opts: ["Cylinder 1 decolorizes bromine water; Cylinder 2 shows no color change.", "Cylinder 2 decolorizes bromine water due to an addition reaction across its double bond; Cylinder 1 leaves the reddish-brown color unchanged.", "Both cylinders turn bromine water bright blue.", "Neither gas reacts with bromine water in the absence of a platinum catalyst."], ans: 1, stimulus: "SCENARIO: A chemist has two unlabeled gas cylinders: Cylinder 1 contains ethane (C₂H₆) and Cylinder 2 contains ethene (C₂H₄). She bubbles each gas separately through test tubes containing reddish-brown bromine water." }
       ],
       bio: [
         { q: "Which branch of biology deals with the study of microscopic structure of tissues?", opts: ["Morphology", "Anatomy", "Histology", "Cytology"], ans: 2, stimulus: "" },
@@ -1033,7 +1087,13 @@
         db = {
           subjects: serverSubjects,
           teachers: serverTeachers,
-          banks: data.banks || JSON.parse(JSON.stringify(FALLBACK_DB.banks)),
+          banks: (() => {
+            const b = data.banks || JSON.parse(JSON.stringify(FALLBACK_DB.banks));
+            if (!Array.isArray(b.chem) || b.chem.length <= 4) {
+              b.chem = JSON.parse(JSON.stringify(FALLBACK_DB.banks.chem));
+            }
+            return b;
+          })(),
           results: Array.isArray(data.results) ? data.results : []
         };
         saveCachedDatabase();
@@ -1299,6 +1359,25 @@
     }
   }
 
+  
+  async function seedBuiltinChemistry60(silent) {
+    const subj = document.getElementById("t-subj-select") ? document.getElementById("t-subj-select").value : (document.getElementById("t-manage-subject") ? document.getElementById("t-manage-subject").value : "chem");
+    if (subj !== "chem") {
+      if (!silent) alert("Please select Chemistry (SSC-I) in the Subject dropdown first.");
+      return;
+    }
+    if (!silent && !confirm("Load all 60 Comprehensive Chemistry MCQs (50 Conceptual + 10 Scenario-Based) into Chemistry (SSC-I)?")) return;
+    const builtIn60 = JSON.parse(JSON.stringify(FALLBACK_DB.banks.chem));
+    db.banks.chem = builtIn60;
+    saveCachedDatabase();
+    if (currentTeacher) renderTeacherQuestionList();
+    const url = getCloudUrl();
+    if (url) {
+      await postToGoogleDrive({ action: "replace_subject_mcqs", subject: "chem", mcqs: builtIn60 });
+    }
+    if (!silent) alert("All 60 Chemistry MCQs have been loaded and synced!");
+  }
+
   async function clearSubjectQuestions() {
     const subj = getActiveTeacherSubject();
     if (!confirm("Are you sure you want to delete ALL questions in " + getSubjectMeta(subj).name + "?")) return;
@@ -1413,12 +1492,16 @@
     if (!target) return;
     if (!confirm("Delete result for " + target.name + " (Roll No: " + target.roll + ")?")) return;
 
+    const deletedCopy = JSON.parse(JSON.stringify(target));
     db.results.splice(origIdx, 1);
     saveCachedDatabase();
     renderTeacherResults();
 
     if (getCloudUrl()) {
-      await postToGoogleDrive({ action: "delete_result", index: origIdx });
+      const res = await postToGoogleDrive({ action: "delete_result", index: origIdx, record: deletedCopy });
+      if (!res || !res.ok) {
+        alert("Warning: Deleted locally, but Google Sheet sync failed. Make sure you updated Code.gs in Apps Script.");
+      }
       renderTeacherResults();
     }
   }
@@ -1435,7 +1518,10 @@
     renderTeacherResults();
 
     if (getCloudUrl()) {
-      await postToGoogleDrive({ action: "clear_results" });
+      const res = await postToGoogleDrive({ action: "clear_results" });
+      if (!res || !res.ok) {
+        alert("Warning: Cleared locally, but Google Sheet sync failed. Make sure you updated Code.gs in Apps Script.");
+      }
       renderTeacherResults();
     }
   }
@@ -2020,5 +2106,6 @@
     showScreen("screen-login");
   }
 </script>
-</body>
-</html>
+
+
+</body></html>
