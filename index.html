@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FBISE SSC-I CBT Portal</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: #F1F5F9; color: #0F172A; min-height: 100vh; }
+    .dev-banner {
+      background: #071324; color: #FBBF24; text-align: center;
+      padding: 6px 12px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.6px; border-bottom: 1px solid #1E3A8A;
+    }
+    .top-header {
+      background: #065F46; color: #FFF; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .top-header h1 { font-size: 18px; letter-spacing: 0.3px; }
+    .top-header p { font-size: 12px; color: #D1FAE5; margin-top: 2px; }
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: #FFF; border-radius: 12px; padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); margin-bottom: 20px;
+    }
+    h2 { font-size: 20px; color: #0F172A; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: #475569; margin-bottom: 18px; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 8px;
+      font-size: 14px; outline: none; transition: border-color 0.15s;
+    }
+    input:focus, select:focus { border-color: #059669; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px; border: none;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: #059669; color: #FFF; width: 100%; }
+    .btn-secondary { background: #E2E8F0; color: #1E293B; }
+    .btn-danger { background: #DC2626; color: #FFF; }
+    .hidden { display: none !important; }
+    .subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .subject-card {
+      border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px;
+      background: #F8FAFC; cursor: pointer; transition: border-color 0.15s, transform 0.15s;
+    }
+    .subject-card:hover { border-color: #059669; transform: translateY(-2px); }
+    .subject-card h3 { font-size: 15px; color: #065F46; margin-bottom: 6px; }
+    .subject-card p { font-size: 12px; color: #475569; }
+    .exam-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0;
+      margin-bottom: 16px;
+    }
+    .timer { font-size: 18px; font-weight: 700; color: #B91C1C; background: #FEE2E2; padding: 4px 12px; border-radius: 8px; }
+    .stimulus {
+      background: #FEF3C7; border-left: 4px solid #D97706; padding: 10px 14px;
+      border-radius: 6px; font-size: 13px; margin-bottom: 12px; color: #78350F;
+    }
+    .q-text { font-size: 16px; font-weight: 600; margin-bottom: 14px; line-height: 1.5; }
+    .opt-btn {
+      display: block; width: 100%; text-align: left; padding: 12px 14px;
+      margin-bottom: 10px; border: 1px solid #CBD5E1; border-radius: 8px;
+      background: #FFF; font-size: 14px; cursor: pointer; transition: all 0.15s;
+    }
+    .opt-btn.selected { background: #D1FAE5; border-color: #059669; font-weight: 600; color: #065F46; }
+    .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .pal-btn {
+      width: 34px; height: 34px; border-radius: 6px; border: 1px solid #CBD5E1;
+      background: #FFF; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pal-btn.answered { background: #059669; color: #FFF; border-color: #059669; }
+    .pal-btn.review { background: #FACC15 !important; color: #713F12 !important; border-color: #CA8A04 !important; }
+    .pal-btn.current { outline: 2px solid #1E3A8A; }
+    .btn-review { background: #EAB308; color: #422006; }
+    .sec-badge { font-size: 12px; font-weight: 700; color: #991B1B; background: #FEE2E2; padding: 4px 10px; border-radius: 6px; border: 1px solid #FCA5A5; }
+    .status-terminated { background: #FEE2E2; color: #991B1B; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+    .status-ok { background: #D1FAE5; color: #065F46; font-weight: 600; padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 18px 0; }
+    .stat-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 14px; text-align: center; }
+    .stat-val { font-size: 24px; font-weight: 700; color: #065F46; }
+    .stat-lbl { font-size: 12px; color: #64748B; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; padding: 10px; border: 1px solid #CBD5E1; background: #F8FAFC; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: #065F46; color: #FFF; border-color: #065F46; }
+    .msg { font-size: 13px; margin-top: 10px; padding: 8px 12px; border-radius: 6px; }
+    .msg-err { background: #FEE2E2; color: #991B1B; }
+    .msg-ok { background: #D1FAE5; color: #065F46; }
+    .role-switch { display: flex; gap: 8px; margin-bottom: 16px; }
+    .role-btn { flex: 1; padding: 10px; border: 1px solid #CBD5E1; background: #F1F5F9; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; color: #334155; }
+    .role-btn.active { background: #1E3A8A; color: #FFF; border-color: #1E3A8A; }
+    .footer { text-align: center; padding: 18px 12px; font-size: 12px; color: #64748B; margin-top: 24px; border-top: 1px solid #E2E8F0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { border: 1px solid #E2E8F0; padding: 8px 10px; text-align: left; }
+    th { background: #F8FAFC; color: #0F172A; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="dev-banner">Developed by NEXON(To the future) -By Muhammad Arham</div>
+  <div class="top-header">
+    <div>
+      <h1>FBISE SSC-I COMPUTER-BASED TEST (CBT)</h1>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button id="btn-logout" class="btn btn-secondary hidden" style="padding:6px 12px; font-size:12px;" onclick="handleLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- AUTH SCREEN -->
+    <div id="screen-auth" class="card" style="max-width:460px; margin:20px auto;">
+      <div class="role-switch">
+        <button id="role-student" class="role-btn active" onclick="switchPortalRole('student')">Student Portal</button>
+        <button id="role-teacher" class="role-btn" onclick="switchPortalRole('teacher')">Teacher Login</button>
+      </div>
+      <div id="student-tabs" class="tabs">
+        <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Sign In</button>
+        <button id="tab-signup" class="tab-btn" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+      <h2 id="auth-title">Student Sign In</h2>
+      <p class="sub" id="auth-sub">Sign in with your username and password.</p>
+      <div id="signup-extra" class="hidden">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="inp-name" placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label>Special Code</label>
+          <input type="text" id="inp-special-code" placeholder="Enter 4-digit special code" maxlength="4" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="inp-username" placeholder="e.g. arham123" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="inp-password" placeholder="Minimum 6 characters" />
+      </div>
+      <button id="btn-auth-submit" class="btn btn-primary" onclick="submitAuth()">Sign In &rarr;</button>
+      <div id="auth-msg" class="msg hidden"></div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="screen-dashboard" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h2 id="dash-welcome" style="margin-bottom:0;">Welcome!</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" style="font-size:12px; padding:6px 12px;" onclick="toggleStudentResults()">My Results</button>
+          <button class="btn btn-secondary" style="font-size:12px; padding:6px 12px;" onclick="toggleStudentSettings()">Account Settings</button>
+        </div>
+      </div>
+      <div id="student-results-panel" class="hidden" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:16px; margin-bottom:18px; overflow-x:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="font-size:16px; color:#065F46;">My Past Results</h3>
+          <button class="btn btn-secondary" style="font-size:12px; padding:4px 10px;" onclick="loadStudentResults()">&#8635; Refresh</button>
+        </div>
+        <div id="student-results-wrap"><p style="font-size:13px; color:#64748B;">Loading...</p></div>
+      </div>
+      <div id="student-settings-panel" class="hidden" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:16px; max-width:460px; margin-bottom:18px;">
+        <h3 style="font-size:16px; color:#065F46; margin-bottom:8px;">Change Student Credentials</h3>
+        <p style="font-size:12px; color:#64748B; margin-bottom:12px;">Special Code is required to update your name, username, or password.</p>
+        <div class="form-group">
+          <label>Special Code</label>
+          <input type="text" id="s-cred-code" placeholder="Enter 4-digit student code" maxlength="4" />
+        </div>
+        <div class="form-group">
+          <label>Full Name (optional)</label>
+          <input type="text" id="s-cred-name" placeholder="New display name" />
+        </div>
+        <div class="form-group">
+          <label>New Username (optional)</label>
+          <input type="text" id="s-cred-username" placeholder="Leave blank to keep current" />
+        </div>
+        <div class="form-group">
+          <label>New Password (optional, min 6 chars)</label>
+          <input type="password" id="s-cred-password" placeholder="Leave blank to keep current" />
+        </div>
+        <button class="btn btn-primary" style="width:auto;" onclick="updateCredentials('student')">Save Changes</button>
+        <div id="s-cred-msg" class="msg hidden"></div>
+      </div>
+      <p class="sub">Select a subject below to begin your timed CBT examination.</p>
+      <div id="subject-list" class="subject-grid">Loading subjects...</div>
+    </div>
+
+    <!-- EXAM SCREEN -->
+    <div id="screen-exam" class="card hidden">
+      <div class="exam-bar">
+        <div>
+          <strong id="exam-subject-title">Exam</strong>
+          <div style="font-size:12px; color:#64748B;" id="exam-progress">Question 1 of 1</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="sec-badge" id="exam-violations">Warnings: 0 / 3</div>
+          <div class="timer" id="exam-timer">80:00</div>
+        </div>
+      </div>
+      <div id="exam-stimulus" class="stimulus hidden"></div>
+      <div id="exam-q-text" class="q-text"></div>
+      <div id="exam-opts"></div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="prevQuestion()">&larr; Previous</button>
+        <button class="btn btn-review" id="btn-mark-review" onclick="toggleMarkForReview()">&#9873; Mark for Review</button>
+        <button class="btn btn-primary" style="width:auto;" onclick="nextQuestion()">Next &rarr;</button>
+        <button class="btn btn-danger" onclick="submitExam()">Submit Exam</button>
+      </div>
+      <div id="exam-palette" class="palette"></div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="screen-result" class="card hidden">
+      <h2>Examination Result</h2>
+      <p class="sub" id="res-sub">Your exam has been graded.</p>
+      <div class="result-grid">
+        <div class="stat-box"><div class="stat-val" id="res-correct">0</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-box"><div class="stat-val" id="res-wrong" style="color:#DC2626;">0</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-box"><div class="stat-val" id="res-unatt" style="color:#D97706;">0</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-box"><div class="stat-val" id="res-marks">0 / 0</div><div class="stat-lbl">Marks</div></div>
+        <div class="stat-box"><div class="stat-val" id="res-pct">0%</div><div class="stat-lbl">Percentage</div></div>
+      </div>
+      <div id="res-review-wrap" style="margin:18px 0;"></div>
+      <button class="btn btn-primary" style="width:auto;" onclick="showDashboard()">&larr; Back to Subjects</button>
+    </div>
+
+    <!-- TEACHER DASHBOARD SCREEN -->
+    <div id="screen-teacher" class="card hidden">
+      <h2 id="teacher-welcome">Teacher Portal</h2>
+      <p class="sub">View student results and create or manage MCQs synced with Supabase.</p>
+      <div class="tabs" style="max-width:520px;">
+        <button id="t-tab-results" class="tab-btn active" onclick="switchTeacherTab('results')">Student Results</button>
+        <button id="t-tab-mcqs" class="tab-btn" onclick="switchTeacherTab('mcqs')">Manage MCQs</button>
+        <button id="t-tab-settings" class="tab-btn" onclick="switchTeacherTab('settings')">Account Settings</button>
+      </div>
+
+      <!-- RESULTS TAB -->
+      <div id="teacher-panel-results">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+          <input type="text" id="t-res-search" placeholder="Search by student name..." style="max-width:220px;" oninput="renderTeacherResultsTable()" />
+          <select id="t-res-filter" style="width:auto;" onchange="renderTeacherResultsTable()">
+            <option value="all">All Subjects</option>
+            <option value="biology">Biology</option>
+            <option value="chemistry">Chemistry</option>
+            <option value="computer">Computer Science</option>
+            <option value="math">Mathematics</option>
+            <option value="physics">Physics</option>
+          </select>
+          <button class="btn btn-primary" style="width:auto;" onclick="loadTeacherResults()">&#8635; Refresh</button>
+          <button class="btn btn-secondary" style="width:auto;" onclick="exportResultsCSV()">&#8681; Export CSV</button>
+        </div>
+        <div id="teacher-results-wrap" style="overflow-x:auto;">
+          <p style="font-size:13px; color:#64748B;">Click Refresh to load student submissions.</p>
+        </div>
+      </div>
+
+      <!-- MANAGE MCQs TAB -->
+      <div id="teacher-panel-mcqs" class="hidden">
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:16px; margin-bottom:18px;">
+          <h3 id="mcq-form-title" style="font-size:16px; color:#065F46; margin-bottom:12px;">Add New MCQ</h3>
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="mcq-subject">
+              <option value="biology">Biology (SSC-I)</option>
+              <option value="chemistry">Chemistry (SSC-I)</option>
+              <option value="computer">Computer Science (SSC-I)</option>
+              <option value="math">Mathematics (SSC-I)</option>
+              <option value="physics">Physics (SSC-I)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Question Text</label>
+            <input type="text" id="mcq-text" placeholder="Enter the MCQ question" />
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+            <div class="form-group">
+              <label>Option A</label>
+              <input type="text" id="mcq-opt-0" placeholder="Option A" />
+            </div>
+            <div class="form-group">
+              <label>Option B</label>
+              <input type="text" id="mcq-opt-1" placeholder="Option B" />
+            </div>
+            <div class="form-group">
+              <label>Option C</label>
+              <input type="text" id="mcq-opt-2" placeholder="Option C" />
+            </div>
+            <div class="form-group">
+              <label>Option D</label>
+              <input type="text" id="mcq-opt-3" placeholder="Option D" />
+            </div>
+          </div>
+          <div class="form-group" style="max-width:220px;">
+            <label>Correct Option</label>
+            <select id="mcq-correct">
+              <option value="0">Option A</option>
+              <option value="1">Option B</option>
+              <option value="2">Option C</option>
+              <option value="3">Option D</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button id="btn-save-mcq" class="btn btn-primary" style="width:auto;" onclick="addTeacherMcq()">+ Save MCQ</button>
+            <button id="btn-cancel-edit-mcq" class="btn btn-secondary hidden" style="width:auto;" onclick="cancelEditMcq()">Cancel Edit</button>
+          </div>
+          <div id="mcq-msg" class="msg hidden"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h3 style="font-size:16px; color:#0F172A;">Existing Questions</h3>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="mcq-filter-subject" style="width:auto;" onchange="loadTeacherMcqs()">
+              <option value="all">All Subjects</option>
+              <option value="biology">Biology</option>
+              <option value="chemistry">Chemistry</option>
+              <option value="computer">Computer Science</option>
+              <option value="math">Mathematics</option>
+              <option value="physics">Physics</option>
+            </select>
+            <button class="btn btn-secondary" onclick="loadTeacherMcqs()">&#8635; Refresh</button>
+          </div>
+        </div>
+        <div id="teacher-mcqs-wrap" style="overflow-x:auto;">
+          <p style="font-size:13px; color:#64748B;">Loading questions...</p>
+        </div>
+      </div>
+
+      <!-- TEACHER ACCOUNT SETTINGS TAB -->
+      <div id="teacher-panel-settings" class="hidden">
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:16px; max-width:460px;">
+          <h3 style="font-size:16px; color:#065F46; margin-bottom:10px;">Change Teacher Credentials</h3>
+          <p style="font-size:12px; color:#64748B; margin-bottom:14px;">Special Code is required to update your username, name, or password.</p>
+          <div class="form-group">
+            <label>Special Code</label>
+            <input type="text" id="t-cred-code" placeholder="Enter 4-digit teacher code" maxlength="4" />
+          </div>
+          <div class="form-group">
+            <label>Full Name (optional)</label>
+            <input type="text" id="t-cred-name" placeholder="New display name" />
+          </div>
+          <div class="form-group">
+            <label>New Username (optional)</label>
+            <input type="text" id="t-cred-username" placeholder="Leave blank to keep current" />
+          </div>
+          <div class="form-group">
+            <label>New Password (optional, min 6 chars)</label>
+            <input type="password" id="t-cred-password" placeholder="Leave blank to keep current" />
+          </div>
+          <button class="btn btn-primary" style="width:auto;" onclick="updateCredentials('teacher')">Save Changes</button>
+          <div id="t-cred-msg" class="msg hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">FBISE SSC-I CBT Portal &mdash; v 2.0</footer>
+
+  <script>
+    const SUPABASE_URL = "https://rjnarbbxnxovhypcitxp.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vnRIANCGTvxXVlu8R0FJbg_dtRq_50j";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    let portalRole = "student";
+    let authMode = "login";
+    let currentUser = null;
+    let currentQuestions = [];
+    let currentAttemptId = null;
+    let currentIdx = 0;
+    let answers = {};
+    let reviewFlags = {};
+    let violationCount = 0;
+    let examActive = false;
+    let lastViolationAt = 0;
+    let timerInterval = null;
+    let secondsLeft = 0;
+    let currentSubjectKey = null;
+    let currentDurationMins = 80;
+    let allTeacherResults = [];
+
+    const LOCAL_MCQS = {
+      biology: [
+        { id: "bio_1", subject_key: "biology", stimulus: null, question_text: "Biology is considered a subset of natural sciences because it deals with:", options: ["natural phenomena without observation or experimentation", "only the physical characteristics of living organisms", "living organisms and their interactions with nature", "living organisms only from a historical perspective"], correct_option_index: 2 },
+        { id: "bio_2", subject_key: "biology", stimulus: null, question_text: "Which statement best describes the teaching of the Quran regarding nature?", options: ["It encourages observation and study of nature", "It presents nature mainly as resources for human use.", "It discusses nature only in relation to historical events", "It encourages appreciation of nature but not its investigation"], correct_option_index: 0 },
+        { id: "bio_3", subject_key: "biology", stimulus: null, question_text: "Pharmacology is related to:", options: ["Defense against germs", "Study of drugs and their effect", "Study of diseases", "Study of form and function of body"], correct_option_index: 1 },
+        { id: "bio_4", subject_key: "biology", stimulus: null, question_text: "A group of scientists from Biology and Chemistry work together to develop a new vaccine. Which other field can contribute for quick and accurate development of vaccine?", options: ["Computer science", "Physics", "Mathematics", "Geography"], correct_option_index: 0 },
+        { id: "bio_5", subject_key: "biology", stimulus: null, question_text: "Scientists are investigating how a mutation in a gene is passed from one generation to the next. This research belongs to:", options: ["Pharmacology", "Immunology", "Genetics", "Physiology"], correct_option_index: 2 },
+        { id: "bio_6", subject_key: "biology", stimulus: null, question_text: "A well-tested explanation supported by evidence but still open to revision is called:", options: ["Law", "Observation", "Hypothesis", "Theory"], correct_option_index: 3 },
+        { id: "bio_7", subject_key: "biology", stimulus: null, question_text: "Which kingdom contains eukaryotes with cell walls and an absorptive mode of nutrition?", options: ["Fungi", "Plantae", "Protista", "Animalia"], correct_option_index: 0 },
+        { id: "bio_8", subject_key: "biology", stimulus: null, question_text: "Which one of the following best defines 'biodiversity'?", options: ["The study of living organisms and their environment", "The grouping of organisms into categories based on similarities", "The variety of living organisms found in a specific area or on Earth", "The identification and naming of organisms"], correct_option_index: 2 },
+        { id: "bio_9", subject_key: "biology", stimulus: null, question_text: "In the taxonomic hierarchy starting from kingdom, which rank comes immediately after Family?", options: ["Class", "Order", "Genus", "Species"], correct_option_index: 2 },
+        { id: "bio_10", subject_key: "biology", stimulus: null, question_text: "Earliest classification systems were mainly based on:", options: ["Genetic makeup", "Cellular structure", "DNA sequencing", "Physical characteristics"], correct_option_index: 3 },
+        { id: "bio_11", subject_key: "biology", stimulus: null, question_text: "Identify the organelle that plays a role in lipid synthesis and detoxification in a cell.", options: ["Chloroplast", "Smooth endoplasmic reticulum", "Rough endoplasmic reticulum", "Golgi Apparatus"], correct_option_index: 1 },
+        { id: "bio_12", subject_key: "biology", stimulus: null, question_text: "Identify the cells that are responsible for coordination within the animal bodies.", options: ["Nerve cells", "Muscle cells", "Epithelial cells", "Blood cells"], correct_option_index: 0 },
+        { id: "bio_13", subject_key: "biology", stimulus: null, question_text: "Which example best represents division of labour at the cellular level?", options: ["Cell dividing to produce new cells", "Nucleus controlling cellular activities", "Muscles contracting for movement", "Lungs exchanging gases"], correct_option_index: 1 },
+        { id: "bio_14", subject_key: "biology", stimulus: null, question_text: "In which of the following labeled parts are the ribosomes formed? (Refer to diagram in paper)", options: ["1", "2", "3", "4"], correct_option_index: 0 },
+        { id: "bio_15", subject_key: "biology", stimulus: null, question_text: "All of these organelles are involved in protein synthesis and modification EXCEPT: (Refer to diagram in paper)", options: ["Option A (refer to paper diagram)", "Option B (refer to paper diagram)", "Option C (refer to paper diagram)", "Option D (refer to paper diagram)"], correct_option_index: 0 },
+        { id: "bio_16", subject_key: "biology", stimulus: null, question_text: "Identify the INCORRECT row in the table differentiating plant and animal cells:", options: ["Centrioles | Absent in plant cell | Cell division", "Cell membrane | Absent in plant cell | Selective permeability", "Cell wall | Absent in animal cell | Structural support and protection", "Chloroplast | Absent in animal cell | Sites of photosynthesis"], correct_option_index: 1 },
+        { id: "bio_17", subject_key: "biology", stimulus: null, question_text: "All of the following are correct about the importance of Meiosis, EXCEPT:", options: ["Genetic stability", "Genetic variation", "Sexual reproduction", "Maintenance of number of chromosomes in a species"], correct_option_index: 0 },
+        { id: "bio_18", subject_key: "biology", stimulus: null, question_text: "A student observes a cell where chromosomes are condensed and nuclear membrane is disappearing. This stage is:", options: ["Prophase", "Metaphase", "Telophase", "Anaphase"], correct_option_index: 0 },
+        { id: "bio_19", subject_key: "biology", stimulus: null, question_text: "Interphase is important because it:", options: ["Divides the cell", "Ensures DNA replication", "Forms spindle apparatus", "Disintegrates the nuclear membrane"], correct_option_index: 1 },
+        { id: "bio_20", subject_key: "biology", stimulus: null, question_text: "In which of the following stages may cells exit the cell cycle and stop dividing?", options: ["G1", "G2", "S", "G0"], correct_option_index: 3 },
+        { id: "bio_21", subject_key: "biology", stimulus: null, question_text: "Which one of the following best explains the role of stem cells?", options: ["Repair of damaged tissues by forming new cells", "Transporting oxygen throughout the body", "Breaking down food into simpler substances", "Causing genetic changes in body cells"], correct_option_index: 0 },
+        { id: "bio_22", subject_key: "biology", stimulus: null, question_text: "Which one of the following diagrams correctly represents anaphase-I? (Refer to diagram in paper)", options: ["A", "B", "C", "D"], correct_option_index: 0 },
+        { id: "bio_23", subject_key: "biology", stimulus: null, question_text: "Identify the structure/region that is involved in the regulation of temperature in the human body:", options: ["Lymph nodes", "Pituitary gland", "Kidney", "Hypothalamus"], correct_option_index: 3 },
+        { id: "bio_24", subject_key: "biology", stimulus: null, question_text: "Homeostasis helps the body to:", options: ["Change rapidly with environment", "Maintain stable internal environment", "Control growth and development", "Stimulate digestive activity"], correct_option_index: 1 },
+        { id: "bio_25", subject_key: "biology", stimulus: null, question_text: "Which of the following correctly matches the structure with its level of organization?", options: ["Root - Cell", "Heart - Tissue", "Muscle - Organ System", "Brain - Organ"], correct_option_index: 3 },
+        { id: "bio_26", subject_key: "biology", stimulus: null, question_text: "A mitochondrion produces only energy, but a cell can perform all life processes. This shows:", options: ["Cells are smaller than organelles", "Emergent properties at cell level", "All organelles are independent organisms", "Organelles survive independently like a cell"], correct_option_index: 1 },
+        { id: "bio_27", subject_key: "biology", stimulus: null, question_text: "The correct sequence of biological organization is:", options: ["Tissue -> Cell -> Organ -> System -> Organelle", "Organelle -> Cell -> Tissue -> Organ -> System -> Organism", "Cell -> Organelle -> Tissue -> Organism -> System", "Organ -> Tissue -> Cell -> System -> Organism"], correct_option_index: 1 },
+        { id: "bio_28", subject_key: "biology", stimulus: null, question_text: "Muscular tissue in the stomach is important for:", options: ["Producing enzymes", "Mechanical digestion", "Chemical digestion", "Absorbing nutrients"], correct_option_index: 1 },
+        { id: "bio_29", subject_key: "biology", stimulus: null, question_text: "The cells that are carriers for transfer of genetic information to next generation are:", options: ["Gametes", "Stem cells", "Zygote", "Brain cells"], correct_option_index: 0 },
+        { id: "bio_30", subject_key: "biology", stimulus: null, question_text: "Identify which is NOT a primary function of lipids?", options: ["Act as enzymes", "Long-term energy storage", "Insulation and protection", "Formation of cell membranes"], correct_option_index: 0 },
+        { id: "bio_31", subject_key: "biology", stimulus: null, question_text: "Molecular biology mainly focuses on the study of:", options: ["The organs and organ systems", "The microscopic organisms around us", "Molecules present in cells and their reactions", "Formation and breakdown of molecules in soil"], correct_option_index: 2 },
+        { id: "bio_32", subject_key: "biology", stimulus: null, question_text: "What do Carbohydrates do in our body?", options: ["Gaseous transport", "Immunity", "Instant source of energy", "Speed up chemical reactions"], correct_option_index: 2 },
+        { id: "bio_33", subject_key: "biology", stimulus: null, question_text: "A person is suffering from a deficiency of proteins. Which food group will help him to overcome the issue?", options: ["Milk, eggs, fish", "Oranges, spinach, mangoes", "Butter, cheese, oil", "Fruits, cereal grains, potatoes"], correct_option_index: 0 },
+        { id: "bio_34", subject_key: "biology", stimulus: null, question_text: "Excess carbohydrates in humans are mainly stored as:", options: ["Protein", "Glycogen", "Cellulose", "Vitamins"], correct_option_index: 1 },
+        { id: "bio_35", subject_key: "biology", stimulus: null, question_text: "Which is the correct complementary base pairing in DNA double helix?", options: ["Guanine = Adenine", "Guanine = Cytosine", "Adenine = Cytosine", "Thymine = Guanine"], correct_option_index: 1 },
+        { id: "bio_36", subject_key: "biology", stimulus: null, question_text: "In which of the following processes is ATP used as an energy currency?", options: ["Osmosis", "Active transport", "Diffusion", "Facilitated diffusion"], correct_option_index: 1 },
+        { id: "bio_37", subject_key: "biology", stimulus: null, question_text: "Which characteristic best indicates the osmotic adjustment in hydrophytes?", options: ["Large surface area of leaves", "Shedding off the leaves to save water", "Closing of stomata to lose water", "Spiny leaves"], correct_option_index: 0 },
+        { id: "bio_38", subject_key: "biology", stimulus: null, question_text: "All of these are related to sexual reproduction in plants EXCEPT:", options: ["Megaspore formation", "Microspore formation", "Cuttings and grafting", "Double fertilization"], correct_option_index: 2 },
+        { id: "bio_39", subject_key: "biology", stimulus: null, question_text: "Which of the following are micronutrients in plants?", options: ["Carbon and hydrogen", "Phosphorus and Sulphur", "Oxygen and nitrogen", "Iron and manganese"], correct_option_index: 3 },
+        { id: "bio_40", subject_key: "biology", stimulus: null, question_text: "In budding, the offspring is genetically identical to the parent because:", options: ["It involves meiosis.", "It involves specialized reproductive cells.", "It involves mitosis in the parent body.", "It involves cross-pollination."], correct_option_index: 2 },
+        { id: "bio_41", subject_key: "biology", stimulus: "Scenario (Q41–44): Enzyme activity increases with temperature, reaches a peak at 37°C, and then sharply declines.", question_text: "The peak of the graph represents:", options: ["Optimum temperature", "Denaturation point", "Freezing point", "Substrate loss"], correct_option_index: 0 },
+        { id: "bio_42", subject_key: "biology", stimulus: "Scenario (Q41–44): Enzyme activity increases with temperature, reaches a peak at 37°C, and then sharply declines.", question_text: "Why was the reaction not taking place at 0°C?", options: ["Amount of substrate was very low", "Enzymes were denatured", "Enzymes were inactive", "Large number of inhibitors were present"], correct_option_index: 2 },
+        { id: "bio_43", subject_key: "biology", stimulus: "Scenario (Q41–44): Enzyme activity increases with temperature, reaches a peak at 37°C, and then sharply declines.", question_text: "The sharp decline after the peak is due to:", options: ["Increased enzyme activity", "Denaturation of enzyme", "More ATP production", "More substrate"], correct_option_index: 1 },
+        { id: "bio_44", subject_key: "biology", stimulus: "Scenario (Q41–44): Enzyme activity increases with temperature, reaches a peak at 37°C, and then sharply declines.", question_text: "If enzyme concentration is increased at 50°C, what will be the effect on reaction?", options: ["Increase the rate of reaction even after 50°C", "Show no change in reaction rate", "Shift optimum temperature to higher value", "More products will be formed"], correct_option_index: 1 },
+        { id: "bio_45", subject_key: "biology", stimulus: "Scenario (Q45–48): A plant is placed in a hot, dry environment. After some time: Leaves wilt, Water movement slows, Sugar transport becomes inefficient.", question_text: "Wilting occurs mainly due to failure of / excessive:", options: ["High rate of Transpiration", "Slow Respiration", "Phloem transport", "Slow gaseous exchange"], correct_option_index: 0 },
+        { id: "bio_46", subject_key: "biology", stimulus: "Scenario (Q45–48): A plant is placed in a hot, dry environment. After some time: Leaves wilt, Water movement slows, Sugar transport becomes inefficient.", question_text: "Reduced water availability affects photosynthesis because:", options: ["Stomata close, reducing CO2 intake", "Chlorophyll is destroyed", "Leaves become enlarged", "Oxygen production increases excessively"], correct_option_index: 0 },
+        { id: "bio_47", subject_key: "biology", stimulus: "Scenario (Q45–48): A plant is placed in a hot, dry environment. After some time: Leaves wilt, Water movement slows, Sugar transport becomes inefficient.", question_text: "Food transport is affected because:", options: ["Oxygen increases", "Pressure flow mechanism depends on water balance", "Xylem breaks down", "Phloem is damaged"], correct_option_index: 1 },
+        { id: "bio_48", subject_key: "biology", stimulus: "Scenario (Q45–48): A plant is placed in a hot, dry environment. After some time: Leaves wilt, Water movement slows, Sugar transport becomes inefficient.", question_text: "Which pair of plant tissues is mainly responsible for transporting water and sugars in the plant?", options: ["Parenchyma and collenchyma", "Xylem and phloem", "Epidermis and cortex", "Meristem and epidermis"], correct_option_index: 1 },
+        { id: "bio_49", subject_key: "biology", stimulus: "Scenario (Q49–52): Cell A: High oxygen, high ATP, no lactic acid. Cell B: Low oxygen, low ATP, lactic acid present.", question_text: "Cell A is performing:", options: ["Aerobic respiration", "Anaerobic respiration", "Transport of oxygen", "Low metabolism"], correct_option_index: 0 },
+        { id: "bio_50", subject_key: "biology", stimulus: "Scenario (Q49–52): Cell A: High oxygen, high ATP, no lactic acid. Cell B: Low oxygen, low ATP, lactic acid present.", question_text: "Cell B is most likely found in:", options: ["Active exercising muscle", "Mesophyll cells in plants", "Resting muscle cell", "Bone cell"], correct_option_index: 0 },
+        { id: "bio_51", subject_key: "biology", stimulus: "Scenario (Q49–52): Cell A: High oxygen, high ATP, no lactic acid. Cell B: Low oxygen, low ATP, lactic acid present.", question_text: "Which of the following information is correct about Cells A and B?", options: ["Both Cell A and Cell B are performing Aerobic respiration", "Cell A is performing Aerobic respiration and Cell B is performing Anaerobic respiration", "Cell B is performing Aerobic respiration", "Both Cell A and Cell B are performing Anaerobic respiration"], correct_option_index: 1 },
+        { id: "bio_52", subject_key: "biology", stimulus: "Scenario (Q49–52): Cell A: High oxygen, high ATP, no lactic acid. Cell B: Low oxygen, low ATP, lactic acid present.", question_text: "Compared to Cell A, Cell B produces less ATP because:", options: ["Glucose is not available", "Oxygen is not used for complete oxidation", "Cell B is a plant cell", "Cell B is a prokaryotic cell"], correct_option_index: 1 },
+        { id: "bio_53", subject_key: "biology", stimulus: "Scenario (Q53–56): A gardener grows new plants from an existing rose plant using burying a stem in soil, cutting a stem and planting it, and tissue culture in a lab.", question_text: "A gardener buries a rose stem in the soil while it is still attached to the main plant and it grows new roots. What is this method called?", options: ["Artificial propagation through cutting", "Natural vegetative propagation through layering", "Sexual reproduction through seeds", "Artificial propagation through grafting"], correct_option_index: 1 },
+        { id: "bio_54", subject_key: "biology", stimulus: "Scenario (Q53–56): A gardener grows new plants from an existing rose plant using burying a stem in soil, cutting a stem and planting it, and tissue culture in a lab.", question_text: "A gardener cuts off a healthy rose stem and plants it in wet soil, where it grows roots and becomes a new plant. What is this process called?", options: ["Artificial propagation through cutting", "Artificial propagation through grafting", "Natural vegetative propagation", "Sexual reproduction"], correct_option_index: 0 },
+        { id: "bio_55", subject_key: "biology", stimulus: "Scenario (Q53–56): A gardener grows new plants from an existing rose plant using burying a stem in soil, cutting a stem and planting it, and tissue culture in a lab.", question_text: "Which of the following best explains the main difference between vegetative propagation and artificial propagation in the above scenario?", options: ["Vegetative propagation involves seeds, artificial does not", "Vegetative occurs naturally, artificial requires human involvement", "Artificial propagation occurs only in labs", "Vegetative propagation produces variation, artificial does not"], correct_option_index: 1 },
+        { id: "bio_56", subject_key: "biology", stimulus: "Scenario (Q53–56): A gardener grows new plants from an existing rose plant using burying a stem in soil, cutting a stem and planting it, and tissue culture in a lab.", question_text: "If the gardener observes that all newly grown plants are genetically identical to the parent plant, what can be concluded?", options: ["Sexual reproduction has occurred", "Only artificial propagation produces identical plants", "Both vegetative and artificial propagation can produce identical plants", "Mutation has occurred"], correct_option_index: 2 },
+        { id: "bio_57", subject_key: "biology", stimulus: "Scenario (Q57–60): A biology student studying Darwin's theory of evolution learns that the human appendix and tailbone are reduced organs with little or no function at present.", question_text: "The appendix is an example of:", options: ["Damaged structure", "Vestigial structure", "Analogous structure", "Functional organ"], correct_option_index: 1 },
+        { id: "bio_58", subject_key: "biology", stimulus: "Scenario (Q57–60): A biology student studying Darwin's theory of evolution learns that the human appendix and tailbone are reduced organs with little or no function at present.", question_text: "This type of structure indicates that:", options: ["Organisms remain unchanged over time", "Evolution has occurred over generations", "Humans are the most advanced organisms", "Only complex animals undergo evolution"], correct_option_index: 1 },
+        { id: "bio_59", subject_key: "biology", stimulus: "Scenario (Q57–60): A biology student studying Darwin's theory of evolution learns that the human appendix and tailbone are reduced organs with little or no function at present.", question_text: "Why are these structures reduced?", options: ["They never had any function in ancestors", "They are artificially created by humans", "They are newly evolved structures in modern organisms", "They lost function over generations"], correct_option_index: 3 },
+        { id: "bio_60", subject_key: "biology", stimulus: "Scenario (Q57–60): A biology student studying Darwin's theory of evolution learns that the human appendix and tailbone are reduced organs with little or no function at present.", question_text: "Which of the following is another example of such a structure?", options: ["Hind limb bones of snake", "Human heart", "Bird wings", "Fish gills"], correct_option_index: 0 }
+      ],
+      math: [
+        { id: "math_1", subject_key: "math", stimulus: null, question_text: "The radical form of 2^(3/4) x 27 is:", options: ["3 x cube_root(2^4)", "3^3 x fourth_root(2^3)", "3^3 x cube_root(2^4)", "3^4 x fourth_root(2^4)"], correct_option_index: 1 },
+        { id: "math_2", subject_key: "math", stimulus: null, question_text: "The scientific notation of 150 million kilometres is:", options: ["1.5 x 10^6", "1.5 x 10^8", "1.5 x 10^-6", "1.5 x 10^-8"], correct_option_index: 1 },
+        { id: "math_3", subject_key: "math", stimulus: null, question_text: "The temperature in a freezer was -9/2 °C. It increased by 7 °C. What is the new temperature?", options: ["5/2 °C", "2 °C", "-2 °C", "-7 °C"], correct_option_index: 0 },
+        { id: "math_4", subject_key: "math", stimulus: null, question_text: "For what values of x and y, (x + y, 4x + 1) = (3, 9)?", options: ["x = 1, y = 2", "x = 0.5, y = 8.5", "x = 2, y = 1", "x = 2, y = 7"], correct_option_index: 2 },
+        { id: "math_5", subject_key: "math", stimulus: null, question_text: "If (x - 1) is a factor of x^3 - 5x^2 + ax + 6, the value of a is:", options: ["-2", "-1", "0", "2"], correct_option_index: 0 },
+        { id: "math_6", subject_key: "math", stimulus: null, question_text: "If x^2 - 11x + 30 = (x - a)(x - b), then value of a + b is:", options: ["-30", "-11", "11", "30"], correct_option_index: 2 },
+        { id: "math_7", subject_key: "math", stimulus: null, question_text: "The HCF of 6x^2y and 9xy^2 is:", options: ["3x^2y", "3x^2y^2", "3xy", "18x^2y^2"], correct_option_index: 2 },
+        { id: "math_8", subject_key: "math", stimulus: null, question_text: "If sqrt(x^2 + 6x + 9) = x + k^2, the value of k is:", options: ["-3", "±sqrt(9)", "3", "±sqrt(3)"], correct_option_index: 3 },
+        { id: "math_9", subject_key: "math", stimulus: null, question_text: "The profit of a small business is modelled by x^2 - 9x + 20. For a breakeven point the factorized expression is:", options: ["(x - 4)(x - 5)", "(x - 4)(x + 5)", "(x + 4)(x - 5)", "(x + 4)(x + 5)"], correct_option_index: 0 },
+        { id: "math_10", subject_key: "math", stimulus: null, question_text: "On solving x/2 - 3/2 >= 2, the value of x is:", options: ["x <= 5", "x >= 5", "x >= 7", "x <= 7"], correct_option_index: 2 },
+        { id: "math_11", subject_key: "math", stimulus: null, question_text: "Which value of y satisfies the equation 0.6y + 1.2 = 3?", options: ["0.3", "1.08", "3", "7"], correct_option_index: 2 },
+        { id: "math_12", subject_key: "math", stimulus: null, question_text: "What is the midpoint of the line segment joining A(2, 4) and B(6, 10)?", options: ["(2, 3)", "(4, 7)", "(6, 5)", "(8, 14)"], correct_option_index: 1 },
+        { id: "math_13", subject_key: "math", stimulus: null, question_text: "What is the gradient of a line passing through points (3, 7) and (3, -5)?", options: ["0", "-2", "1/3", "undefined"], correct_option_index: 3 },
+        { id: "math_14", subject_key: "math", stimulus: null, question_text: "If y = 2x + c passes through the point (3, 10), what is the numerical value of c?", options: ["-17", "4", "16", "23"], correct_option_index: 1 },
+        { id: "math_15", subject_key: "math", stimulus: null, question_text: "The line y = 5x + 1 is perpendicular to another line. What is the gradient of the other line?", options: ["5", "-5", "1/5", "-1/5"], correct_option_index: 3 },
+        { id: "math_16", subject_key: "math", stimulus: null, question_text: "Two schools are located at points (2, 3) and (8, 11) on a map. What is the distance between them?", options: ["100 units", "14 units", "10 units", "5 units"], correct_option_index: 2 },
+        { id: "math_17", subject_key: "math", stimulus: null, question_text: "On a toy model car, the length of the door is 3 cm. If the actual car is exactly 40 times larger than the model, what is the length of the door on the actual car?", options: ["43 cm", "80 cm", "120 cm", "1200 cm"], correct_option_index: 2 },
+        { id: "math_18", subject_key: "math", stimulus: null, question_text: "A bakery makes two sizes of similar cube-shaped cakes. The larger cake has sides that are twice as long as the smaller cake. If the small cake requires 1 cup of butter, how many cups of butter are needed for the larger cake?", options: ["2 cups", "4 cups", "8 cups", "16 cups"], correct_option_index: 2 },
+        { id: "math_19", subject_key: "math", stimulus: null, question_text: "Two intersecting roads form supplementary angles where one angle is three times the other. What is the measure of the smaller angle?", options: ["22.5°", "45°", "90°", "135°"], correct_option_index: 1 },
+        { id: "math_20", subject_key: "math", stimulus: null, question_text: "Two sides of a triangle have slopes 1 and -1. What is the angle between them?", options: ["45°", "90°", "135°", "180°"], correct_option_index: 1 },
+        { id: "math_21", subject_key: "math", stimulus: null, question_text: "Two similar triangles have corresponding sides in the ratio 1:3. What is the ratio of their areas?", options: ["1:6", "6:1", "9:1", "1:9"], correct_option_index: 3 },
+        { id: "math_22", subject_key: "math", stimulus: null, question_text: "A cuboid has volume 1000 cm^3. It is enlarged by a scale factor of 2. What is the volume of the enlarged cuboid?", options: ["500 cm^3", "2000 cm^3", "4000 cm^3", "8000 cm^3"], correct_option_index: 3 },
+        { id: "math_23", subject_key: "math", stimulus: null, question_text: "A goat is tied to a corner of a square field with a 7m rope. The locus of points it can graze is a:", options: ["Quarter circle", "Semi-circle", "Full circle", "Square"], correct_option_index: 0 },
+        { id: "math_24", subject_key: "math", stimulus: null, question_text: "A dog is tied to a fixed pole in a park with a 5 m rope. The set of all points the dog can reach is a:", options: ["Circle", "Semi-circle", "Square", "Rectangle"], correct_option_index: 0 },
+        { id: "math_25", subject_key: "math", stimulus: null, question_text: "135° in circular system (radians) is:", options: ["3π/4", "4π/3", "3π/2", "5π/4"], correct_option_index: 0 },
+        { id: "math_26", subject_key: "math", stimulus: null, question_text: "A person stands 20 m from a building. The angle of elevation to the top is 45°. What is the height of the building?", options: ["11.5 m", "14.1 m", "20 m", "34.6 m"], correct_option_index: 2 },
+        { id: "math_27", subject_key: "math", stimulus: null, question_text: "The value of cos^2(100°) + sin^2(100°) is:", options: ["0", "0.81", "1", "1.15"], correct_option_index: 2 },
+        { id: "math_28", subject_key: "math", stimulus: null, question_text: "A ship sails from port on a bearing of 225°. In which direction is it moving?", options: ["North-East", "South-East", "South-West", "North-West"], correct_option_index: 2 },
+        { id: "math_29", subject_key: "math", stimulus: null, question_text: "In a triangle, the three medians meet at a point called the:", options: ["Circumcenter", "Orthocenter", "Centroid", "Incentre"], correct_option_index: 2 },
+        { id: "math_30", subject_key: "math", stimulus: null, question_text: "The vertices of a right-angled triangle are (0, 0), (6, 0), and (0, 8). What is the midpoint of the hypotenuse?", options: ["(3, 4)", "(6, 8)", "(3, 0)", "(0, 4)"], correct_option_index: 0 },
+        { id: "math_31", subject_key: "math", stimulus: null, question_text: "What is the probability of getting M in MATHEMATICS?", options: ["1/10", "2/10", "1/11", "2/11"], correct_option_index: 3 },
+        { id: "math_32", subject_key: "math", stimulus: null, question_text: "A fair coin is tossed 100 times. The expected number of Tails to occur is:", options: ["0", "1", "50", "100"], correct_option_index: 2 },
+        { id: "math_33", subject_key: "math", stimulus: "The Venn diagram shows the elements of set A and set B.", question_text: "Which of the elements belong only to set A?", options: ["{1, 2, 4, 6, 7}", "{1, 3, 5, 7, 9}", "{1, 3, 5}", "{7, 9}"], correct_option_index: 2 },
+        { id: "math_34", subject_key: "math", stimulus: "The Venn diagram shows the elements of set A and set B.", question_text: "Which of the elements are in the intersection of sets A and B?", options: ["{1, 3, 5, ..., 10}", "{7, 9}", "{1, 3, 5}", "{6, 8, 10}"], correct_option_index: 1 },
+        { id: "math_35", subject_key: "math", stimulus: "The Venn diagram shows the elements of set A and set B.", question_text: "Which of the elements are not included in either set A or set B?", options: ["{1, 2, 3, ..., 10}", "{1, 3, 5}", "{2, 4}", "{6, 8, 10}"], correct_option_index: 2 },
+        { id: "math_36", subject_key: "math", stimulus: "The Venn diagram shows the elements of set A and set B.", question_text: "The elements of A - B are:", options: ["{1, 3, 5}", "{6, 8, 10}", "{7, 9}", "{2, 4}"], correct_option_index: 0 },
+        { id: "math_37", subject_key: "math", stimulus: "Two given prisms (cuboids) are similar.", question_text: "What is the linear scale factor from the smaller cuboid to the larger cuboid?", options: ["1.25", "1.5", "2.0", "2.25"], correct_option_index: 1 },
+        { id: "math_38", subject_key: "math", stimulus: "Two given prisms (cuboids) are similar.", question_text: "The total surface area of the smaller cuboid is 94 cm^2, what is the total surface area of the larger cuboid?", options: ["141 cm^2", "211.5 cm^2", "317.25 cm^2", "423 cm^2"], correct_option_index: 1 },
+        { id: "math_39", subject_key: "math", stimulus: "Two given prisms (cuboids) are similar.", question_text: "The volume of the smaller cuboid is 60 cm^3, what is the volume of the larger cuboid?", options: ["90 cm^3", "135 cm^3", "202.5 cm^3", "270 cm^3"], correct_option_index: 2 },
+        { id: "math_40", subject_key: "math", stimulus: "Two given prisms (cuboids) are similar.", question_text: "What is the ratio of the volume of the smaller prism to the volume of the larger prism?", options: ["1:1.5", "1:2.25", "1:3.375", "1:4.5"], correct_option_index: 2 },
+        { id: "math_41", subject_key: "math", stimulus: "The table shows weight distribution (in kg) of students in a class: C-I: 30-40 (f=6), 40-50 (f=10), 50-60 (f=16), 60-70 (f=12), 70-80 (f=6).", question_text: "What is the size of class interval?", options: ["10", "11", "12", "15"], correct_option_index: 0 },
+        { id: "math_42", subject_key: "math", stimulus: "The table shows weight distribution (in kg) of students in a class: C-I: 30-40 (f=6), 40-50 (f=10), 50-60 (f=16), 60-70 (f=12), 70-80 (f=6).", question_text: "What is the value of Σf / 2?", options: ["20", "22", "25", "26"], correct_option_index: 2 },
+        { id: "math_43", subject_key: "math", stimulus: "The table shows weight distribution (in kg) of students in a class: C-I: 30-40 (f=6), 40-50 (f=10), 50-60 (f=16), 60-70 (f=12), 70-80 (f=6).", question_text: "What is the cumulative frequency for the class 50-60?", options: ["16", "26", "32", "34"], correct_option_index: 2 },
+        { id: "math_44", subject_key: "math", stimulus: "The table shows weight distribution (in kg) of students in a class: C-I: 30-40 (f=6), 40-50 (f=10), 50-60 (f=16), 60-70 (f=12), 70-80 (f=6).", question_text: "Which is the median class?", options: ["40-50", "50-60", "60-70", "30-40"], correct_option_index: 1 },
+        { id: "math_45", subject_key: "math", stimulus: "Map of key locations on the city coordinate grid: Library (2, 10), Mosque (8, 10), Hospital (5, 6), School (2, 2), Park (8, 2).", question_text: "What is the distance between School and Park?", options: ["4 km", "6 km", "8 km", "10 km"], correct_option_index: 1 },
+        { id: "math_46", subject_key: "math", stimulus: "Map of key locations on the city coordinate grid: Library (2, 10), Mosque (8, 10), Hospital (5, 6), School (2, 2), Park (8, 2).", question_text: "What is the midpoint of the line segment joining Library and Park?", options: ["(4, 5)", "(5, 5)", "(5, 6)", "(6, 5)"], correct_option_index: 2 },
+        { id: "math_47", subject_key: "math", stimulus: "Map of key locations on the city coordinate grid: Library (2, 10), Mosque (8, 10), Hospital (5, 6), School (2, 2), Park (8, 2).", question_text: "What is the slope of the line joining two points (School and Mosque)?", options: ["4/3", "3/4", "6/5", "5/6"], correct_option_index: 0 },
+        { id: "math_48", subject_key: "math", stimulus: "Map of key locations on the city coordinate grid: Library (2, 10), Mosque (8, 10), Hospital (5, 6), School (2, 2), Park (8, 2).", question_text: "Which pair of locations on the map is exactly 8 km apart?", options: ["School & Hospital", "Park & Hospital", "Park & Mosque", "Library & Hospital"], correct_option_index: 2 }
+      ],
+      computer: [
+        { id: "cs_1", subject_key: "computer", stimulus: null, question_text: "A computer model used in a weather forecasting system is primarily designed for:", options: ["To archive weather data permanently", "To control weather monitoring equipment", "To simulate atmospheric conditions and predict future weather", "To calculate electricity consumption in weather stations"], correct_option_index: 2 },
+        { id: "cs_2", subject_key: "computer", stimulus: null, question_text: "What is the primary purpose of HTML in web development?", options: ["To design the layout and structure of a webpage", "To add dynamic behavior and interactivity", "To manage databases on a website", "To control computer operations"], correct_option_index: 0 },
+        { id: "cs_3", subject_key: "computer", stimulus: null, question_text: "Which tag is used to create a hyperlink in HTML?", options: ["<img>", "<a>", "<p>", "<div>"], correct_option_index: 1 },
+        { id: "cs_4", subject_key: "computer", stimulus: null, question_text: "Which symbol is commonly used to end statements in JavaScript?", options: ["Colon (:)", "Period (.)", "Semi colon (;)", "Comma (,)"], correct_option_index: 2 },
+        { id: "cs_5", subject_key: "computer", stimulus: null, question_text: "Why is visualization important in data analysis?", options: ["It increases file size", "It makes data harder to read", "It helps in understanding data easily", "It removes unnecessary data"], correct_option_index: 2 },
+        { id: "cs_6", subject_key: "computer", stimulus: null, question_text: "A student organizes exam marks in a table to easily compare results. What does this represent?", options: ["Data collection", "Data analysis", "Data encryption", "Data backup"], correct_option_index: 1 },
+        { id: "cs_7", subject_key: "computer", stimulus: null, question_text: "Which programming language is commonly used for web development?", options: ["HTML", "CSS", "JavaScript", "Python"], correct_option_index: 2 },
+        { id: "cs_8", subject_key: "computer", stimulus: null, question_text: "A CSS rule is written as: body { background-color: yellow; } what will happen?", options: ["Text becomes yellow", "Page background becomes yellow", "Image turns yellow", "Button color changes to yellow"], correct_option_index: 1 },
+        { id: "cs_9", subject_key: "computer", stimulus: null, question_text: "Students are requested to organize and show the relationships between different topics of AI. Which tool would be most suitable?", options: ["Flowchart", "Trace tables", "Algorithm", "Concept maps"], correct_option_index: 3 },
+        { id: "cs_10", subject_key: "computer", stimulus: null, question_text: "Which scenario best illustrates the transition from Process to Output in an IPO chart for a weather app?", options: ["Entering the city name and clicking search", "Calculating the average weekly temperature", "Converting calculated data into a visual 7-day forecast", "Refreshing the app"], correct_option_index: 2 },
+        { id: "cs_11", subject_key: "computer", stimulus: null, question_text: "In a voice assistant system, Natural Language Processing (NLP) is used to:", options: ["Convert audio signals into electrical power", "Extract meaning and context from human speech input", "Encrypt user voice data", "Connect assistant to external hardware"], correct_option_index: 1 },
+        { id: "cs_12", subject_key: "computer", stimulus: null, question_text: "Which technology is used to build systems like chatbots that can interact with users?", options: ["Machine learning", "Expert system", "Digital assistance", "Computer vision"], correct_option_index: 0 },
+        { id: "cs_13", subject_key: "computer", stimulus: null, question_text: "A student tests a solution by executing it and fixing any errors that appear. Which stage is being carried out?", options: ["Decomposition", "Debugging", "Pattern recognition", "Abstraction"], correct_option_index: 1 },
+        { id: "cs_14", subject_key: "computer", stimulus: null, question_text: "A student is unable to identify an error in a program. How can a flowchart help?", options: ["It will automatically correct the error", "It will execute the program", "It will show the logical sequence of steps and decisions", "It will convert to machine code"], correct_option_index: 2 },
+        { id: "cs_15", subject_key: "computer", stimulus: null, question_text: "Which JavaScript function displays a notification popup?", options: ["alert()", "print()", "show()", "message()"], correct_option_index: 0 },
+        { id: "cs_16", subject_key: "computer", stimulus: null, question_text: "A student runs several software applications at the same time and the computer becomes slow. Which component should be upgraded?", options: ["ROM", "RAM", "Register", "Cache"], correct_option_index: 1 },
+        { id: "cs_17", subject_key: "computer", stimulus: null, question_text: "Studying previous question papers to identify similarities in question types represents which computational thinking concept?", options: ["Decomposition", "Pattern recognition", "Abstraction", "Algorithm"], correct_option_index: 1 },
+        { id: "cs_18", subject_key: "computer", stimulus: null, question_text: "Which of the following classifications represents categorical data?", options: ["Quantitative", "Binary", "Qualitative", "Continuous"], correct_option_index: 2 },
+        { id: "cs_19", subject_key: "computer", stimulus: null, question_text: "Big data helps organizations to:", options: ["Ignore Customers", "Reduce Information", "Avoid Technology", "Make Better Decisions"], correct_option_index: 3 },
+        { id: "cs_20", subject_key: "computer", stimulus: null, question_text: "A young entrepreneur gathers customer feedback before investing. Which stage is being applied?", options: ["Production", "Marketing", "Empathize", "Budgeting"], correct_option_index: 2 },
+        { id: "cs_21", subject_key: "computer", stimulus: null, question_text: "A developer wants to style a webpage by changing colors, fonts, and layout. Which language is used?", options: ["CSS", "HTML", "ASP", "JavaScript"], correct_option_index: 0 },
+        { id: "cs_22", subject_key: "computer", stimulus: null, question_text: "Which technology is used in mobiles for Face recognition?", options: ["Computer Vision", "NLP", "Robotics", "Machine learning"], correct_option_index: 0 },
+        { id: "cs_23", subject_key: "computer", stimulus: null, question_text: "Cloud computing primarily offers:", options: ["Online storage and computing services", "To replace all computer hardware", "To provide internet browsing only", "Only data backup solutions"], correct_option_index: 0 },
+        { id: "cs_24", subject_key: "computer", stimulus: null, question_text: "Installing one licensed copy of Windows on several computers using one key without separate licenses represents:", options: ["Freeware", "Shareware", "Pirated Software", "Open Source software"], correct_option_index: 2 },
+        { id: "cs_25", subject_key: "computer", stimulus: null, question_text: "An email pretending to be from a bank asking urgently for a password via a link is known as:", options: ["Spam", "Phishing", "Cookie", "Spyware"], correct_option_index: 1 },
+        { id: "cs_26", subject_key: "computer", stimulus: null, question_text: "How does the Control Unit manage instructions while a program is being executed?", options: ["Performs math calculations", "Directs and coordinates all CPU activities during execution", "Permanently stores user data", "Connects to external hardware"], correct_option_index: 1 },
+        { id: "cs_27", subject_key: "computer", stimulus: null, question_text: "Based on the nature of its content, how can fake news be recognized?", options: ["True information", "Misleading information", "Educational content", "Verified news"], correct_option_index: 1 },
+        { id: "cs_28", subject_key: "computer", stimulus: null, question_text: "What is the primary purpose of functions in JavaScript?", options: ["Store permanent data", "Delete unwanted files", "Block advertisements", "Group reusable blocks of code for performing specific tasks"], correct_option_index: 3 },
+        { id: "cs_29", subject_key: "computer", stimulus: null, question_text: "Why does a computer use secondary storage along with primary memory?", options: ["To increase CPU speed", "To store data permanently", "To control input devices", "To process instructions"], correct_option_index: 1 },
+        { id: "cs_30", subject_key: "computer", stimulus: null, question_text: "Which innovation made it possible to conduct business and trade globally over the internet?", options: ["Digital marketing", "E-Commerce", "Social networking", "Radio/TV broadcasting"], correct_option_index: 1 },
+        { id: "cs_31", subject_key: "computer", stimulus: null, question_text: "Which ability helps entrepreneurs think of innovative and original business ideas?", options: ["Coding ability", "Graphic designing", "Creative thinking", "Marketing analysis"], correct_option_index: 2 },
+        { id: "cs_32", subject_key: "computer", stimulus: null, question_text: "Collecting and analyzing users' private data without permission for profit leads to:", options: ["Data optimization", "System efficiency", "Privacy violation", "Digital collaboration"], correct_option_index: 2 },
+        { id: "cs_33", subject_key: "computer", stimulus: null, question_text: "Spending most of the day on social media leading to poor grades and lack of sleep reflects:", options: ["Enhanced productivity", "Educational growth", "Digital addiction", "Improved health"], correct_option_index: 2 },
+        { id: "cs_34", subject_key: "computer", stimulus: null, question_text: "Why are registers regarded as the fastest type of memory?", options: ["Store large data permanently", "Built directly inside the CPU for immediate access", "Used for long-term backup", "Least expensive"], correct_option_index: 1 },
+        { id: "cs_35", subject_key: "computer", stimulus: null, question_text: "How does an algorithm help in solving a problem effectively?", options: ["Organizes data in random order", "Converts to machine code", "Deletes errors automatically", "Provides a clear step-by-step procedure to reach a solution"], correct_option_index: 3 },
+        { id: "cs_36", subject_key: "computer", stimulus: null, question_text: "What is the primary purpose of JavaScript in web development?", options: ["Structure content", "Style appearance", "Make webpages interactive and dynamic", "Design layout"], correct_option_index: 2 },
+        { id: "cs_37", subject_key: "computer", stimulus: null, question_text: "Which topology connects all devices to one central device?", options: ["Bus", "Ring", "Star", "Mesh"], correct_option_index: 2 },
+        { id: "cs_38", subject_key: "computer", stimulus: null, question_text: "In computer networking, what are protocols defined as?", options: ["Set of communication rules", "Storage devices", "Hardware design specs", "Programming languages"], correct_option_index: 0 },
+        { id: "cs_39", subject_key: "computer", stimulus: null, question_text: "Which technology enables everyday physical devices to connect to the internet and exchange data automatically?", options: ["Internet of Things", "Embedded Systems", "Cloud Computing", "Device Networking"], correct_option_index: 0 },
+        { id: "cs_40", subject_key: "computer", stimulus: null, question_text: "The 3 Vs of big data are:", options: ["Volume, Variety, Velocity", "Value, Validity, Visibility", "Vision, Voice, Value", "Volume, Verification, Vision"], correct_option_index: 0 },
+        { id: "cs_41", subject_key: "computer", stimulus: "Scenario 1 (Q41–44): A student is creating a simple website for school announcements with pop-ups and voice controls (speech recognition), divided into modules (attendance, exams).", question_text: "Which software tool can edit website code?", options: ["Chrome", "Visual Studio", "Cassandra", "MongoDB"], correct_option_index: 1 },
+        { id: "cs_42", subject_key: "computer", stimulus: "Scenario 1 (Q41–44): A student is creating a simple website for school announcements with pop-ups and voice controls (speech recognition), divided into modules (attendance, exams).", question_text: "Organizing the system into separate modules (attendance, exams, fees) is called:", options: ["Abstraction", "Decomposition", "Iteration", "Debugging"], correct_option_index: 1 },
+        { id: "cs_43", subject_key: "computer", stimulus: "Scenario 1 (Q41–44): A student is creating a simple website for school announcements with pop-ups and voice controls (speech recognition), divided into modules (attendance, exams).", question_text: "Voice-based controls like saying \"Attendance status\" to open a module is based on:", options: ["Speech Recognition (NLP)", "Machine learning", "Computer vision", "Neural networks"], correct_option_index: 0 },
+        { id: "cs_44", subject_key: "computer", stimulus: "Scenario 1 (Q41–44): A student is creating a simple website for school announcements with pop-ups and voice controls (speech recognition), divided into modules (attendance, exams).", question_text: "How does modular design support updating a specific part like the exam section?", options: ["Converting code into machine language", "Allowing changes in one module independently", "Forces changes in entire system", "Merging all modules"], correct_option_index: 1 },
+        { id: "cs_45", subject_key: "computer", stimulus: "Scenario 2 (Q45–48): JavaScript code: let marks = [35, 50, 75, 100, 65]; document.write(marks[1]+\"<br>\"); document.write(marks[3]+\"<br>\"); document.write(marks.length);", question_text: "What will be printed when the code executes?", options: ["35, 75, 5", "35, 100, 4", "50, 100, 5", "50, 75, 4"], correct_option_index: 2 },
+        { id: "cs_46", subject_key: "computer", stimulus: "Scenario 2 (Q45–48): JavaScript code: let marks = [35, 50, 75, 100, 65]; document.write(marks[1]+\"<br>\"); document.write(marks[3]+\"<br>\"); document.write(marks.length);", question_text: "Which JavaScript statement adds 110 to the end of array marks?", options: ["marks.append(110)", "marks.add(110)", "marks.push(110)", "marks.insert(110)"], correct_option_index: 2 },
+        { id: "cs_47", subject_key: "computer", stimulus: "Scenario 2 (Q45–48): JavaScript code: let marks = [35, 50, 75, 100, 65]; document.write(marks[1]+\"<br>\"); document.write(marks[3]+\"<br>\"); document.write(marks.length);", question_text: "What does \"marks.length\" return?", options: ["Total number of elements in the array", "Number of indexes starting from 0", "Last index value", "Memory size"], correct_option_index: 0 },
+        { id: "cs_48", subject_key: "computer", stimulus: "Scenario 2 (Q45–48): JavaScript code: let marks = [35, 50, 75, 100, 65]; document.write(marks[1]+\"<br>\"); document.write(marks[3]+\"<br>\"); document.write(marks.length);", question_text: "Which statement calculates and displays the sum of the second and fourth elements of marks?", options: ["document.write(marks[1]+marks[3]);", "document.write(marks[2]+marks[4]);", "document.write(marks.sum(1,3));", "document.write(marks.sum(2,4));"], correct_option_index: 0 },
+        { id: "cs_49", subject_key: "computer", stimulus: "Scenario 3 (Q49–52): A school lab network connects computers to a central device so if one fails, others keep working. Technician also considers a circular path design.", question_text: "If technician wants to reduce cable cost and accepts a single cable failure may affect the whole network, which topology fits?", options: ["Bus & Ring topologies both", "Bus topology", "Ring topology", "Star topology"], correct_option_index: 1 },
+        { id: "cs_50", subject_key: "computer", stimulus: "Scenario 3 (Q49–52): A school lab network connects computers to a central device so if one fails, others keep working. Technician also considers a circular path design.", question_text: "Why is the central device-based topology preferred in the school lab?", options: ["Doesn't require any device", "Failure of one node does not affect others", "Uses less cable", "Cheapest"], correct_option_index: 1 },
+        { id: "cs_51", subject_key: "computer", stimulus: "Scenario 3 (Q49–52): A school lab network connects computers to a central device so if one fails, others keep working. Technician also considers a circular path design.", question_text: "Student claims: \"If one computer fails in this central-device setup, the entire network stops.\" Correct evaluation?", options: ["Incorrect for star topology", "Only correct for mesh topology", "Correct for star topology", "Correct for ring topology"], correct_option_index: 0 },
+        { id: "cs_52", subject_key: "computer", stimulus: "Scenario 3 (Q49–52): A school lab network connects computers to a central device so if one fails, others keep working. Technician also considers a circular path design.", question_text: "What is a key difference between star and ring topology?", options: ["Star topology uses a central device for communication", "Identical structures", "Star has no connections", "Ring uses a central device"], correct_option_index: 0 },
+        { id: "cs_53", subject_key: "computer", stimulus: "Scenario 4 (Q53–56): A data science team collects student performance data via online surveys, school databases, and attendance sensors, removing duplicate/incomplete entries.", question_text: "Collecting data through Google Forms or online questionnaires is called:", options: ["Experimental method", "Sensor-based collection", "Survey method", "Simulation method"], correct_option_index: 2 },
+        { id: "cs_54", subject_key: "computer", stimulus: "Scenario 4 (Q53–56): A data science team collects student performance data via online surveys, school databases, and attendance sensors, removing duplicate/incomplete entries.", question_text: "Why does the team remove duplicate and incomplete entries?", options: ["To randomize the dataset", "To improve data accuracy and quality", "To structure storage speed", "To reduce internet usage"], correct_option_index: 1 },
+        { id: "cs_55", subject_key: "computer", stimulus: "Scenario 4 (Q53–56): A data science team collects student performance data via online surveys, school databases, and attendance sensors, removing duplicate/incomplete entries.", question_text: "Which method automatically collects information in real time without human involvement?", options: ["Questionnaires", "Interviews", "Sensors", "Surveys"], correct_option_index: 2 },
+        { id: "cs_56", subject_key: "computer", stimulus: "Scenario 4 (Q53–56): A data science team collects student performance data via online surveys, school databases, and attendance sensors, removing duplicate/incomplete entries.", question_text: "Which is a primary data source in the scenario?", options: ["School databases", "Historical books", "Published reports", "Online surveys"], correct_option_index: 3 },
+        { id: "cs_57", subject_key: "computer", stimulus: "Scenario 5 (Q57–60): A smart city uses road sensors, AI traffic prediction, cloud storage, and cybersecurity measures.", question_text: "Main reason smart cities rely on cloud computing for data storage?", options: ["Flexible storage and easy access from anywhere", "Limit data sharing", "Avoid storing large data", "Reduce functionality"], correct_option_index: 0 },
+        { id: "cs_58", subject_key: "computer", stimulus: "Scenario 5 (Q57–60): A smart city uses road sensors, AI traffic prediction, cloud storage, and cybersecurity measures.", question_text: "Why are cybersecurity measures important in a smart city?", options: ["Ensure data privacy and prevent unauthorized access", "Reduce internet connectivity", "Limit technology", "Increase traffic congestion"], correct_option_index: 0 },
+        { id: "cs_59", subject_key: "computer", stimulus: "Scenario 5 (Q57–60): A smart city uses road sensors, AI traffic prediction, cloud storage, and cybersecurity measures.", question_text: "Main purpose of installing sensors on roads in a smart city?", options: ["Replace traffic police", "Provide internet to drivers", "Collect real-time traffic data", "Store citizen personal data"], correct_option_index: 2 },
+        { id: "cs_60", subject_key: "computer", stimulus: "Scenario 5 (Q57–60): A smart city uses road sensors, AI traffic prediction, cloud storage, and cybersecurity measures.", question_text: "A driver receives AI-based alternate route suggestions. What is the system performing?", options: ["Predicting and optimizing traffic flow in real time", "Deleting GPS data", "Permanently storing traffic records", "Increasing fuel consumption"], correct_option_index: 0 }
+      ],
+      chemistry: [
+        { id: "chem_1", subject_key: "chemistry", stimulus: null, question_text: "Diamond is used in cutting tools. The reason for this use is:", options: ["Layered structure with weak van der Waals forces", "Highly dense form of pure carbon", "Strong three-dimensional network structure", "Delocalized free electrons"], correct_option_index: 2 },
+        { id: "chem_2", subject_key: "chemistry", stimulus: null, question_text: "Which of the following is a compound?", options: ["Air", "Iron", "Carbon dioxide", "Brass"], correct_option_index: 2 },
+        { id: "chem_3", subject_key: "chemistry", stimulus: null, question_text: "Which of the following combinations is correctly matched?", options: ["Sugar + Water → Suspension", "Milk → Colloid", "Sand + Water → Solution", "Air → Suspension"], correct_option_index: 1 },
+        { id: "chem_4", subject_key: "chemistry", stimulus: null, question_text: "The shells around the nucleus are also called:", options: ["Orbitals", "Energy levels", "Nuclei", "Subshells"], correct_option_index: 1 },
+        { id: "chem_5", subject_key: "chemistry", stimulus: null, question_text: "Identify no. of electrons, protons and neutrons in ²⁶₅₈X (or 26X):", options: ["25,26,31", "26,26,26", "26,26,33", "26,26,32"], correct_option_index: 3 },
+        { id: "chem_6", subject_key: "chemistry", stimulus: null, question_text: "An element contains two isotopes: mass=24 (90%) and mass=25 (10%). Relative atomic mass is:", options: ["24.1", "24.5", "24.9", "25.0"], correct_option_index: 0 },
+        { id: "chem_7", subject_key: "chemistry", stimulus: null, question_text: "What is the formula of aluminium oxide formed from Al³⁺ and O²⁻?", options: ["AlO", "Al₂O₃", "Al₃O₂", "AlO₃"], correct_option_index: 1 },
+        { id: "chem_8", subject_key: "chemistry", stimulus: null, question_text: "Which change is an example of oxidation?", options: ["chloride ions to chlorine atoms", "copper(II) ions to copper atoms", "iron(III) ions to iron(II) ions", "oxygen atoms to oxide ions"], correct_option_index: 0 },
+        { id: "chem_9", subject_key: "chemistry", stimulus: null, question_text: "In which change is nitrogen reduced?", options: ["NH₃ to NO", "NH to NO", "N₂ to NH₃", "N³⁻ to N₂"], correct_option_index: 2 },
+        { id: "chem_10", subject_key: "chemistry", stimulus: null, question_text: "X and Y are diatomic elements. X is less reactive than Y. What are X and Y?", options: ["Chlorine and iodine", "Fluorine and nitrogen", "Iodine and bromine", "Oxygen and nitrogen"], correct_option_index: 2 },
+        { id: "chem_11", subject_key: "chemistry", stimulus: null, question_text: "Which pair of properties are both correct for a typical transition element?", options: ["Forms coloured compounds and soluble in water", "High density and variable oxidation states", "Low density and high melting point", "Low melting point and catalyst"], correct_option_index: 1 },
+        { id: "chem_12", subject_key: "chemistry", stimulus: null, question_text: "Which two compounds are members of the same homologous series?", options: ["1 and 2", "1 and 3", "1 and 4", "2 and 4"], correct_option_index: 2 },
+        { id: "chem_13", subject_key: "chemistry", stimulus: null, question_text: "Which structure is not an isomer of pentane (CH₃-CH₂-CH₂-CH₂-CH₃)?", options: ["Methylbutane", "Dimethylpropane", "Butane", "All are isomers"], correct_option_index: 2 },
+        { id: "chem_14", subject_key: "chemistry", stimulus: null, question_text: "Elements W(2,4), X(2,8), Y(2,8,1), Z(2,8,7). Which two react to form an ionic compound?", options: ["W and X", "X and Y", "Z and Y", "W and Z"], correct_option_index: 2 },
+        { id: "chem_15", subject_key: "chemistry", stimulus: null, question_text: "Two atoms: ⁵²₂₃X and ⁵²₂₄Y. Which statement is correct?", options: ["Different elements (different neutrons)", "Different elements because they have different numbers of protons", "Isotopes (same nucleon number)", "Isotopes (same proton number)"], correct_option_index: 1 },
+        { id: "chem_16", subject_key: "chemistry", stimulus: null, question_text: "The atoms ⁶⁴₂₉Cu and ⁶⁵₃₀Zn have the same:", options: ["nucleon number", "number of electrons", "number of neutrons", "proton number"], correct_option_index: 2 },
+        { id: "chem_17", subject_key: "chemistry", stimulus: null, question_text: "Why does molten sodium chloride conduct electricity?", options: ["Free mobile electrons", "The ions move freely when bonds break", "Heating makes electrons mobile", "Sodium becomes conductive metal"], correct_option_index: 1 },
+        { id: "chem_18", subject_key: "chemistry", stimulus: null, question_text: "Which of the following changes is endothermic?", options: ["H(g)+Cl(g)→HCl(g)", "H₂O(g)→2H(g)+O(g)", "H₂O(l)→H₂O(s)", "2H+O→H₂O(l)"], correct_option_index: 1 },
+        { id: "chem_19", subject_key: "chemistry", stimulus: null, question_text: "C₂H₄ + 3O₂ → 2CO₂ + 2H₂O is exothermic because:", options: ["more bonds broken than formed", "more bonds formed than broken", "energy needed to break bonds > released on forming", "energy needed to break bonds < released on forming new bonds"], correct_option_index: 3 },
+        { id: "chem_20", subject_key: "chemistry", stimulus: null, question_text: "Energy profile diagram shows products lower than reactants. What does this indicate?", options: ["endothermic, negative ΔH", "endothermic, positive ΔH", "exothermic and negative ΔH", "exothermic, positive ΔH"], correct_option_index: 2 },
+        { id: "chem_21", subject_key: "chemistry", stimulus: null, question_text: "xCu + yHNO₃ → xCu(NO₃)₂ + 4H₂O + 2NO. Values of x and y?", options: ["x=1, y=4", "x=1, y=8", "x=3, y=4", "x=3, y=8"], correct_option_index: 3 },
+        { id: "chem_22", subject_key: "chemistry", stimulus: null, question_text: "What is the empirical formula of P₄O₁₀?", options: ["PO", "PO₂", "P₂O₅", "P₈O₂₀"], correct_option_index: 2 },
+        { id: "chem_23", subject_key: "chemistry", stimulus: null, question_text: "What is the mass in grams of 3.0×10²³ molecules of CO₂?", options: ["22 g", "44 g", "66 g", "88 g"], correct_option_index: 0 },
+        { id: "chem_24", subject_key: "chemistry", stimulus: null, question_text: "Equation for 1 molecule of hydrogen + 1 molecule of chlorine → 2 molecules of HCl:", options: ["2H+2Cl→2HCl", "2H+2Cl→H₂Cl₂", "H₂+Cl₂→2HCl", "H₂+Cl₂→H₂Cl₂"], correct_option_index: 2 },
+        { id: "chem_25", subject_key: "chemistry", stimulus: null, question_text: "Total number of atoms in 2.00 moles of nickel?", options: ["3×10²⁴", "2.4×10²⁴", "6.02×10²³", "1.2×10²⁴"], correct_option_index: 3 },
+        { id: "chem_26", subject_key: "chemistry", stimulus: null, question_text: "Which statement about alkanes is correct?", options: ["Their boiling points increase as carbon chain length increases", "General formula CnH2n", "Unsaturated hydrocarbons", "Take part in addition reactions"], correct_option_index: 0 },
+        { id: "chem_27", subject_key: "chemistry", stimulus: null, question_text: "Which group contains compounds all belonging to the same homologous series?", options: ["CH₄, C₂H₆, C₃H₆", "CH₄, C₂H₆, C₃H₈", "C₂H₄, C₃H₆, C₄H₁₀", "C₃H₄, C₃H₆, C₃H₈"], correct_option_index: 1 },
+        { id: "chem_28", subject_key: "chemistry", stimulus: null, question_text: "Butane and methylpropane are isomers. Which formula is different?", options: ["empirical formula", "general formula", "molecular formula", "structural formula"], correct_option_index: 3 },
+        { id: "chem_29", subject_key: "chemistry", stimulus: null, question_text: "Which gas cannot be removed from exhaust gases by a catalytic converter?", options: ["carbon dioxide", "carbon monoxide", "hydrocarbons", "nitrogen dioxide"], correct_option_index: 0 },
+        { id: "chem_30", subject_key: "chemistry", stimulus: null, question_text: "Which noble gas is present in the largest percentage by volume in air?", options: ["argon", "helium", "krypton", "neon"], correct_option_index: 0 },
+        { id: "chem_31", subject_key: "chemistry", stimulus: null, question_text: "Ammonia gas is produced when solid ammonium chloride is heated with:", options: ["calcium hydroxide", "calcium sulphate", "hydrochloric acid", "magnesium nitrate"], correct_option_index: 0 },
+        { id: "chem_32", subject_key: "chemistry", stimulus: null, question_text: "Which reaction of dilute sulphuric acid is not 'typical' of a dilute acid?", options: ["2KOH + H₂SO₄ → K₂SO₄ + 2H₂O", "CuO + H₂SO₄ → CuSO₄ + H₂O", "Pb(NO₃)₂ + H₂SO₄ → PbSO₄ + 2HNO₃", "ZnCO₃ + H₂SO₄ → ZnSO₄ + CO₂ + H₂O"], correct_option_index: 2 },
+        { id: "chem_33", subject_key: "chemistry", stimulus: null, question_text: "Ionic equation for zinc and aqueous copper(II) sulfate:", options: ["Zn²⁺ + Cu → Zn + Cu²⁺", "Zn²⁺ + SO₄²⁻ → ZnSO₄", "Zn + CuSO₄ → Cu + ZnSO₄", "Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)"], correct_option_index: 3 },
+        { id: "chem_34", subject_key: "chemistry", stimulus: null, question_text: "Blue CuSO₄·5H₂O crystals turn white powder when heated. Equilibrium shifted toward:", options: ["The forward reaction, which is endothermic", "Forward, exothermic", "Reverse, endothermic", "Reverse, exothermic"], correct_option_index: 0 },
+        { id: "chem_35", subject_key: "chemistry", stimulus: null, question_text: "Which series of changes includes both oxidation and reduction?", options: ["C→CO→CO₂", "PbO₂→PbO→Pb", "N₂→NH₃→NO", "C₂H₂→C₂H₄→C₂H₆"], correct_option_index: 2 },
+        { id: "chem_36", subject_key: "chemistry", stimulus: null, question_text: "A colourless gas turns acidified potassium dichromate orange→green and KMnO₄ purple→colourless. The gas is:", options: ["an acid", "an alkali", "an oxidising agent", "a reducing agent"], correct_option_index: 3 },
+        { id: "chem_37", subject_key: "chemistry", stimulus: null, question_text: "Enzymes help in digestion of food. Enzymes are:", options: ["Carbohydrates", "Proteins", "Lipids", "Minerals"], correct_option_index: 1 },
+        { id: "chem_38", subject_key: "chemistry", stimulus: null, question_text: "A solution turns litmus paper blue. Its nature and pH are:", options: ["Acidic and 5", "Basic and 10", "Acidic and 10", "Basic and 5"], correct_option_index: 1 },
+        { id: "chem_39", subject_key: "chemistry", stimulus: null, question_text: "Elements in the same group show similar chemical behavior due to:", options: ["Same atomic mass", "Same number of shells", "Same valence electrons", "Same neutrons"], correct_option_index: 2 },
+        { id: "chem_40", subject_key: "chemistry", stimulus: null, question_text: "Which element has the largest atomic size?", options: ["Fluorine", "Oxygen", "Chlorine", "Bromine"], correct_option_index: 3 },
+        { id: "chem_41", subject_key: "chemistry", stimulus: "Scenario 1 (Q41–44): A research centre has labs studying human enzymes, developing medicines, and using radioactive isotopes for cancer treatment.", question_text: "Studying how enzymes function in the human body belongs to:", options: ["Analytical Chemistry", "Geochemistry", "Organic Chemistry", "Biochemistry"], correct_option_index: 3 },
+        { id: "chem_42", subject_key: "chemistry", stimulus: "Scenario 1 (Q41–44): A research centre has labs studying human enzymes, developing medicines, and using radioactive isotopes for cancer treatment.", question_text: "Development of new medicines belongs to:", options: ["Environmental Chemistry", "Organic Chemistry", "Polymer Chemistry", "Physical Chemistry"], correct_option_index: 1 },
+        { id: "chem_43", subject_key: "chemistry", stimulus: "Scenario 1 (Q41–44): A research centre has labs studying human enzymes, developing medicines, and using radioactive isotopes for cancer treatment.", question_text: "Use of radioactive isotopes in cancer treatment belongs to:", options: ["Analytical Chemistry", "Astrochemistry", "Inorganic Chemistry", "Nuclear Chemistry"], correct_option_index: 3 },
+        { id: "chem_44", subject_key: "chemistry", stimulus: "Scenario 1 (Q41–44): A research centre has labs studying human enzymes, developing medicines, and using radioactive isotopes for cancer treatment.", question_text: "Why are different laboratories needed in the research center?", options: ["Each handles one state of matter", "Prevents contamination", "Different branches of chemistry focus on different types of problems and applications", "Separated randomly"], correct_option_index: 2 },
+        { id: "chem_45", subject_key: "chemistry", stimulus: "Scenario 2 (Q45–48): Ali melts wax in a test tube using a water bath. After removing heat, liquid wax turns back into a solid.", question_text: "Process when liquid wax turns into a solid:", options: ["Condensation", "Evaporation", "Melting", "Freezing"], correct_option_index: 3 },
+        { id: "chem_46", subject_key: "chemistry", stimulus: "Scenario 2 (Q45–48): Ali melts wax in a test tube using a water bath. After removing heat, liquid wax turns back into a solid.", question_text: "Why is this a physical change?", options: ["Reversible and no new substance is formed", "Chemical composition changes", "New substance formed", "Heat released permanently"], correct_option_index: 0 },
+        { id: "chem_47", subject_key: "chemistry", stimulus: "Scenario 2 (Q45–48): Ali melts wax in a test tube using a water bath. After removing heat, liquid wax turns back into a solid.", question_text: "During this change, what happens to the particles of wax?", options: ["They come closer together without changing identity", "Break into new atoms", "Become chemically different", "Disappear"], correct_option_index: 0 },
+        { id: "chem_48", subject_key: "chemistry", stimulus: "Scenario 2 (Q45–48): Ali melts wax in a test tube using a water bath. After removing heat, liquid wax turns back into a solid.", question_text: "Which property remains unchanged?", options: ["Chemical composition", "Volume", "State", "Shape"], correct_option_index: 0 },
+        { id: "chem_49", subject_key: "chemistry", stimulus: "Scenario 3 (Q49–52): Element X atom has 17 protons, 18 neutrons, and 17 electrons.", question_text: "What is the mass number of element X?", options: ["17", "18", "35", "13"], correct_option_index: 2 },
+        { id: "chem_50", subject_key: "chemistry", stimulus: "Scenario 3 (Q49–52): Element X atom has 17 protons, 18 neutrons, and 17 electrons.", question_text: "Which group and period does element X belong to?", options: ["Group 17, Period 3", "Group 7, Period 2", "Group 17, Period 2", "Group 1, Period 3"], correct_option_index: 0 },
+        { id: "chem_51", subject_key: "chemistry", stimulus: "Scenario 3 (Q49–52): Element X atom has 17 protons, 18 neutrons, and 17 electrons.", question_text: "Electronic configuration of element X:", options: ["2,8,7", "2,8,8", "2,7,8", "2,7"], correct_option_index: 0 },
+        { id: "chem_52", subject_key: "chemistry", stimulus: "Scenario 3 (Q49–52): Element X atom has 17 protons, 18 neutrons, and 17 electrons.", question_text: "Atomic number of element X:", options: ["18", "35", "17", "19"], correct_option_index: 2 },
+        { id: "chem_53", subject_key: "chemistry", stimulus: "Scenario 4 (Q53–56): A student studies methane (CH₄), ethane (C₂H₆), propane (C₃H₈), and butane (C₄H₁₀).", question_text: "Next compound in this exact group:", options: ["C₄H₁₂", "C₆H₁₄", "C₅H₁₀", "C₅H₁₂"], correct_option_index: 3 },
+        { id: "chem_54", subject_key: "chemistry", stimulus: "Scenario 4 (Q53–56): A student studies methane (CH₄), ethane (C₂H₆), propane (C₃H₈), and butane (C₄H₁₀).", question_text: "Common difference between successive members:", options: ["CH₂ group", "CH₃ group", "C₂H₄ group", "H₂ group"], correct_option_index: 0 },
+        { id: "chem_55", subject_key: "chemistry", stimulus: "Scenario 4 (Q53–56): A student studies methane (CH₄), ethane (C₂H₆), propane (C₃H₈), and butane (C₄H₁₀).", question_text: "Why do they show similar chemical properties?", options: ["Same physical state", "Same molecular mass", "Same functional group", "Same number of atoms"], correct_option_index: 2 },
+        { id: "chem_56", subject_key: "chemistry", stimulus: "Scenario 4 (Q53–56): A student studies methane (CH₄), ethane (C₂H₆), propane (C₃H₈), and butane (C₄H₁₀).", question_text: "Which property shows a gradual change in a homologous series?", options: ["Chemical reactivity", "Boiling point", "Type of bonding", "Functional group"], correct_option_index: 1 },
+        { id: "chem_57", subject_key: "chemistry", stimulus: "Scenario 5 (Q57–60): Heavy traffic releases CO, CO₂, and NOx, causing breathing problems.", question_text: "Most dangerous gas because it binds with haemoglobin?", options: ["CO", "NO₂", "SO₂", "CO₂"], correct_option_index: 0 },
+        { id: "chem_58", subject_key: "chemistry", stimulus: "Scenario 5 (Q57–60): Heavy traffic releases CO, CO₂, and NOx, causing breathing problems.", question_text: "Why is carbon monoxide toxic?", options: ["Forms carboxyhemoglobin reducing oxygen transport", "Destroys red blood cells", "Damages lung tissues", "Increases oxygen supply"], correct_option_index: 0 },
+        { id: "chem_59", subject_key: "chemistry", stimulus: "Scenario 5 (Q57–60): Heavy traffic releases CO, CO₂, and NOx, causing breathing problems.", question_text: "Which gas contributes most to global warming among these?", options: ["CO", "CO₂", "NO₂", "SO₂"], correct_option_index: 1 },
+        { id: "chem_60", subject_key: "chemistry", stimulus: "Scenario 5 (Q57–60): Heavy traffic releases CO, CO₂, and NOx, causing breathing problems.", question_text: "Main source of nitrogen oxides in cities?", options: ["Air conditioners", "Burning garbage", "Motor vehicles and combustion of fossil fuels", "Wastewater plants"], correct_option_index: 2 }
+      ],
+      physics: [
+        { id: "phy_1", subject_key: "physics", stimulus: null, question_text: "Which of the following is a base quantity?", options: ["Velocity", "Mass", "Force", "Momentum"], correct_option_index: 1 },
+        { id: "phy_2", subject_key: "physics", stimulus: null, question_text: "The rate of change of displacement is called:", options: ["Speed", "Velocity", "Acceleration", "Distance"], correct_option_index: 1 },
+        { id: "phy_3", subject_key: "physics", stimulus: null, question_text: "Which of the following forces is a non-contact force?", options: ["Friction", "Tension", "Magnetic force", "Air resistance"], correct_option_index: 2 },
+        { id: "phy_4", subject_key: "physics", stimulus: null, question_text: "The tendency of an object to resist a change in its state of rest or motion is called:", options: ["Force", "Weight", "Inertia", "Momentum"], correct_option_index: 2 },
+        { id: "phy_5", subject_key: "physics", stimulus: null, question_text: "Pascal's Law is applicable to:", options: ["Gases only", "Solids only", "Fluids", "Vacuum"], correct_option_index: 2 },
+        { id: "phy_6", subject_key: "physics", stimulus: null, question_text: "Which of the following is a scalar quantity?", options: ["Force", "Displacement", "Energy", "Velocity"], correct_option_index: 2 },
+        { id: "phy_7", subject_key: "physics", stimulus: null, question_text: "The SI unit of momentum is:", options: ["Nm", "kg m/s", "kg m/s²", "J"], correct_option_index: 1 },
+        { id: "phy_8", subject_key: "physics", stimulus: null, question_text: "Which statement best describes translational motion of a body?", options: ["all its parts move in one direction", "rotates about a fixed axis", "moves about a fixed point", "Changes its shape"], correct_option_index: 0 },
+        { id: "phy_9", subject_key: "physics", stimulus: null, question_text: "The value of 'g' at the surface of the moon is approximately:", options: ["9.8 m/s²", "1.6 m/s²", "Infinite", "0 m/s²"], correct_option_index: 1 },
+        { id: "phy_10", subject_key: "physics", stimulus: null, question_text: "Two identical beakers have same amount of water. Beaker A is at 30°C while beaker B is at 60°C temperature. This is because:", options: ["Particles of beaker B has more internal energy", "Particles of beaker A has more density", "Particles of beaker A has more internal energy", "Particles of beaker B has less density"], correct_option_index: 0 },
+        { id: "phy_11", subject_key: "physics", stimulus: null, question_text: "A book is lifted from the floor to a shelf. It gains gravitational potential energy (P.E). Which factor is responsible for the gain in P.E of book?", options: ["Energy lost by the book as heat", "Work done against gravity to raise the book", "The increase in the speed of book", "The increase in the weight of book"], correct_option_index: 1 },
+        { id: "phy_12", subject_key: "physics", stimulus: null, question_text: "Which one of the following is a renewable energy source?", options: ["Coal", "Natural gas", "Solar energy", "Nuclear energy"], correct_option_index: 2 },
+        { id: "phy_13", subject_key: "physics", stimulus: null, question_text: "A group of students carries a liquid barometer while climbing a mountain. They observe that the mercury level decreases as they go higher. What is the reason for this decrease?", options: ["Lower air pressure", "Stronger gravity", "Lower temperature", "Higher air pressure"], correct_option_index: 0 },
+        { id: "phy_14", subject_key: "physics", stimulus: null, question_text: "The center of gravity of a uniform rod lies at:", options: ["its one end", "its center", "One-quarter from an end", "outside the rod"], correct_option_index: 1 },
+        { id: "phy_15", subject_key: "physics", stimulus: null, question_text: "What is the purpose of using ball bearings in a machine?", options: ["they increase friction", "they reduce friction", "they increase mass", "they reduce air resistance"], correct_option_index: 1 },
+        { id: "phy_16", subject_key: "physics", stimulus: null, question_text: "A file size is 2 gigabytes (GB). If expressed in megabytes (MB), what is the correct value?", options: ["2 MB", "20 MB", "200 MB", "2000 MB"], correct_option_index: 3 },
+        { id: "phy_17", subject_key: "physics", stimulus: null, question_text: "Which factor determines validity of a theory?", options: ["Length of time", "Experimental evidence", "Popularity", "Number of equations"], correct_option_index: 1 },
+        { id: "phy_18", subject_key: "physics", stimulus: null, question_text: "In a hydraulic press, the pressure applied on the small piston is:", options: ["decreased", "transmitted equally", "increased", "vanished"], correct_option_index: 1 },
+        { id: "phy_19", subject_key: "physics", stimulus: null, question_text: "The energy stored in a compressed spring is:", options: ["Kinetic energy", "Elastic potential energy", "Chemical energy", "Thermal energy"], correct_option_index: 1 },
+        { id: "phy_20", subject_key: "physics", stimulus: null, question_text: "The slope of a distance-time graph gives:", options: ["Acceleration", "Force", "Speed", "Work"], correct_option_index: 2 },
+        { id: "phy_21", subject_key: "physics", stimulus: null, question_text: "A shopping cart is pushed with a force of 2 N for 5 s. What impulse is given to the cart?", options: ["2 Ns", "5 Ns", "10 Ns", "20 Ns"], correct_option_index: 2 },
+        { id: "phy_22", subject_key: "physics", stimulus: null, question_text: "A factory machine has an efficiency of 30%. It means that:", options: ["30% of the input energy is lost as heat", "30% of the input energy is converted into useful output", "70% of the input energy is converted into useful output", "40% of the input energy is converted into useful output"], correct_option_index: 1 },
+        { id: "phy_23", subject_key: "physics", stimulus: null, question_text: "When a pressure is applied on a surface, the force acts:", options: ["Parallel to the surface", "Perpendicular to the surface", "At 45° angle to the surface", "In the same direction as gravity"], correct_option_index: 1 },
+        { id: "phy_24", subject_key: "physics", stimulus: null, question_text: "When a bus starts suddenly, passengers fall backward due to:", options: ["Friction", "Weight", "Inertia", "Gravitation"], correct_option_index: 2 },
+        { id: "phy_25", subject_key: "physics", stimulus: null, question_text: "An astronaut takes an object that weighs 200 N on Earth to an unknown planet, where it weighs 50 N. If the mass of the object is 20 kg, what is the gravitational field strength on that planet?", options: ["0.4 N/kg", "9.8 N/kg", "2.5 N/kg", "25 N/kg"], correct_option_index: 2 },
+        { id: "phy_26", subject_key: "physics", stimulus: null, question_text: "Like parallel forces act in:", options: ["opposite directions", "same direction", "at an angle of 90° to each other", "at an angle of 45° to each other"], correct_option_index: 1 },
+        { id: "phy_27", subject_key: "physics", stimulus: null, question_text: "The state of matter found in stars is called:", options: ["Solid", "Plasma", "Gas", "Liquid"], correct_option_index: 1 },
+        { id: "phy_28", subject_key: "physics", stimulus: null, question_text: "How much work is needed to lift a bag of groceries that weighs 150 N to a height of 4 m?", options: ["300 J", "450 J", "600 J", "750 J"], correct_option_index: 2 },
+        { id: "phy_29", subject_key: "physics", stimulus: null, question_text: "Vector X points towards east and vector Y points towards north. In which direction does the resultant vector lie?", options: ["North-East", "South-East", "North", "East"], correct_option_index: 0 },
+        { id: "phy_30", subject_key: "physics", stimulus: null, question_text: "The branch of physics which deals with study of light is:", options: ["Mechanics", "Optics", "Thermodynamics", "Magnetism"], correct_option_index: 1 },
+        { id: "phy_31", subject_key: "physics", stimulus: null, question_text: "In which of the following situations are the distance traveled and the magnitude of the displacement equal?", options: ["A child moving on a swing", "An object moving along a circular path", "A car moving on a curved road", "Linear motion in one direction"], correct_option_index: 3 },
+        { id: "phy_32", subject_key: "physics", stimulus: null, question_text: "When an external magnetic field is removed, a paramagnetic material usually:", options: ["Remains permanently magnetized", "Loses most of its induced magnetism", "Becomes strongly magnetic", "Repels magnetic fields strongly"], correct_option_index: 1 },
+        { id: "phy_33", subject_key: "physics", stimulus: null, question_text: "The distance-time graph for a cyclist moving along a straight road is shown. Which motion is displayed by the cyclist in portion A (increasing straight line) of the graph?", options: ["At rest", "Uniform speed", "Non-uniform speed", "Variable speed"], correct_option_index: 1 },
+        { id: "phy_34", subject_key: "physics", stimulus: null, question_text: "In scientific notation, 0.005 is written as:", options: ["5×10⁻³", "5×10³", "5×10⁻²", "5×10⁻⁴"], correct_option_index: 0 },
+        { id: "phy_35", subject_key: "physics", stimulus: null, question_text: "A raindrop falling from a cloud reaches a constant speed before hitting the ground. At this stage, the raindrop has reached terminal velocity because:", options: ["Its acceleration becomes zero", "Its weight becomes zero", "Air resistance disappears", "Gravity no longer acts on it"], correct_option_index: 0 },
+        { id: "phy_36", subject_key: "physics", stimulus: null, question_text: "A spanner of length 30 cm uses a force of 150 N to open a tight nut. The torque is:", options: ["10 N m", "25 N m", "35 N m", "45 N m"], correct_option_index: 3 },
+        { id: "phy_37", subject_key: "physics", stimulus: null, question_text: "What is a reasonable estimate for the mass of an apple?", options: ["2 kg", "200 g", "2 mg", "20 kg"], correct_option_index: 1 },
+        { id: "phy_38", subject_key: "physics", stimulus: null, question_text: "A relationship between physical quantities remains unchanged under the same conditions after many experiments. Scientists accept it as a:", options: ["Theory", "Assumption", "Hypothesis", "Law"], correct_option_index: 3 },
+        { id: "phy_39", subject_key: "physics", stimulus: null, question_text: "Which of the following is a physical property that can be used to measure temperature?", options: ["mass of a liquid", "volume of a liquid", "mass of a substance", "weight of a substance"], correct_option_index: 1 },
+        { id: "phy_40", subject_key: "physics", stimulus: null, question_text: "A perpetual motion machine is impossible because of:", options: ["Friction", "Conservation of energy", "Gravity", "Air resistance"], correct_option_index: 1 },
+        { id: "phy_41", subject_key: "physics", stimulus: "Scenario 1 (Q41–44): Atif is playing with his remote-controlled car on a flat carpet. When he gently pushes the throttle forward, the car starts moving and gradually speeds up on straight line. Curious, he increases the force applied by the motor to observe how the motion changes.", question_text: "What type of motion does the toy car exhibit?", options: ["constant velocity", "constant acceleration", "decreasing velocity", "decreasing momentum"], correct_option_index: 1 },
+        { id: "phy_42", subject_key: "physics", stimulus: "Scenario 1 (Q41–44): Atif is playing with his remote-controlled car on a flat carpet. When he gently pushes the throttle forward, the car starts moving and gradually speeds up on straight line. Curious, he increases the force applied by the motor to observe how the motion changes.", question_text: "How would the toy car's speed-time graph look like?", options: ["Straight line with negative slope", "Straight line with positive slope", "curved graph", "Horizontal line"], correct_option_index: 1 },
+        { id: "phy_43", subject_key: "physics", stimulus: "Scenario 1 (Q41–44): Atif is playing with his remote-controlled car on a flat carpet. When he gently pushes the throttle forward, the car starts moving and gradually speeds up on straight line. Curious, he increases the force applied by the motor to observe how the motion changes.", question_text: "The toy car has a mass of 0.5 kg. If it accelerates at 0.4 m/s², what is the magnitude of the force applied to it?", options: ["0.2 N", "0.4 N", "0.8 N", "2 N"], correct_option_index: 0 },
+        { id: "phy_44", subject_key: "physics", stimulus: "Scenario 1 (Q41–44): Atif is playing with his remote-controlled car on a flat carpet. When he gently pushes the throttle forward, the car starts moving and gradually speeds up on straight line. Curious, he increases the force applied by the motor to observe how the motion changes.", question_text: "He then places a small weight on the car, increasing its mass while applying the same force. What will happen to acceleration?", options: ["increases", "decreases", "remains same", "becomes zero"], correct_option_index: 1 },
+        { id: "phy_45", subject_key: "physics", stimulus: "Scenario 2 (Q45–48): A worker in a scrapyard is operating a large crane fitted with an electromagnet. His job is to load and unload heavy iron scrap from trucks.", question_text: "What key idea should the worker keep in mind while operating the crane with an electromagnet?", options: ["Electromagnet works without electricity", "Electromagnet only attracts plastic materials", "Magnet becomes weaker as iron is attached to it", "Magnet can be controlled (ON/OFF)"], correct_option_index: 3 },
+        { id: "phy_46", subject_key: "physics", stimulus: "Scenario 2 (Q45–48): A worker in a scrapyard is operating a large crane fitted with an electromagnet. His job is to load and unload heavy iron scrap from trucks.", question_text: "Why does the crane attract only iron scraps and not plastic or wood?", options: ["Plastic and wood are electrically charged", "Iron is a magnetic material", "Plastic and wood are lighter than iron", "Both plastic and wood block magnetic field"], correct_option_index: 1 },
+        { id: "phy_47", subject_key: "physics", stimulus: "Scenario 2 (Q45–48): A worker in a scrapyard is operating a large crane fitted with an electromagnet. His job is to load and unload heavy iron scrap from trucks.", question_text: "What will happen to the crane's ability to lift and drop scrap if he replaces the electromagnet with a permanent bar magnet?", options: ["It works as normal", "It will only attract iron pieces permanently", "It will repel only plastic materials", "It will attract all types of materials"], correct_option_index: 1 },
+        { id: "phy_48", subject_key: "physics", stimulus: "Scenario 2 (Q45–48): A worker in a scrapyard is operating a large crane fitted with an electromagnet. His job is to load and unload heavy iron scrap from trucks.", question_text: "Why is an electromagnet preferred over a permanent magnet in a scrapyard crane?", options: ["It is cheaper than a permanent magnet", "It allows control over lifting and releasing scrap", "It does not use any electricity", "It attracts all metals permanently"], correct_option_index: 1 },
+        { id: "phy_49", subject_key: "physics", stimulus: "Scenario 3 (Q49–52): A carpenter is working on a construction site. He places a 5 kg sandbag on one end (left side) of a 4 m long uniform wooden beam. The beam is supported at a pivot. He then sits on the opposite side (right side) to balance the beam so that it remains horizontal. (W_carpenter = 300 N)", question_text: "The situation described is an example of:", options: ["Principle of pulley", "Principle of moments", "Principle of inertia", "Circular motion"], correct_option_index: 1 },
+        { id: "phy_50", subject_key: "physics", stimulus: "Scenario 3 (Q49–52): A carpenter is working on a construction site. He places a 5 kg sandbag on one end (left side) of a 4 m long uniform wooden beam. The beam is supported at a pivot. He then sits on the opposite side (right side) to balance the beam so that it remains horizontal. (W_carpenter = 300 N)", question_text: "Which factor does not affect the moment of a force?", options: ["Shape of the object", "Magnitude of force", "Distance from pivot", "Direction of force"], correct_option_index: 0 },
+        { id: "phy_51", subject_key: "physics", stimulus: "Scenario 3 (Q49–52): A carpenter is working on a construction site. He places a 5 kg sandbag on one end (left side) of a 4 m long uniform wooden beam. The beam is supported at a pivot. He then sits on the opposite side (right side) to balance the beam so that it remains horizontal. (W_carpenter = 300 N)", question_text: "If the 5 kg sandbag is now placed 1.2 m on the left side of the pivot, how far must he sit on the right side to balance the beam [g = 10 m/s²]?", options: ["1.2 m", "0.8 m", "2 m", "0.2 m"], correct_option_index: 3 },
+        { id: "phy_52", subject_key: "physics", stimulus: "Scenario 3 (Q49–52): A carpenter is working on a construction site. He places a 5 kg sandbag on one end (left side) of a 4 m long uniform wooden beam. The beam is supported at a pivot. He then sits on the opposite side (right side) to balance the beam so that it remains horizontal. (W_carpenter = 300 N)", question_text: "The carpenter shifts the pivot so it is now 1 m from the sandbag (left side) on the 4 m beam. What is the moment arm of carpenter?", options: ["1 m", "2 m", "3 m", "4 m"], correct_option_index: 2 },
+        { id: "phy_53", subject_key: "physics", stimulus: "Scenario 4 (Q53–56): A space research organization is launching a new satellite into space from earth.", question_text: "Which expression will be used to determine the orbital velocity of satellite around the earth?", options: ["2πr/t", "2πr/T", "2πT/R", "2πt/r"], correct_option_index: 1 },
+        { id: "phy_54", subject_key: "physics", stimulus: "Scenario 4 (Q53–56): A space research organization is launching a new satellite into space from earth.", question_text: "The period of satellite to orbit the earth is 96.5 minutes, at a height 6.97×10⁶ m from center of earth. What will be its speed in the orbit?", options: ["7.56 km/s", "7.56 m/s", "756 km/s", "7.56 cm/s"], correct_option_index: 0 },
+        { id: "phy_55", subject_key: "physics", stimulus: "Scenario 4 (Q53–56): A space research organization is launching a new satellite into space from earth.", question_text: "The satellite is launched through a rocket. Hot gases are pushed downwards and the rocket lifts off. Which force is directly responsible for pushing the rocket upwards?", options: ["The friction between rocket and air", "The force of engine downwards", "The force exerted by exhaust gases pushing against the ground", "The reaction force exerted by the exhaust gases on the rocket"], correct_option_index: 3 },
+        { id: "phy_56", subject_key: "physics", stimulus: "Scenario 4 (Q53–56): A space research organization is launching a new satellite into space from earth.", question_text: "Which of the following explains the working of a rocket in space?", options: ["Pascal's law", "Buoyant force", "Newton's third law of motion", "Thermal expansion of gases"], correct_option_index: 2 },
+        { id: "phy_57", subject_key: "physics", stimulus: "Scenario 5 (Q57–60): Amir is helping his father in the garden. They need to walk across a snowy lawn. Amir is wearing his sports shoes while his father is wearing flat snowshoes. Amir steps onto the snow and sinks deep while his father walks easily on the surface.", question_text: "What is the physical reason behind this?", options: ["The snowshoes decrease the weight", "The snowshoes increase the weight on snow", "The snowshoes increase the area of contact, decreasing pressure", "The snowshoes decrease the area of contact, decreasing pressure"], correct_option_index: 2 },
+        { id: "phy_58", subject_key: "physics", stimulus: "Scenario 5 (Q57–60): Amir is helping his father in the garden. They need to walk across a snowy lawn. Amir is wearing his sports shoes while his father is wearing flat snowshoes. Amir steps onto the snow and sinks deep while his father walks easily on the surface.", question_text: "For a constant force, what is the relation between the pressure exerted and area of contact?", options: ["direct", "exponential", "proportional", "inverse"], correct_option_index: 3 },
+        { id: "phy_59", subject_key: "physics", stimulus: "Scenario 5 (Q57–60): Amir is helping his father in the garden. They need to walk across a snowy lawn. Amir is wearing his sports shoes while his father is wearing flat snowshoes. Amir steps onto the snow and sinks deep while his father walks easily on the surface.", question_text: "Amir's weight is 600 N, and area of contact of his sports shoes with snow is 0.02 m². What is the pressure exerted by Amir on the snow?", options: ["12 kPa", "30 kPa", "600 Pa", "30 Pa"], correct_option_index: 1 },
+        { id: "phy_60", subject_key: "physics", stimulus: "Scenario 5 (Q57–60): Amir is helping his father in the garden. They need to walk across a snowy lawn. Amir is wearing his sports shoes while his father is wearing flat snowshoes. Amir steps onto the snow and sinks deep while his father walks easily on the surface.", question_text: "Amir's father has the same weight (600 N) and his snowshoes contact area is 0.20 m². How many times smaller is the pressure he exerts as compared to Amir?", options: ["20 times", "2 times", "5 times", "10 times"], correct_option_index: 3 }
+      ]
+    };
+
+    // Persist teacher edits/additions/deletions to LOCAL_MCQS in localStorage
+    (function loadLocalMcqOverrides() {
+      try {
+        const saved = localStorage.getItem("cbt_local_mcqs");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object") {
+            Object.keys(parsed).forEach(k => {
+              if (Array.isArray(parsed[k])) LOCAL_MCQS[k] = parsed[k];
+            });
+          }
+        }
+      } catch (e) {}
+    })();
+
+    function saveLocalMcqs() {
+      try {
+        localStorage.setItem("cbt_local_mcqs", JSON.stringify(LOCAL_MCQS));
+      } catch (e) {}
+    }
+
+    let editingMcq = null; // { id, subject_key, source: 'local' | 'supabase' }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function saveExamSession() {
+      if (!currentAttemptId) return;
+      try {
+        localStorage.setItem("cbt_active_exam", JSON.stringify({
+          attemptId: currentAttemptId,
+          subjectKey: currentSubjectKey,
+          subjectTitle: document.getElementById("exam-subject-title").textContent,
+          questions: currentQuestions,
+          answers: answers,
+          reviewFlags: reviewFlags,
+          violationCount: violationCount,
+          currentIdx: currentIdx,
+          endTime: Date.now() + secondsLeft * 1000
+        }));
+      } catch (e) {}
+    }
+
+    function clearExamSession() {
+      try { localStorage.removeItem("cbt_active_exam"); } catch (e) {}
+    }
+
+    function showScreen(id) {
+      ["screen-auth", "screen-dashboard", "screen-exam", "screen-result", "screen-teacher"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+    }
+
+    function showMsg(text, isErr) {
+      const el = document.getElementById("auth-msg");
+      el.textContent = text;
+      el.className = "msg " + (isErr ? "msg-err" : "msg-ok");
+    }
+
+    function switchPortalRole(role) {
+      portalRole = role;
+      document.getElementById("role-student").classList.toggle("active", role === "student");
+      document.getElementById("role-teacher").classList.toggle("active", role === "teacher");
+      document.getElementById("student-tabs").classList.remove("hidden");
+      document.getElementById("auth-msg").classList.add("hidden");
+      switchAuthTab(authMode);
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-signup").classList.toggle("active", mode === "signup");
+      document.getElementById("signup-extra").classList.toggle("hidden", mode !== "signup");
+      if (portalRole === "teacher") {
+        document.getElementById("auth-title").textContent = mode === "login" ? "Teacher Login" : "Create Teacher Account";
+        document.getElementById("auth-sub").textContent = mode === "login"
+          ? "Sign in with your username and password."
+          : "Create a teacher account using a username and password.";
+        document.getElementById("inp-username").placeholder = "Enter teacher username";
+        document.getElementById("btn-auth-submit").textContent = mode === "login" ? "Login to Teacher Panel →" : "Create Teacher Account →";
+      } else {
+        document.getElementById("auth-title").textContent = mode === "login" ? "Student Sign In" : "Create Student Account";
+        document.getElementById("auth-sub").textContent = mode === "login"
+          ? "Sign in with your username and password to take FBISE SSC-I CBT exams."
+          : "Create a student account using a username and password.";
+        document.getElementById("inp-username").placeholder = "e.g. arham123";
+        document.getElementById("btn-auth-submit").textContent = mode === "login" ? "Sign In →" : "Create Account →";
+      }
+      document.getElementById("auth-msg").classList.add("hidden");
+    }
+
+    function usernameToEmail(username) {
+      const clean = username.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+      if (!clean) return null;
+      return clean + "@nexoncbt.com";
+    }
+
+    async function submitAuth() {
+      const username = document.getElementById("inp-username").value.trim();
+      const password = document.getElementById("inp-password").value;
+      if (!username || !password) return showMsg("Please enter username and password.", true);
+      if (password.length < 6) return showMsg("Password must be at least 6 characters.", true);
+
+      const authEmail = usernameToEmail(username);
+      if (!authEmail) return showMsg("Username can only contain letters, numbers, dots, underscores, or hyphens.", true);
+
+      if (authMode === "signup") {
+        const specialCode = document.getElementById("inp-special-code").value.trim();
+        const requiredCode = portalRole === "teacher" ? "1849" : "2738";
+        if (specialCode !== requiredCode) {
+          return showMsg("Invalid Special Code for " + (portalRole === "teacher" ? "Teacher" : "Student") + " account.", true);
+        }
+        const fullName = document.getElementById("inp-name").value.trim() || username;
+        const { data, error } = await sb.auth.signUp({
+          email: authEmail,
+          password,
+          options: { data: { full_name: fullName, role: portalRole } }
+        });
+        if (error) return showMsg(error.message, true);
+        if (data.user) {
+          await sb.from("profiles").upsert({
+            id: data.user.id,
+            full_name: fullName,
+            role: portalRole === "teacher" ? "teacher" : "student"
+          });
+        }
+        if (data.session) {
+          currentUser = data.user;
+          enterApp();
+        } else {
+          showMsg("Account created! You can now sign in with your username and password (make sure Email Confirmation is OFF in Supabase Auth).", false);
+        }
+      } else {
+        const { data, error } = await sb.auth.signInWithPassword({ email: authEmail, password });
+        if (error) return showMsg("Invalid username or password.", true);
+        currentUser = data.user;
+        enterApp();
+      }
+    }
+
+    async function handleLogout() {
+      await sb.auth.signOut();
+      currentUser = null;
+      examActive = false;
+      clearExamSession();
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById("btn-logout").classList.add("hidden");
+      showScreen("screen-auth");
+    }
+
+    async function enterApp() {
+  document.getElementById("btn-logout").classList.remove("hidden");
+  const { data: profile } = await sb
+    .from("profiles")
+    .select("role, full_name")
+    .eq("id", currentUser.id)
+    .single();
+
+  const hasTeacherRole =
+    profile &&
+    ["teacher", "school_admin", "exam_admin", "super_admin"].includes(profile.role);
+
+  if (portalRole === "teacher") {
+    if (hasTeacherRole) {
+      document.getElementById("teacher-welcome").textContent =
+        "Teacher Portal — " + (profile.full_name || currentUser.email);
+      showScreen("screen-teacher");
+      loadTeacherResults();
+    } else {
+      await sb.auth.signOut();
+      currentUser = null;
+      document.getElementById("btn-logout").classList.add("hidden");
+      showMsg("This account is not authorized as a Teacher/Admin in Supabase.", true);
+    }
+  } else {
+    // Student Portal: block teacher/admin accounts from logging in here
+    if (hasTeacherRole) {
+      await sb.auth.signOut();
+      currentUser = null;
+      document.getElementById("btn-logout").classList.add("hidden");
+      showMsg("This is a Teacher account. Please switch to the Teacher Login tab.", true);
+      return;
+    }
+    document.getElementById("dash-welcome").textContent =
+      "Welcome, " + ((profile && profile.full_name) || currentUser.email || "Student");
+    showDashboard();
+  }
+}
+
+    function switchTeacherTab(tab) {
+      document.getElementById("t-tab-results").classList.toggle("active", tab === "results");
+      document.getElementById("t-tab-mcqs").classList.toggle("active", tab === "mcqs");
+      document.getElementById("t-tab-settings").classList.toggle("active", tab === "settings");
+      document.getElementById("teacher-panel-results").classList.toggle("hidden", tab !== "results");
+      document.getElementById("teacher-panel-mcqs").classList.toggle("hidden", tab !== "mcqs");
+      document.getElementById("teacher-panel-settings").classList.toggle("hidden", tab !== "settings");
+      if (tab === "mcqs") loadTeacherMcqs();
+      else if (tab === "results") loadTeacherResults();
+    }
+
+    function toggleStudentSettings() {
+      document.getElementById("student-settings-panel").classList.toggle("hidden");
+      document.getElementById("student-results-panel").classList.add("hidden");
+    }
+
+    function toggleStudentResults() {
+      const p = document.getElementById("student-results-panel");
+      p.classList.toggle("hidden");
+      document.getElementById("student-settings-panel").classList.add("hidden");
+      if (!p.classList.contains("hidden")) loadStudentResults();
+    }
+
+    async function loadStudentResults() {
+      const wrap = document.getElementById("student-results-wrap");
+      wrap.innerHTML = "<p style='font-size:13px; color:#64748B;'>Loading your results...</p>";
+      const { data, error } = await sb.from("results")
+        .select("subject_key, correct, wrong, unattempted, obtained_marks, max_marks, percentage, created_at")
+        .eq("student_id", currentUser.id)
+        .order("created_at", { ascending: false });
+      if (error) {
+        wrap.innerHTML = "<p class='msg msg-err'>Error loading results: " + error.message + "</p>";
+        return;
+      }
+      if (!data || data.length === 0) {
+        wrap.innerHTML = "<p style='font-size:13px; color:#64748B;'>You have not submitted any exams yet.</p>";
+        return;
+      }
+      let rows = data.map(r => {
+        const dt = new Date(r.created_at).toLocaleString();
+        return `<tr><td>${dt}</td><td>${r.subject_key.toUpperCase()}</td><td>${r.correct}/${r.wrong}/${r.unattempted}</td><td>${r.obtained_marks} / ${r.max_marks}</td><td>${r.percentage}%</td></tr>`;
+      }).join("");
+      wrap.innerHTML = `<table><thead><tr><th>Date</th><th>Subject</th><th>C / W / U</th><th>Marks</th><th>%</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    async function updateCredentials(role) {
+      const prefix = role === "teacher" ? "t" : "s";
+      const requiredCode = role === "teacher" ? "1849" : "2738";
+      const code = document.getElementById(prefix + "-cred-code").value.trim();
+      const newName = document.getElementById(prefix + "-cred-name").value.trim();
+      const newUsername = document.getElementById(prefix + "-cred-username").value.trim();
+      const newPassword = document.getElementById(prefix + "-cred-password").value;
+      const msgEl = document.getElementById(prefix + "-cred-msg");
+
+      const showCredMsg = (text, isErr) => {
+        msgEl.textContent = text;
+        msgEl.className = "msg " + (isErr ? "msg-err" : "msg-ok");
+      };
+
+      if (code !== requiredCode) {
+        return showCredMsg("Invalid Special Code for " + (role === "teacher" ? "Teacher" : "Student") + ".", true);
+      }
+      if (!newName && !newUsername && !newPassword) {
+        return showCredMsg("Enter at least one field to update.", true);
+      }
+      if (newPassword && newPassword.length < 6) {
+        return showCredMsg("New password must be at least 6 characters.", true);
+      }
+
+      const authUpdates = {};
+      if (newUsername) {
+        const authEmail = usernameToEmail(newUsername);
+        if (!authEmail) return showCredMsg("Username can only contain letters, numbers, dots, underscores, or hyphens.", true);
+        authUpdates.email = authEmail;
+      }
+      if (newPassword) authUpdates.password = newPassword;
+      if (newName) authUpdates.data = { full_name: newName };
+
+      if (Object.keys(authUpdates).length > 0) {
+        const { error } = await sb.auth.updateUser(authUpdates);
+        if (error) return showCredMsg("Error updating credentials: " + error.message, true);
+      }
+      if (newName && currentUser) {
+        const { error: profErr } = await sb.from("profiles").update({ full_name: newName }).eq("id", currentUser.id);
+        if (profErr) return showCredMsg("Error updating profile name: " + profErr.message, true);
+        if (role === "teacher") {
+          document.getElementById("teacher-welcome").textContent = "Teacher Portal — " + newName;
+        } else {
+          document.getElementById("dash-welcome").textContent = "Welcome, " + newName;
+        }
+      }
+
+      document.getElementById(prefix + "-cred-code").value = "";
+      document.getElementById(prefix + "-cred-name").value = "";
+      document.getElementById(prefix + "-cred-username").value = "";
+      document.getElementById(prefix + "-cred-password").value = "";
+      showCredMsg("Credentials updated successfully!", false);
+    }
+
+    async function loadTeacherResults() {
+      const wrap = document.getElementById("teacher-results-wrap");
+      wrap.innerHTML = "<p style='font-size:13px; color:#64748B;'>Loading results...</p>";
+      let { data, error } = await sb.from("results")
+        .select("id, subject_key, correct, wrong, unattempted, obtained_marks, max_marks, percentage, violations, is_terminated, created_at, profiles(full_name)")
+        .order("created_at", { ascending: false });
+      if (error && (error.message.includes("violations") || error.message.includes("is_terminated"))) {
+        const fallback = await sb.from("results")
+          .select("id, subject_key, correct, wrong, unattempted, obtained_marks, max_marks, percentage, created_at, profiles(full_name)")
+          .order("created_at", { ascending: false });
+        data = fallback.data;
+        error = fallback.error;
+      }
+      if (error) {
+        wrap.innerHTML = "<p class='msg msg-err'>Error loading results: " + error.message + "</p>";
+        return;
+      }
+      allTeacherResults = data || [];
+      renderTeacherResultsTable();
+    }
+
+    function getFilteredTeacherResults() {
+      const q = (document.getElementById("t-res-search").value || "").trim().toLowerCase();
+      const sub = document.getElementById("t-res-filter").value;
+      return allTeacherResults.filter(r => {
+        const name = ((r.profiles && r.profiles.full_name) || "Student").toLowerCase();
+        const matchName = !q || name.includes(q);
+        const matchSub = sub === "all" || r.subject_key === sub;
+        return matchName && matchSub;
+      });
+    }
+
+    function renderTeacherResultsTable() {
+      const wrap = document.getElementById("teacher-results-wrap");
+      const filtered = getFilteredTeacherResults();
+      if (!filtered || filtered.length === 0) {
+        wrap.innerHTML = "<p style='font-size:13px; color:#64748B;'>No matching student results found.</p>";
+        return;
+      }
+      let rows = filtered.map(r => {
+        const name = (r.profiles && r.profiles.full_name) || "Student";
+        const dt = new Date(r.created_at).toLocaleString();
+        const vCount = r.violations !== undefined && r.violations !== null ? r.violations : 0;
+        const statusHtml = r.is_terminated ? `<span class="status-terminated">TERMINATED</span>` : `<span class="status-ok">OK</span>`;
+        return `<tr><td>${dt}</td><td>${name}</td><td>${r.subject_key.toUpperCase()}</td><td>${r.correct}/${r.wrong}/${r.unattempted}</td><td>${r.obtained_marks} / ${r.max_marks}</td><td>${r.percentage}%</td><td>${vCount} / 3</td><td>${statusHtml}</td><td><button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="deleteStudentResult('${r.id}')">Delete</button></td></tr>`;
+      }).join("");
+      wrap.innerHTML = `<table><thead><tr><th>Date</th><th>Name</th><th>Subject</th><th>C / W / U</th><th>Marks</th><th>%</th><th>Warnings</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function exportResultsCSV() {
+      const filtered = getFilteredTeacherResults();
+      if (!filtered.length) return alert("No results to export.");
+      const header = ["Date", "Name", "Subject", "Correct", "Wrong", "Unattempted", "Obtained Marks", "Max Marks", "Percentage", "Warnings", "Status"];
+      const lines = [header.join(",")];
+      filtered.forEach(r => {
+        const dt = new Date(r.created_at).toLocaleString().replace(/,/g, "");
+        const name = ((r.profiles && r.profiles.full_name) || "Student").replace(/,/g, " ");
+        const vCount = r.violations !== undefined && r.violations !== null ? r.violations : 0;
+        const st = r.is_terminated ? "TERMINATED" : "OK";
+        lines.push([dt, name, r.subject_key.toUpperCase(), r.correct, r.wrong, r.unattempted, r.obtained_marks, r.max_marks, r.percentage + "%", vCount, st].join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "student_results.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function deleteStudentResult(id) {
+      if (!confirm("Delete this student result permanently?")) return;
+      const { error } = await sb.from("results").delete().eq("id", id);
+      if (error) return alert("Error deleting result: " + error.message);
+      loadTeacherResults();
+    }
+
+    function showMcqMsg(text, isErr) {
+      const el = document.getElementById("mcq-msg");
+      el.textContent = text;
+      el.className = "msg " + (isErr ? "msg-err" : "msg-ok");
+    }
+
+    function cancelEditMcq() {
+      editingMcq = null;
+      document.getElementById("mcq-form-title").textContent = "Add New MCQ";
+      document.getElementById("btn-save-mcq").textContent = "+ Save MCQ";
+      document.getElementById("btn-cancel-edit-mcq").classList.add("hidden");
+      document.getElementById("mcq-text").value = "";
+      [0, 1, 2, 3].forEach(i => document.getElementById("mcq-opt-" + i).value = "");
+      document.getElementById("mcq-correct").value = "0";
+      document.getElementById("mcq-msg").classList.add("hidden");
+    }
+
+    function editTeacherMcq(id, subjectKey, source) {
+      let target = null;
+      if (source === "local") {
+        target = (LOCAL_MCQS[subjectKey] || []).find(q => String(q.id) === String(id));
+      } else if (window._cachedSupaMcqs) {
+        target = window._cachedSupaMcqs.find(q => String(q.id) === String(id));
+      }
+      if (!target) return alert("Could not find MCQ to edit.");
+      editingMcq = { id, subject_key: subjectKey, source };
+      document.getElementById("mcq-form-title").textContent = "Edit MCQ (" + subjectKey.toUpperCase() + ")";
+      document.getElementById("btn-save-mcq").textContent = "Update MCQ";
+      document.getElementById("btn-cancel-edit-mcq").classList.remove("hidden");
+      document.getElementById("mcq-subject").value = target.subject_key || subjectKey;
+      document.getElementById("mcq-text").value = target.question_text || "";
+      const opts = target.options || ["", "", "", ""];
+      [0, 1, 2, 3].forEach(i => document.getElementById("mcq-opt-" + i).value = opts[i] || "");
+      document.getElementById("mcq-correct").value = String(target.correct_option_index ?? 0);
+      document.getElementById("teacher-panel-mcqs").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function addTeacherMcq() {
+      const subject_key = document.getElementById("mcq-subject").value;
+      const question_text = document.getElementById("mcq-text").value.trim();
+      const options = [
+        document.getElementById("mcq-opt-0").value.trim(),
+        document.getElementById("mcq-opt-1").value.trim(),
+        document.getElementById("mcq-opt-2").value.trim(),
+        document.getElementById("mcq-opt-3").value.trim()
+      ];
+      const correct_option_index = parseInt(document.getElementById("mcq-correct").value, 10);
+
+      if (!question_text || options.some(o => !o)) {
+        return showMcqMsg("Please fill in the question and all 4 options.", true);
+      }
+
+      if (editingMcq) {
+        if (editingMcq.source === "local") {
+          const oldSub = editingMcq.subject_key;
+          if (!LOCAL_MCQS[oldSub]) LOCAL_MCQS[oldSub] = [];
+          const idx = LOCAL_MCQS[oldSub].findIndex(q => String(q.id) === String(editingMcq.id));
+          if (idx !== -1) {
+            const existing = LOCAL_MCQS[oldSub][idx];
+            const updated = { ...existing, subject_key, question_text, options, correct_option_index };
+            if (oldSub !== subject_key) {
+              LOCAL_MCQS[oldSub].splice(idx, 1);
+              if (!LOCAL_MCQS[subject_key]) LOCAL_MCQS[subject_key] = [];
+              LOCAL_MCQS[subject_key].push(updated);
+            } else {
+              LOCAL_MCQS[oldSub][idx] = updated;
+            }
+            saveLocalMcqs();
+            cancelEditMcq();
+            showMcqMsg("HTML MCQ updated and saved!", false);
+            loadTeacherMcqs();
+            return;
+          }
+        } else {
+          const { error } = await sb.from("questions")
+            .update({ subject_key, question_text, options, correct_option_index })
+            .eq("id", editingMcq.id);
+          if (error) return showMcqMsg("Error updating MCQ: " + error.message, true);
+          cancelEditMcq();
+          showMcqMsg("Cloud MCQ updated successfully!", false);
+          loadTeacherMcqs();
+          return;
+        }
+      }
+
+      // Adding a new MCQ: save to LOCAL_MCQS so it immediately shows in HTML & exams, and also try Supabase
+      const newId = subject_key + "_" + Date.now();
+      if (!LOCAL_MCQS[subject_key]) LOCAL_MCQS[subject_key] = [];
+      LOCAL_MCQS[subject_key].push({
+        id: newId,
+        subject_key,
+        stimulus: null,
+        question_text,
+        options,
+        correct_option_index
+      });
+      saveLocalMcqs();
+
+      try {
+        await sb.from("questions").insert({ subject_key, question_text, options, correct_option_index });
+      } catch (e) {}
+
+      document.getElementById("mcq-text").value = "";
+      [0, 1, 2, 3].forEach(i => document.getElementById("mcq-opt-" + i).value = "");
+      showMcqMsg("MCQ saved successfully!", false);
+      loadTeacherMcqs();
+    }
+
+    async function loadTeacherMcqs() {
+      const wrap = document.getElementById("teacher-mcqs-wrap");
+      const filter = document.getElementById("mcq-filter-subject").value;
+      wrap.innerHTML = "<p style='font-size:13px; color:#64748B;'>Loading questions...</p>";
+
+      const combined = [];
+      // 1. Always include embedded HTML LOCAL_MCQS
+      Object.keys(LOCAL_MCQS).forEach(subKey => {
+        if (filter !== "all" && subKey !== filter) return;
+        (LOCAL_MCQS[subKey] || []).forEach(q => {
+          combined.push({ ...q, subject_key: q.subject_key || subKey, _source: "local" });
+        });
+      });
+
+      // 2. Also fetch any questions from Supabase (gracefully ignore errors)
+      window._cachedSupaMcqs = [];
+      try {
+        let query = sb.from("questions")
+          .select("id, subject_key, question_text, options, correct_option_index")
+          .order("created_at", { ascending: false });
+        if (filter !== "all") query = query.eq("subject_key", filter);
+        const { data, error } = await query;
+        if (!error && data && data.length > 0) {
+          window._cachedSupaMcqs = data;
+          data.forEach(q => combined.push({ ...q, _source: "supabase" }));
+        }
+      } catch (e) {}
+
+      if (combined.length === 0) {
+        wrap.innerHTML = "<p style='font-size:13px; color:#64748B;'>No questions found for this subject.</p>";
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      const escAttr = s => String(s || "").replace(/'/g, "\\'");
+      let rows = combined.map(q => {
+        const ans = letters[q.correct_option_index] || "?";
+        const badge = q._source === "local"
+          ? `<span style="background:#DBEAFE;color:#1E40AF;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;">HTML</span>`
+          : `<span style="background:#D1FAE5;color:#065F46;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;">CLOUD</span>`;
+        return `<tr>
+          <td>${q.subject_key.toUpperCase()}<br>${badge}</td>
+          <td>${q.question_text}</td>
+          <td><strong>${ans}</strong></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-secondary" style="padding:4px 8px; font-size:12px; margin-right:4px;" onclick="editTeacherMcq('${escAttr(q.id)}','${escAttr(q.subject_key)}','${q._source}')">Edit</button>
+            <button class="btn btn-danger" style="padding:4px 8px; font-size:12px;" onclick="deleteTeacherMcq('${escAttr(q.id)}','${escAttr(q.subject_key)}','${q._source}')">Delete</button>
+          </td>
+        </tr>`;
+      }).join("");
+      wrap.innerHTML = `<p style="font-size:12px;color:#475569;margin-bottom:6px;">Showing <strong>${combined.length}</strong> question(s).</p><table><thead><tr><th>Subject</th><th>Question</th><th>Ans</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    async function deleteTeacherMcq(id, subjectKey, source) {
+      if (!confirm("Delete this MCQ?")) return;
+      if (source === "local") {
+        if (LOCAL_MCQS[subjectKey]) {
+          LOCAL_MCQS[subjectKey] = LOCAL_MCQS[subjectKey].filter(q => String(q.id) !== String(id));
+          saveLocalMcqs();
+        }
+        loadTeacherMcqs();
+        return;
+      }
+      const { error } = await sb.from("questions").delete().eq("id", id);
+      if (error) return alert("Error deleting MCQ: " + error.message);
+      loadTeacherMcqs();
+    }
+
+    function tryResumeExam() {
+      try {
+        const raw = localStorage.getItem("cbt_active_exam");
+        if (!raw) return false;
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.attemptId || !saved.endTime) return false;
+        const remaining = Math.floor((saved.endTime - Date.now()) / 1000);
+        if (remaining <= 0) {
+          clearExamSession();
+          return false;
+        }
+        currentAttemptId = saved.attemptId;
+        currentSubjectKey = saved.subjectKey;
+        currentQuestions = saved.questions || [];
+        answers = saved.answers || {};
+        reviewFlags = saved.reviewFlags || {};
+        violationCount = saved.violationCount || 0;
+        examActive = true;
+        currentIdx = saved.currentIdx || 0;
+        secondsLeft = remaining;
+        document.getElementById("exam-subject-title").textContent = saved.subjectTitle || "Exam";
+        updateViolationBadge();
+        showScreen("screen-exam");
+        renderQuestion();
+        startTimer();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function showDashboard() {
+      if (timerInterval) clearInterval(timerInterval);
+      if (tryResumeExam()) return;
+      showScreen("screen-dashboard");
+      const listEl = document.getElementById("subject-list");
+      listEl.innerHTML = "Loading subjects...";
+      const { data: subjects, error } = await sb.from("subjects").select("*").order("key");
+      if (error) {
+        listEl.innerHTML = "<p class='msg msg-err'>Error loading subjects: " + error.message + "</p>";
+        return;
+      }
+      listEl.innerHTML = "";
+      subjects.forEach(s => {
+        const localCount = (LOCAL_MCQS[s.key] && LOCAL_MCQS[s.key].length) || 0;
+        const card = document.createElement("div");
+        card.className = "subject-card";
+        card.innerHTML = `<h3>${s.name}</h3><p>${localCount > 0 ? localCount + " Local MCQs" : s.total_mcqs + " MCQs"} &bull; ${s.duration_mins} min &bull; ${s.marks_per_mcq} marks/MCQ</p>`;
+        card.onclick = () => startExam(s);
+        listEl.appendChild(card);
+      });
+    }
+
+    async function startExam(subject) {
+      let qs = null;
+      if (LOCAL_MCQS[subject.key] && LOCAL_MCQS[subject.key].length > 0) {
+        qs = LOCAL_MCQS[subject.key];
+      } else {
+        const { data, error } = await sb.from("questions")
+          .select("id, stimulus, question_text, options")
+          .eq("subject_key", subject.key)
+          .is("school_id", null);
+        if (!error && data && data.length > 0) qs = data;
+      }
+      if (!qs || qs.length === 0) {
+        alert("No questions available for " + subject.name + " yet.");
+        return;
+      }
+      let attemptId = "local_" + Date.now();
+      try {
+        const { data: attempt, error: attErr } = await sb.from("exam_attempts")
+          .insert({ student_id: currentUser.id, subject_key: subject.key, status: "in_progress", answers: {} })
+          .select()
+          .single();
+        if (!attErr && attempt) attemptId = attempt.id;
+      } catch (e) {}
+
+      currentSubjectKey = subject.key;
+      currentDurationMins = subject.duration_mins || 80;
+      const straightQs = qs.filter(q => !q.stimulus);
+      const scenarioQs = qs.filter(q => !!q.stimulus);
+      const orderedQs = shuffleArray(straightQs).concat(scenarioQs);
+      currentQuestions = orderedQs.map(q => {
+        const mapped = q.options.map((text, origIdx) => ({ text, origIdx }));
+        return { ...q, shuffledOptions: shuffleArray(mapped) };
+      });
+      currentAttemptId = attemptId;
+      currentIdx = 0;
+      answers = {};
+      reviewFlags = {};
+      violationCount = 0;
+      examActive = true;
+      secondsLeft = currentDurationMins * 60;
+      document.getElementById("exam-subject-title").textContent = subject.name;
+      updateViolationBadge();
+      saveExamSession();
+      showScreen("screen-exam");
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const el = document.getElementById("exam-timer");
+      timerInterval = setInterval(() => {
+        secondsLeft--;
+        const m = String(Math.floor(Math.max(0, secondsLeft) / 60)).padStart(2, "0");
+        const s = String(Math.max(0, secondsLeft) % 60).padStart(2, "0");
+        el.textContent = `${m}:${s}`;
+        if (secondsLeft <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = currentQuestions[currentIdx];
+      document.getElementById("exam-progress").textContent = `Question ${currentIdx + 1} of ${currentQuestions.length}`;
+      const stimEl = document.getElementById("exam-stimulus");
+      if (q.stimulus) {
+        stimEl.textContent = q.stimulus;
+        stimEl.classList.remove("hidden");
+      } else {
+        stimEl.classList.add("hidden");
+      }
+      document.getElementById("exam-q-text").textContent = `${currentIdx + 1}. ${q.question_text}`;
+      const optsEl = document.getElementById("exam-opts");
+      optsEl.innerHTML = "";
+      const optList = q.shuffledOptions || q.options.map((text, origIdx) => ({ text, origIdx }));
+      optList.forEach((optObj, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn" + (answers[q.id] === optObj.origIdx ? " selected" : "");
+        btn.textContent = `${String.fromCharCode(97 + i)}) ${optObj.text}`;
+        btn.onclick = () => selectAnswer(q.id, optObj.origIdx);
+        optsEl.appendChild(btn);
+      });
+      const revBtn = document.getElementById("btn-mark-review");
+      if (revBtn) {
+        const isMarked = !!reviewFlags[q.id];
+        revBtn.innerHTML = isMarked ? "&#9873; Unmark Review" : "&#9873; Mark for Review";
+      }
+      renderPalette();
+    }
+
+    function toggleMarkForReview() {
+      const q = currentQuestions[currentIdx];
+      if (!q) return;
+      reviewFlags[q.id] = !reviewFlags[q.id];
+      saveExamSession();
+      renderQuestion();
+    }
+
+    function renderPalette() {
+      const palEl = document.getElementById("exam-palette");
+      palEl.innerHTML = "";
+      currentQuestions.forEach((q, idx) => {
+        const b = document.createElement("button");
+        const isAnswered = answers[q.id] !== undefined;
+        const isReview = !!reviewFlags[q.id];
+        b.className = "pal-btn" + (isAnswered ? " answered" : "") + (isReview ? " review" : "") + (idx === currentIdx ? " current" : "");
+        b.textContent = idx + 1;
+        b.onclick = () => { currentIdx = idx; renderQuestion(); };
+        palEl.appendChild(b);
+      });
+    }
+
+    function updateViolationBadge() {
+      const el = document.getElementById("exam-violations");
+      if (el) el.textContent = `Warnings: ${violationCount} / 3`;
+    }
+
+    function recordSecurityViolation(reason) {
+      if (!examActive) return;
+      const now = Date.now();
+      // Debounce rapid duplicate events (e.g. blur + visibilitychange firing together)
+      if (now - lastViolationAt < 1200) return;
+      lastViolationAt = now;
+      violationCount++;
+      updateViolationBadge();
+      saveExamSession();
+      if (violationCount >= 3) {
+        examActive = false;
+        alert(`Security Violation (${violationCount}/3): ${reason}.\nYour test has been terminated and submitted.`);
+        submitExam(true, true);
+      } else {
+        alert(`Security Warning (${violationCount}/3): ${reason}.\nIf warnings reach 3, your test will be automatically terminated.`);
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examActive) {
+        recordSecurityViolation("Tab/window switch detected");
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (examActive) {
+        recordSecurityViolation("Window focus lost / switched window");
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (!examActive) return;
+      if (e.key === "PrintScreen" || e.keyCode === 44) {
+        recordSecurityViolation("Screenshot attempt detected (PrintScreen)");
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (!examActive) return;
+      // Detect PrintScreen or common Mac/Windows screenshot shortcuts
+      if (
+        e.key === "PrintScreen" ||
+        e.keyCode === 44 ||
+        (e.metaKey && e.shiftKey && ["3", "4", "5"].includes(e.key)) ||
+        (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "s")
+      ) {
+        recordSecurityViolation("Screenshot shortcut detected");
+      }
+    });
+
+    async function selectAnswer(qid, optIdx) {
+      answers[qid] = optIdx;
+      saveExamSession();
+      renderQuestion();
+      if (currentAttemptId && !String(currentAttemptId).startsWith("local_")) {
+        try { await sb.from("exam_attempts").update({ answers }).eq("id", currentAttemptId); } catch (e) {}
+      }
+    }
+
+    function prevQuestion() { if (currentIdx > 0) { currentIdx--; saveExamSession(); renderQuestion(); } }
+    function nextQuestion() { if (currentIdx < currentQuestions.length - 1) { currentIdx++; saveExamSession(); renderQuestion(); } }
+
+    async function submitExam(auto = false, terminated = false) {
+      if (!auto && !confirm("Submit your exam now?")) return;
+      examActive = false;
+      if (timerInterval) clearInterval(timerInterval);
+      let res = null;
+      if (LOCAL_MCQS[currentSubjectKey] && LOCAL_MCQS[currentSubjectKey].length > 0) {
+        let correct = 0, wrong = 0, unattempted = 0;
+        currentQuestions.forEach(q => {
+          const picked = answers[q.id];
+          if (picked === undefined || picked === null) unattempted++;
+          else if (picked === q.correct_option_index) correct++;
+          else wrong++;
+        });
+        const marksPerMcq = 0.5;
+        const maxMarks = currentQuestions.length * marksPerMcq;
+        const obtainedMarks = correct * marksPerMcq;
+        const percentage = maxMarks > 0 ? Math.round((obtainedMarks / maxMarks) * 1000) / 10 : 0;
+        res = { correct, wrong, unattempted, obtained_marks: obtainedMarks, max_marks: maxMarks, percentage, violations: violationCount, terminated };
+        try {
+          // Try inserting with violations/terminated columns first; fallback if schema lacks them
+          const payload = {
+            student_id: currentUser.id,
+            subject_key: currentSubjectKey,
+            correct, wrong, unattempted,
+            obtained_marks: obtainedMarks,
+            max_marks: maxMarks,
+            percentage,
+            violations: violationCount,
+            is_terminated: terminated
+          };
+          const { error: insErr } = await sb.from("results").insert(payload);
+          if (insErr) {
+            await sb.from("results").insert({
+              student_id: currentUser.id,
+              subject_key: currentSubjectKey,
+              correct, wrong, unattempted,
+              obtained_marks: obtainedMarks,
+              max_marks: maxMarks,
+              percentage
+            });
+          }
+        } catch (e) {}
+      } else {
+        await sb.from("exam_attempts").update({ answers }).eq("id", currentAttemptId);
+        const { data: rpcRes, error } = await sb.rpc("submit_and_grade_exam", { p_attempt_id: currentAttemptId });
+        if (error) {
+          alert("Grading error: " + error.message);
+          return;
+        }
+        res = rpcRes;
+      }
+      const resSub = document.getElementById("res-sub");
+      if (terminated) {
+        resSub.innerHTML = `<span style="color:#DC2626; font-weight:700;">Test Terminated due to Security Violations (${violationCount}/3).</span>`;
+      } else {
+        resSub.textContent = `Your exam has been graded. Security Warnings: ${violationCount}/3.`;
+      }
+      document.getElementById("res-correct").textContent = res.correct;
+      document.getElementById("res-wrong").textContent = res.wrong;
+      document.getElementById("res-unatt").textContent = res.unattempted;
+      document.getElementById("res-marks").textContent = `${res.obtained_marks} / ${res.max_marks}`;
+      document.getElementById("res-pct").textContent = `${res.percentage}%`;
+      clearExamSession();
+      const revWrap = document.getElementById("res-review-wrap");
+      if (revWrap && currentQuestions.length > 0) {
+        let revHtml = "<h3 style='font-size:15px; color:#0F172A; margin-bottom:8px;'>Your Response Summary</h3><div style='max-height:260px; overflow-y:auto; border:1px solid #E2E8F0; border-radius:8px; padding:10px; background:#F8FAFC; font-size:13px;'>";
+        currentQuestions.forEach((q, idx) => {
+          const picked = answers[q.id];
+          const pickedText = picked !== undefined ? q.options[picked] : "<em style='color:#D97706;'>Unattempted</em>";
+          revHtml += `<div style='padding:6px 0; border-bottom:1px solid #E2E8F0;'><strong>${idx + 1}. ${q.question_text}</strong><div style='color:#475569; margin-top:2px;'>Your answer: ${pickedText}</div></div>`;
+        });
+        revHtml += "</div>";
+        revWrap.innerHTML = revHtml;
+      }
+      showScreen("screen-result");
+    }
+
+    (async () => {
+      const { data } = await sb.auth.getSession();
+      if (data && data.session) {
+        currentUser = data.session.user;
+        enterApp();
+      }
+    })();
+  </script>
+</body>
+</html>
